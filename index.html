@@ -477,9 +477,255 @@
         </div>
     );
 
-    const Lightbox = ({ item, onClose }) => {
+    const isVideoMedia = ({ type, name }) => type?.startsWith('video/') ||
+        /\.(mov|mp4|m4v|webm|mkv|avi|3gp|mts|m2ts|mpg|mpeg|wmv|ogv)$/i.test(name);
+
+    const normalizeCaptureDate = (value, offset = '') => {
+        if (typeof value !== 'string') return null;
+        const text = value.trim().replace(/^UTC\s+(.+)$/i, '$1Z').replace(/\s+UTC$/i, 'Z');
+        const parts = text.match(/^(\d{4})[:-](\d{2})[:-](\d{2})[T ](\d{2}:\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2})?$/i);
+        if (!parts) return null;
+
+        const [, year, month, day, time, seconds = '00', embeddedZone] = parts;
+        const wallTime = year + '-' + month + '-' + day + 'T' + time + ':' + seconds;
+        const calendarDate = new Date(wallTime + 'Z');
+        if (!Number.isFinite(calendarDate.getTime()) || !calendarDate.toISOString().startsWith(wallTime)) return null;
+
+        const zone = embeddedZone || (/^[+-]\d{2}:?\d{2}$/.test(offset?.trim()) ? offset.trim() : '');
+        if (!zone) return wallTime;
+        const instant = new Date(wallTime + zone);
+        return Number.isFinite(instant.getTime()) ? instant.toISOString() : null;
+    };
+
+    const readVideoTracks = async (size, readChunk) => {
+        const { default: mediaInfoFactory } = await import('https://cdn.jsdelivr.net/npm/mediainfo.js@0.3.8/dist/esm-bundle/index.js');
+        const analyzer = await mediaInfoFactory({ format: 'object' });
+        try {
+            const result = await analyzer.analyzeData(size, readChunk);
+            return result.media?.track || [];
+        } finally {
+            analyzer.close();
+        }
+    };
+
+    const videoCaptureDate = (tracks) => {
+        for (const track of tracks) {
+            const capturedAt = normalizeCaptureDate(track.Recorded_Date);
+            if (capturedAt) return capturedAt;
+        }
+        return null;
+    };
+
+    const scanPhotoCaptureDate = async (file) => {
+        const { parse } = await import('https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.esm.mjs');
+        const tags = await parse(file, { pick: [0x9003, 0x9011], reviveValues: false });
+        return normalizeCaptureDate(tags?.DateTimeOriginal ?? tags?.[0x9003], tags?.OffsetTimeOriginal ?? tags?.[0x9011]);
+    };
+
+    const readFileCaptureDate = async (file) => {
+        try {
+            return isVideoMedia(file)
+                ? videoCaptureDate(await readVideoTracks(file.size, async (length, offset) =>
+                    new Uint8Array(await file.slice(offset, offset + length).arrayBuffer())))
+                : await scanPhotoCaptureDate(file);
+        } catch (error) {
+            console.warn('Unable to read capture date:', error);
+            return null;
+        }
+    };
+
+    const readStoredPhoto = async (item, signal) => {
+        const response = await fetch(item.url, { signal });
+        if (!response.ok) throw new Error('Unable to read photo metadata');
+        return response.blob();
+    };
+
+    const readStoredVideoTracks = async (item, signal) => {
+        if (!Number.isSafeInteger(item.size) || item.size <= 0) return [];
+        // Read only the sections MediaInfo asks for, with a cap on remote video reads.
+        const maxBytes = 16 * 1024 * 1024;
+        let requestedBytes = 0;
+        let fullFile;
+        return readVideoTracks(item.size, async (length, offset) => {
+            if (fullFile) return fullFile.subarray(offset, offset + length);
+            const bytes = Math.min(length, item.size - offset);
+            if (bytes <= 0) return new Uint8Array();
+            requestedBytes += bytes;
+            if (requestedBytes > maxBytes) throw new Error('Video metadata scan limit reached');
+            const response = await fetch(item.url, {
+                headers: { Range: 'bytes=' + offset + '-' + (offset + bytes - 1) },
+                signal
+            });
+            if (response.status === 206) return new Uint8Array(await response.arrayBuffer());
+            if (response.status === 200 && item.size <= maxBytes) {
+                fullFile = new Uint8Array(await response.arrayBuffer());
+                return fullFile.subarray(offset, offset + length);
+            }
+            await response.body?.cancel();
+            throw new Error('Unable to read video metadata');
+        });
+    };
+
+    const readStoredCaptureDate = async (item, signal) => isVideoMedia(item)
+        ? videoCaptureDate(await readStoredVideoTracks(item, signal))
+        : scanPhotoCaptureDate(await readStoredPhoto(item, signal));
+
+    const validCoordinates = (latitude, longitude) =>
+        Number.isFinite(latitude) && Math.abs(latitude) <= 90 &&
+        Number.isFinite(longitude) && Math.abs(longitude) <= 180
+            ? { latitude, longitude }
+            : null;
+
+    const parseVideoCoordinates = (value) => {
+        if (typeof value !== 'string') return null;
+        // ISO 6709 decimal degrees, with optional altitude.
+        const iso = value.trim().match(/^([+-]\d{1,2}(?:\.\d+)?)([+-]\d{1,3}(?:\.\d+)?)(?:[+-]\d+(?:\.\d+)?)?\/?$/);
+        const pair = iso || value.trim().match(/^([+-]?\d{1,2}(?:\.\d+)?)\s*,\s*([+-]?\d{1,3}(?:\.\d+)?)$/);
+        return pair ? validCoordinates(Number(pair[1]), Number(pair[2])) : null;
+    };
+
+    const readStoredLocation = async (item, signal) => {
+        if (!isVideoMedia(item)) {
+            const { gps } = await import('https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.esm.mjs');
+            const tags = await gps(await readStoredPhoto(item, signal));
+            return validCoordinates(tags?.latitude, tags?.longitude);
+        }
+
+        const tracks = await readStoredVideoTracks(item, signal);
+        for (const track of tracks) {
+            const quicktimeLocation = Object.entries({ ...track, ...track.extra }).find(([key]) =>
+                key.replace(/[._]/g, '').toLowerCase() === 'comapplequicktimelocationiso6709');
+            const location = parseVideoCoordinates(quicktimeLocation?.[1]) || parseVideoCoordinates(track.Recorded_Location);
+            if (location) return location;
+        }
+        return null;
+    };
+
+    const CaptureMap = ({ location: { latitude, longitude } }) => {
+        const padding = 0.008;
+        const bounds = [Math.max(-180, longitude - padding), Math.max(-90, latitude - padding),
+                        Math.min(180, longitude + padding), Math.min(90, latitude + padding)];
+        const params = new URLSearchParams({ bbox: bounds.join(','), layer: 'mapnik', marker: latitude + ',' + longitude });
+        const largerMap = 'https://www.openstreetmap.org/?mlat=' + latitude + '&mlon=' + longitude + '#map=16/' + latitude + '/' + longitude;
+        return (
+            <div className="mt-2 space-y-2 text-xs">
+                <p><strong>Latitude</strong> {latitude.toFixed(6)} <strong className="ml-2">Longitude</strong> {longitude.toFixed(6)}</p>
+                <iframe title="Capture location map" src={'https://www.openstreetmap.org/export/embed.html?' + params}
+                    referrerPolicy="no-referrer" className="block w-full border-2 border-black" style={{ height: 'min(14rem, 35vh)' }} />
+                <a href={largerMap} target="_blank" rel="noopener noreferrer" className="inline-block font-bold underline">Open in OpenStreetMap</a>
+            </div>
+        );
+    };
+
+    const MediaLocation = ({ item }) => {
+        const [expanded, setExpanded] = useState(false);
+        const [location, setLocation] = useState(undefined);
+        const panelId = React.useId();
+
+        useEffect(() => {
+            if (!expanded || location !== undefined) return;
+            const controller = new AbortController();
+            readStoredLocation(item, controller.signal).then(result => {
+                if (!controller.signal.aborted) setLocation(result);
+            }).catch(() => {
+                if (!controller.signal.aborted) setLocation('error');
+            });
+            return () => controller.abort();
+        }, [expanded, item, location]);
+
+        return (
+            <div className="w-full">
+                <button type="button" aria-expanded={expanded} aria-controls={panelId} onClick={() => {
+                    if (!expanded && location === 'error') setLocation(undefined);
+                    setExpanded(!expanded);
+                }} className="bg-black text-white px-2 py-1 text-xs font-bold hover:bg-gray-800">
+                    {expanded ? 'Hide map' : 'Show map'}
+                </button>
+                <div id={panelId} hidden={!expanded}>
+                    {expanded && (
+                        location && location !== 'error'
+                            ? <CaptureMap location={location} />
+                            : <p role="status" className="mt-2 text-xs text-gray-700">
+                                {location === undefined ? 'Checking for GPS coordinates…'
+                                    : location === null ? 'No GPS coordinates found in this file.'
+                                    : 'Could not read the location. Close the map and try again.'}
+                            </p>
+                    )}
+                </div>
+            </div>
+        );
+    };
+
+    const mediaDateOptions = {
+        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    };
+    const thailandMediaDate = new Intl.DateTimeFormat('en-GB', { ...mediaDateOptions, timeZone: 'Asia/Bangkok' });
+    const cameraMediaDate = new Intl.DateTimeFormat('en-GB', { ...mediaDateOptions, timeZone: 'UTC' });
+
+    const MediaDate = ({ date, cameraTime }) => {
+        const value = cameraTime ? new Date(cameraTime + 'Z') : date;
+        if (!(value instanceof Date) || !Number.isFinite(value.getTime())) return 'Unavailable';
+        const formatter = cameraTime ? cameraMediaDate : thailandMediaDate;
+        return <time dateTime={cameraTime || value.toISOString()} title={cameraTime ? 'Camera time · Time zone unavailable' : 'Thailand time'}>{formatter.format(value)}</time>;
+    };
+
+    const MediaDates = ({ item, captureDate = item.capturedAt, checking = false }) => (
+        <dl className="mt-1 text-xs text-gray-700">
+            <div><dt className="inline font-bold">Uploaded </dt><dd className="inline"><MediaDate date={item.timestamp?.toDate?.()} /></dd></div>
+            <div>
+                <dt className="inline font-bold">Date Taken </dt>
+                <dd className="inline">
+                    {checking ? 'Checking…' : captureDate === undefined ? 'Open preview to check' : (
+                        <MediaDate date={captureDate?.endsWith('Z') ? new Date(captureDate) : null} cameraTime={captureDate && !captureDate.endsWith('Z') ? captureDate : undefined} />
+                    )}
+                </dd>
+            </div>
+        </dl>
+    );
+
+    const MediaDownload = ({ item }) => {
+        const [status, setStatus] = useState('idle');
+
+        const download = async () => {
+            setStatus('downloading');
+            try {
+                const response = await fetch(item.url);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const blobUrl = URL.createObjectURL(await response.blob());
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = item.name || 'download';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                // Give the browser time to begin reading the object URL.
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+                setStatus('idle');
+            } catch (error) {
+                console.error('Media download failed:', error);
+                setStatus('error');
+            }
+        };
+
+        return (
+            <div className="min-w-0">
+                <button type="button" onClick={download} disabled={status === 'downloading'} className="bg-black text-white px-2 py-1 text-xs font-bold hover:bg-gray-800 disabled:opacity-60">
+                    {status === 'downloading' ? 'Downloading…' : 'Download'}
+                </button>
+                {status === 'error' && (
+                    <p role="status" className="mt-1 text-xs text-red-800">
+                        Download failed. <a href={item.url} target="_blank" rel="noopener noreferrer" className="underline">Open the original</a> to save it from your browser.
+                    </p>
+                )}
+            </div>
+        );
+    };
+
+    const Lightbox = ({ item, captureDate, checking, onClose }) => {
         if (!item) return null;
-        const isVideo = item.type.startsWith('video');
+        const isVideo = isVideoMedia(item);
         const [zoomed, setZoomed] = useState(false);
         return (
             <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 md:p-10 backdrop-blur-md overflow-auto" onClick={onClose}>
@@ -499,13 +745,18 @@
                             />
                         )}
                     </div>
-                    <div className="mt-4 bg-white border-4 border-black p-2 text-center brutal-shadow flex items-center gap-4">
-                        <p className="font-bold text-sm uppercase">{item.name}</p>
+                    <div className="mt-4 w-full shrink-0 bg-white border-4 border-black p-2 brutal-shadow flex flex-wrap items-center gap-3 min-w-0 max-w-full">
+                        <div className="min-w-0">
+                            <p className="font-bold text-sm uppercase break-all">{item.name}</p>
+                            <MediaDates item={item} captureDate={captureDate} checking={checking} />
+                        </div>
+                        <MediaDownload item={item} />
                         {!isVideo && (
                             <a href={item.url} target="_blank" rel="noopener noreferrer" className="bg-black text-white px-2 py-0.5 text-xs font-bold hover:bg-gray-800 uppercase transition-colors">
                                 Full Res <i className="fas fa-external-link-alt ml-1"></i>
                             </a>
                         )}
+                        <MediaLocation item={item} />
                     </div>
                 </div>
             </div>
@@ -553,6 +804,10 @@
         const [uploadProgressList, setUploadProgressList] = useState([]);
         const [is5ColGrid, setIs5ColGrid] = useState(false);
         const [lightboxItem, setLightboxItem] = useState(null); 
+        const [legacyCaptureDates, setLegacyCaptureDates] = useState({});
+        const selectedCaptureDate = lightboxItem?.capturedAt === undefined
+            ? legacyCaptureDates[lightboxItem?.id]
+            : lightboxItem.capturedAt;
         
         const [formData, setFormData] = useState({ title: '', description: '', appVersion: '', fileLocate: '' });
         const [clipboardData, setClipboardData] = useState({ content: '' });
@@ -562,6 +817,24 @@
             doing: { label: 'DOING', color: 'bg-yellow-400', textColor: 'text-black', icon: IconClock },
             complete: { label: 'COMPLETE', color: 'bg-green-500', textColor: 'text-black', icon: IconCheck }
         };
+
+        useEffect(() => {
+            if (!lightboxItem || selectedCaptureDate !== undefined) return;
+            const controller = new AbortController();
+            const checkCaptureDate = async () => {
+                let date = null;
+                try {
+                    date = await readStoredCaptureDate(lightboxItem, controller.signal);
+                } catch (error) {
+                    if (!controller.signal.aborted) console.warn('Unable to check existing media date:', error);
+                }
+                if (!controller.signal.aborted) {
+                    setLegacyCaptureDates(prev => ({ ...prev, [lightboxItem.id]: date }));
+                }
+            };
+            checkCaptureDate();
+            return () => controller.abort();
+        }, [lightboxItem, selectedCaptureDate]);
 
         useEffect(() => {
             const initAuth = async () => {
@@ -707,6 +980,7 @@
                     const fileName = `${Date.now()}_${idx}_${file.name}`;
                     const storageRef = ref(storage, `artifacts/${appId}/public/${fileName}`);
                     const uploadTask = uploadBytesResumable(storageRef, file);
+                    const captureDate = readFileCaptureDate(file);
 
                     uploadTask.on(
                         'state_changed',
@@ -737,6 +1011,7 @@
                                     name: file.name,
                                     type: file.type,
                                     size: file.size,
+                                    capturedAt: await captureDate,
                                     timestamp: serverTimestamp(),
                                     createdBy: user.uid,
                                     storagePath: `artifacts/${appId}/public/${fileName}`
@@ -999,33 +1274,32 @@
                             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                                 {mediaItems.length === 0 && <div className="col-span-full border-4 border-dashed border-gray-400 p-12 text-center text-gray-500 font-bold uppercase text-xl">Gallery is empty.</div>}
                                 {mediaItems.map(item => (
-                                    <div 
-                                        key={item.id} 
-                                        className="border-4 border-black bg-white aspect-square relative group cursor-pointer overflow-hidden brutal-shadow hover:-translate-y-1 transition-transform" 
-                                        onClick={() => setLightboxItem(item)}
-                                        title={item.name}
-                                    >
-                                        {item.type.startsWith('video') ? (
-                                            <>
-                                                <video src={`${item.url}#t=0.5`} preload="metadata" className="w-full h-full object-cover opacity-90"/>
-                                                <div className="absolute inset-0 flex items-center justify-center media-overlay">
-                                                    <div className="transform transition-transform group-hover:scale-125">
-                                                        <IconPlay />
+                                    <div key={item.id} className="border-4 border-black bg-white brutal-shadow overflow-hidden">
+                                        <div className="aspect-square relative group cursor-pointer overflow-hidden" onClick={() => setLightboxItem(item)} title={item.name}>
+                                            {isVideoMedia(item) ? (
+                                                <>
+                                                    <video src={`${item.url}#t=0.5`} preload="metadata" className="w-full h-full object-cover opacity-90"/>
+                                                    <div className="absolute inset-0 flex items-center justify-center media-overlay">
+                                                        <div className="transform transition-transform group-hover:scale-125">
+                                                            <IconPlay />
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <img src={item.url} alt={item.name} className="w-full h-full object-cover" loading="lazy"/>
-                                                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 media-overlay transition-opacity">
-                                                    <div className="bg-white border-2 border-black p-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                                                        <IconMaximize />
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <img src={item.url} alt={item.name} className="w-full h-full object-cover" loading="lazy"/>
+                                                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 media-overlay transition-opacity">
+                                                        <div className="bg-white border-2 border-black p-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                                                            <IconMaximize />
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            </>
-                                        )}
-                                        <div className="absolute bottom-0 inset-x-0 bg-black/80 text-white p-1 text-[10px] font-mono truncate opacity-0 group-hover:opacity-100 transition-opacity">
-                                            {item.name}
+                                                </>
+                                            )}
+                                        </div>
+                                        <div className="border-t-2 border-black p-2 space-y-2">
+                                            <p className="font-bold text-xs truncate" title={item.name}>{item.name}</p>
+                                            <MediaDates item={item} captureDate={legacyCaptureDates[item.id]} />
+                                            <MediaDownload item={item} />
                                         </div>
                                     </div>
                                 ))}
@@ -1036,7 +1310,7 @@
                                 {mediaItems.map(item => (
                                     <BrutalCard key={item.id} className="p-0 overflow-hidden flex flex-col bg-white">
                                         <div className="border-b-4 border-black relative bg-gray-100 aspect-video flex items-center justify-center group cursor-pointer overflow-hidden" onClick={() => setLightboxItem(item)}>
-                                            {item.type.startsWith('video') ? (
+                                            {isVideoMedia(item) ? (
                                                 <><video src={`${item.url}#t=0.5`} preload="metadata" className="w-full h-full object-cover opacity-80"/><div className="absolute inset-0 flex items-center justify-center media-overlay"><div className="transform transition-transform group-hover:scale-125"><IconPlay /></div></div></>
                                             ) : (
                                                 <><img src={item.url} alt={item.name} className="w-full h-full object-cover" loading="lazy"/><div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 media-overlay transition-opacity"><div className="bg-white border-2 border-black p-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"><IconMaximize /></div></div></>
@@ -1046,6 +1320,8 @@
                                             <div className="overflow-hidden">
                                                 <p className="font-bold text-xs truncate uppercase" title={item.name}>{item.name}</p>
                                                 <p className="text-[10px] text-gray-500 font-mono mt-1">{(item.size / 1024 / 1024).toFixed(2)} MB</p>
+                                                <MediaDates item={item} captureDate={legacyCaptureDates[item.id]} />
+                                                <div className="mt-2"><MediaDownload item={item} /></div>
                                             </div>
                                             <button onClick={(e) => { e.stopPropagation(); handlePermanentDelete(item.id, 'media'); }} className="bg-red-500 text-white p-2 border-2 border-black hover:bg-red-600 transition-colors shrink-0" title="Delete Permanently"><IconTrash /></button>
                                         </div>
@@ -1122,7 +1398,7 @@
                 <div className="fixed bottom-4 left-4 hidden lg:block opacity-30 pointer-events-none z-0">
                     <div className="text-8xl font-black text-gray-400 transform -rotate-6">LIVE_DB</div>
                 </div>
-                {lightboxItem && <Lightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />}
+                {lightboxItem && <Lightbox item={lightboxItem} captureDate={selectedCaptureDate} checking={selectedCaptureDate === undefined} onClose={() => setLightboxItem(null)} />}
             </div>
         );
     }
