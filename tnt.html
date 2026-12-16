@@ -118,6 +118,30 @@
       gap: 6px;
     }
 
+    .header .sub { flex-wrap: wrap; }
+    .filter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      font: inherit;
+      font-weight: 600;
+      line-height: 1.5;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid #cbdafa;
+      color: #244c96;
+      background: #eef4ff;
+      cursor: pointer;
+    }
+    .filter-tag[data-filter="W"] { color: #a53124; background: #fff0eb; border-color: #f7cbbd; }
+    .filter-tag[data-filter="D"] { color: #14603c; background: #e5f8ef; border-color: #a8dfc5; }
+    .filter-tag:hover, .filter-tag:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+    @media (max-width: 600px) {
+      .header { flex-wrap: wrap; gap: 6px; }
+      .header-right { max-width: 100%; }
+    }
+
     .cloud-status {
       display: inline-block;
       width: 8px;
@@ -1905,6 +1929,507 @@
       text-align: center;
       padding: 10px 0;
     }
+
+    /* What-If Scenario Comparator Dialog */
+    dialog.whatif-dialog {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0;
+      margin: auto;
+      width: min(920px, calc(100vw - 20px));
+      max-width: 920px;
+      max-height: min(90dvh, 860px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    dialog.whatif-dialog[open] {
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 0.15s ease-out;
+    }
+
+    dialog.whatif-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.whatif-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .whatif-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .whatif-head h1 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .whatif-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .whatif-setup {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .whatif-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px 10px;
+      align-items: end;
+    }
+
+    .whatif-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .whatif-field label {
+      font-size: 11px;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    .whatif-seg {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .whatif-seg button {
+      flex: 1;
+      padding: 6px 8px;
+      border: none;
+      background: transparent;
+      color: var(--text2);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .whatif-seg button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .whatif-seg button.active-W {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .whatif-seg button.active-D {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .whatif-hidden-note {
+      font-size: 11px;
+      color: var(--warn);
+      background: var(--warn-light);
+      border: 1px solid #f0dca8;
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .whatif-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      container-type: inline-size;
+    }
+
+    .whatif-cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 480px;
+    }
+
+    .whatif-cmp-table caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .whatif-cmp-table th,
+    .whatif-cmp-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    .whatif-cmp-table th:first-child,
+    .whatif-cmp-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text2);
+      background: var(--surface2);
+      width: 125px;
+    }
+
+    .whatif-cmp-table thead th {
+      background: var(--surface2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .whatif-cmp-table thead th.col-a {
+      color: #1d4ed8;
+    }
+
+    .whatif-cmp-table thead th.col-b {
+      color: var(--accent);
+    }
+
+    .whatif-cmp-table tbody tr:last-child th,
+    .whatif-cmp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .whatif-main-val {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .whatif-sub-diff {
+      font-family: var(--mono);
+      font-size: 10px;
+      margin-top: 2px;
+      color: var(--text3);
+    }
+
+    .whatif-sub-diff.bad {
+      color: var(--danger);
+    }
+
+    .whatif-sub-diff.good {
+      color: var(--green);
+    }
+
+    .whatif-diff-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid #b6d9c5;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .whatif-mobile-tabs {
+      display: none;
+      gap: 6px;
+    }
+
+    .whatif-mobile-tabs button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text2);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .whatif-mobile-tabs button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .whatif-plans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .whatif-plan-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .whatif-plan-head {
+      padding: 9px 12px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .whatif-plan-title {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .whatif-edited-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--warn-light);
+      color: var(--warn);
+      border: 1px solid #f0dca8;
+      display: none;
+    }
+
+    .whatif-edited-tag.show {
+      display: inline-block;
+    }
+
+    .whatif-plan-sum {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text2);
+    }
+
+    .whatif-bulk-bar {
+      padding: 7px 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wi-bulk-input {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface2);
+      color: var(--text);
+    }
+
+    .wi-bulk-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--accent-light);
+    }
+
+    .wi-bulk-btn {
+      padding: 5px 9px;
+      border-radius: 4px;
+      border: 1px solid #b6d9c5;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+
+    .wi-bulk-btn.plan-a {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .wi-bulk-btn:hover {
+      opacity: 0.85;
+    }
+
+    .whatif-plan-rows {
+      max-height: 250px;
+      overflow-y: auto;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .whatif-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .whatif-row-idx {
+      width: 24px;
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text3);
+      text-align: right;
+    }
+
+    .wi-date-input {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      width: 122px;
+      flex-shrink: 0;
+    }
+
+    .wi-amt-input {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      flex: 1;
+      min-width: 0;
+      text-align: right;
+    }
+
+    .wi-amt-input:focus,
+    .wi-date-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-light);
+    }
+
+    .wi-row-zero {
+      width: 22px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text3);
+      font-family: var(--mono);
+      font-size: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wi-row-zero:hover {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: #f5c2c7;
+    }
+
+    .whatif-plan-foot {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface2);
+      display: flex;
+      gap: 8px;
+    }
+
+    .whatif-apply-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .whatif-apply-btn.plan-a {
+      background: #2563eb;
+    }
+
+    .whatif-apply-btn:hover {
+      opacity: 0.92;
+    }
+
+    @media (max-width: 720px) {
+      .whatif-mobile-tabs {
+        display: flex;
+      }
+
+      .whatif-plans-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .whatif-plan-card.mobile-hidden {
+        display: none;
+      }
+
+      .whatif-plan-rows {
+        max-height: 220px;
+      }
+
+      .wi-date-input {
+        width: 112px;
+      }
+    }
   </style>
 </head>
 
@@ -1921,8 +2446,14 @@
             <span id="active-archive-name"></span>
           </span>
         </div>
-        <span class="sub" style="margin-top: 4px;">จำลองภาระหนี้และดอกเบี้ย <span id="cloud-indicator" class="cloud-status connecting"
-            title="กำลังเชื่อมต่อฐานข้อมูล..."></span></span>
+        <span class="sub" style="margin-top: 4px;">จำลองภาระหนี้และดอกเบี้ย <span style="display:inline-flex;align-items:center;gap:6px"><span id="cloud-indicator" class="cloud-status connecting"
+            title="กำลังเชื่อมต่อฐานข้อมูล..."></span>
+          <button type="button" class="filter-tag" id="filter-tag" data-filter="ALL"
+            onclick="toggleSettingsModal(true)" aria-haspopup="dialog" title="ตั้งค่าการแสดงรายการ">
+            <span id="filter-symbol" aria-hidden="true">↕</span>
+            <span id="filter-label" aria-live="polite">ทั้งหมด</span>
+          </button></span>
+        </span>
       </div>
       <div class="header-right">
         <div class="header-actions">
@@ -1970,6 +2501,16 @@
                   <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
                   <polyline points="7 23 3 19 7 15"></polyline>
                   <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </button>
+              <button class="btn-icon" id="btn-whatif-toggle" onclick="openWhatIfModal()" title="จำลองเปรียบเทียบแผน (What-If 6 vs 10 เดือน)" aria-label="จำลองเปรียบเทียบแผน">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="3" x2="12" y2="21"></line>
+                  <path d="M5 7h14"></path>
+                  <path d="M5 7l-2 6h4l-2-6z"></path>
+                  <path d="M19 7l-2 6h4l-2-6z"></path>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
                 </svg>
               </button>
               <button class="btn-icon" onclick="toggleSaveModal(true)" title="บันทึกสถานะ">
@@ -2433,6 +2974,112 @@
 
     </div>
   </div>
+
+  <!-- What-If Scenario Comparator Modal (Native Dialog) -->
+  <dialog id="whatif-modal" class="whatif-dialog" closedby="any" aria-labelledby="whatif-title">
+    <div class="whatif-head">
+      <h1 id="whatif-title">⚖️ จำลองเปรียบเทียบแผน (What-If)</h1>
+      <button type="button" class="btn-close" onclick="closeWhatIfModal()" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <div class="whatif-body">
+      <div class="whatif-setup">
+        <div class="whatif-setup-grid">
+          <div class="whatif-field">
+            <label>ประเภทรายการ</label>
+            <div class="whatif-seg">
+              <button type="button" id="wi-type-W" class="active-W" onclick="setWhatIfType('W')">ถอนเงิน</button>
+              <button type="button" id="wi-type-D" onclick="setWhatIfType('D')">ฝากชำระ</button>
+            </div>
+          </div>
+          <div class="whatif-field">
+            <label>วิธีคำนวณยอดตั้งต้น</label>
+            <div class="whatif-seg">
+              <button type="button" id="wi-mode-split" class="active" onclick="setWhatIfFillMode('split')">หารยอดรวม</button>
+              <button type="button" id="wi-mode-fixed" onclick="setWhatIfFillMode('fixed')">เท่ากันทุกงวด</button>
+            </div>
+          </div>
+          <div class="whatif-field">
+            <label id="wi-amount-label">ยอดตั้งต้นรวม (ไม่บังคับ)</label>
+            <div class="input-clear-wrapper">
+              <input class="rec-input" id="wi-amount" type="number" inputmode="decimal" value="" placeholder="ไม่บังคับ (เว้นว่างได้)" min="0" step="100" oninput="onWhatIfSetupChange()">
+              <button type="button" class="btn-input-clear" onclick="clearWhatIfAmount()" title="ล้างค่า" aria-label="ล้างค่า">✕</button>
+            </div>
+          </div>
+          <div class="whatif-field">
+            <label>ทำทุกวันที่</label>
+            <input class="rec-input" id="wi-day" type="number" inputmode="numeric" value="25" min="1" max="31" oninput="onWhatIfSetupChange({ rebuildDates: true })">
+          </div>
+          <div class="whatif-field">
+            <label>เริ่มตั้งแต่เดือน</label>
+            <input class="rec-input" id="wi-start-month" type="month" onchange="onWhatIfSetupChange({ rebuildDates: true })">
+          </div>
+          <div class="whatif-field">
+            <label>จำนวนงวด แผน A (เดือน)</label>
+            <input class="rec-input" id="wi-months-a" type="number" inputmode="numeric" value="6" min="1" max="36" oninput="onWhatIfSetupChange()">
+          </div>
+          <div class="whatif-field">
+            <label>จำนวนงวด แผน B (เดือน)</label>
+            <input class="rec-input" id="wi-months-b" type="number" inputmode="numeric" value="10" min="1" max="36" oninput="onWhatIfSetupChange()">
+          </div>
+          <div class="whatif-field">
+            <label>หมายเหตุ (เมื่อเพิ่มลงแผนจริง)</label>
+            <input class="rec-input" id="wi-note" type="text" placeholder="เช่น ผ่อน 6/10 เดือน" style="font-family:var(--sans);">
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:11px; color:var(--text3);">💡 ไม่จำเป็นต้องกรอกยอดตั้งต้นด้านบน — เลือกจำนวนเดือน แล้วกรอก "ยอดต่อเดือน → ใช้กับทุกเดือน" ของแผน A / แผน B ได้เลย</span>
+          <button type="button" onclick="resetWhatIfSchedules()" style="padding:5px 10px; border-radius:4px; border:1px solid var(--border2); background:var(--surface); color:var(--text2); font-family:var(--sans); font-size:11px; font-weight:600; cursor:pointer;">↻ รีเซ็ตยอดทุกเดือนตามสูตร</button>
+        </div>
+      </div>
+
+      <div id="wi-hidden-note" class="whatif-hidden-note"></div>
+
+      <div id="whatif-compare-area"></div>
+
+      <div class="whatif-mobile-tabs">
+        <button type="button" id="wi-tab-a" class="active" onclick="setWhatIfMobileTab('A')">แผน A (<span id="wi-tab-months-a">6</span> เดือน)</button>
+        <button type="button" id="wi-tab-b" onclick="setWhatIfMobileTab('B')">แผน B (<span id="wi-tab-months-b">10</span> เดือน)</button>
+      </div>
+
+      <div class="whatif-plans-grid">
+        <div class="whatif-plan-card" id="wi-card-a">
+          <div class="whatif-plan-head">
+            <div class="whatif-plan-title">
+              <span style="color:#2563eb;">แผน A (<span id="wi-head-months-a">6</span> เดือน)</span>
+              <span class="whatif-edited-tag" id="wi-edited-badge-A">แก้ไขรายเดือนแล้ว</span>
+            </div>
+            <div class="whatif-plan-sum">รวม: <span id="wi-total-a">0.00</span> บ.</div>
+          </div>
+          <div class="whatif-bulk-bar">
+            <input type="number" inputmode="decimal" min="0" step="100" class="wi-bulk-input" id="wi-bulk-amt-A" placeholder="ใส่ยอดต่อเดือน (เช่น รวมดอกเบี้ย)" aria-label="กำหนดยอดทุกเดือนสำหรับแผน A" onkeydown="if(event.key==='Enter'){event.preventDefault();applyWhatIfBulkAmount('A');}">
+            <button type="button" class="wi-bulk-btn plan-a" onclick="applyWhatIfBulkAmount('A')">ใช้กับทุกเดือน</button>
+          </div>
+          <div class="whatif-plan-rows" id="wi-rows-a"></div>
+          <div class="whatif-plan-foot">
+            <button type="button" class="whatif-apply-btn plan-a" id="wi-apply-a" onclick="applyWhatIfPlan('A')">+ เพิ่มแผน A ลงแผนจริง</button>
+          </div>
+        </div>
+
+        <div class="whatif-plan-card mobile-hidden" id="wi-card-b">
+          <div class="whatif-plan-head">
+            <div class="whatif-plan-title">
+              <span style="color:var(--accent);">แผน B (<span id="wi-head-months-b">10</span> เดือน)</span>
+              <span class="whatif-edited-tag" id="wi-edited-badge-B">แก้ไขรายเดือนแล้ว</span>
+            </div>
+            <div class="whatif-plan-sum">รวม: <span id="wi-total-b">0.00</span> บ.</div>
+          </div>
+          <div class="whatif-bulk-bar">
+            <input type="number" inputmode="decimal" min="0" step="100" class="wi-bulk-input" id="wi-bulk-amt-B" placeholder="ใส่ยอดต่อเดือน (เช่น รวมดอกเบี้ย)" aria-label="กำหนดยอดทุกเดือนสำหรับแผน B" onkeydown="if(event.key==='Enter'){event.preventDefault();applyWhatIfBulkAmount('B');}">
+            <button type="button" class="wi-bulk-btn" onclick="applyWhatIfBulkAmount('B')">ใช้กับทุกเดือน</button>
+          </div>
+          <div class="whatif-plan-rows" id="wi-rows-b"></div>
+          <div class="whatif-plan-foot">
+            <button type="button" class="whatif-apply-btn" id="wi-apply-b" onclick="applyWhatIfPlan('B')">+ เพิ่มแผน B ลงแผนจริง</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Firebase SDK Module -->
   <script type="module">
@@ -2908,6 +3555,11 @@
     }
 
     function syncFilterUI() {
+      const [symbol, label] = displayFilter === 'W' ? ['↓', 'เฉพาะถอน']
+        : displayFilter === 'D' ? ['↑', 'เฉพาะฝาก'] : ['↕', 'ทั้งหมด'];
+      document.getElementById('filter-tag').dataset.filter = displayFilter;
+      document.getElementById('filter-symbol').textContent = symbol;
+      document.getElementById('filter-label').textContent = label;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       let fBtn = document.getElementById('flt-' + displayFilter);
       if (fBtn) fBtn.classList.add('active');
@@ -3580,7 +4232,7 @@
 
     function computeSim(list, RATE) {
       const out = (rows, totalInt, totalDep, totalWith, closedDate) => ({ rows, totalInt, totalDep, totalWith, closedDate });
-      let evs = []; list.forEach(t => evs.push({ date: fromDateStr(t.date), type: t.type, amt: t.amount, note: t.note, color: t.color }));
+      let evs = []; list.forEach(t => evs.push({ id: t.id, date: fromDateStr(t.date), type: t.type, amt: t.amount, note: t.note, color: t.color }));
       if (evs.length === 0) { return out([], 0, 0, 0, null); }
 
       // Check if there are any withdrawals — if not, no debt simulation needed
@@ -3593,7 +4245,7 @@
         sortedEvs.forEach(e => {
           if (e.type === 'D') {
             totalDep += e.amt;
-            depositRows.push({ date: e.date, type: 'D', dep: e.amt, wit: 0, bal: 0, segs: [], intAmt: null, note: e.note });
+            depositRows.push({ id: e.id, date: e.date, type: 'D', dep: e.amt, wit: 0, bal: 0, segs: [], intAmt: null, note: e.note });
           }
         });
         return out(depositRows, 0, totalDep, 0, null);
@@ -3654,12 +4306,12 @@
           }
         } else if (ev.type === 'W') {
           closeSeg(ed, false); debt = Math.round((debt + ev.amt) * 100) / 100; totalWith += ev.amt;
-          rows.push({ date: ed, type: 'W', dep: 0, wit: ev.amt, bal: debt, segs: [], intAmt: null, note: ev.note, color: ev.color });
+          rows.push({ id: ev.id, date: ed, type: 'W', dep: 0, wit: ev.amt, bal: debt, segs: [], intAmt: null, note: ev.note, color: ev.color });
           lastDate = (lastDate && lastDate > ed) ? lastDate : ed; // Never go backwards
         } else if (ev.type === 'D') {
           if (debt <= 0 && pendingInterest <= 0) {
             totalDep += ev.amt;
-            rows.push({ date: ed, type: 'D', dep: ev.amt, wit: 0, bal: 0, segs: [], intAmt: null, note: ev.note, color: ev.color });
+            rows.push({ id: ev.id, date: ed, type: 'D', dep: ev.amt, wit: 0, bal: 0, segs: [], intAmt: null, note: ev.note, color: ev.color });
             lastDate = (lastDate && lastDate > ed) ? lastDate : ed;
             continue;
           }
@@ -3677,12 +4329,12 @@
 
           if (principalReduction >= debt && pendingInterest === 0) {
             debt = 0;
-            rows.push({ date: ed, type: 'F', dep, wit: 0, bal: 0, segs: [], intAmt: null, note: ev.note, color: ev.color });
+            rows.push({ id: ev.id, date: ed, type: 'F', dep, wit: 0, bal: 0, segs: [], intAmt: null, note: ev.note, color: ev.color });
             closedDate = ed;
             done = true;
           } else {
             debt = Math.round((debt - principalReduction) * 100) / 100;
-            rows.push({ date: ed, type: 'D', dep, wit: 0, bal: debt, segs: [], intAmt: null, note: ev.note, color: ev.color });
+            rows.push({ id: ev.id, date: ed, type: 'D', dep, wit: 0, bal: debt, segs: [], intAmt: null, note: ev.note, color: ev.color });
             lastDate = (lastDate && lastDate > ed) ? lastDate : ed;
           }
         }
@@ -3827,6 +4479,7 @@
 
         let tr = document.createElement('tr'); tr.className = `row-${r.type}`;
         tr.dataset.date = toDateStr(r.date);
+        if (r.id != null) tr.dataset.txnId = r.id;
         let label = { W: 'ถอน', I: 'ดอกเบี้ย', D: 'ฝาก', F: 'ปิดบัญชี ✓' }[r.type];
         if (r.note || r.color) {
           const dotHtml = r.color ? `<span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:${getBookmarkHex(r.color)}; margin-right:4px; vertical-align:middle;"></span>` : '';
@@ -3901,8 +4554,546 @@
     window.deleteArchive = deleteArchive;
     window.createNewPlan = createNewPlan;
     window.clearAllTxns = clearAllTxns;
+    // === What-If Scenario Comparator (6 vs 10 months, per-month editable) ===
+    let whatIfType = 'W';
+    let whatIfFillMode = 'split';
+    let whatIfMobileTab = 'A';
+    const whatIfPlans = {
+      A: { months: 6, edited: false, items: [] },
+      B: { months: 10, edited: false, items: [] }
+    };
+
+    function getWhatIfStartMonth() {
+      const el = document.getElementById('wi-start-month');
+      if (el && el.value) return el.value;
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getWhatIfDay() {
+      const el = document.getElementById('wi-day');
+      const val = parseInt(el ? el.value : '25', 10);
+      if (isNaN(val)) return 25;
+      return Math.max(1, Math.min(31, val));
+    }
+
+    function getWhatIfBaseAmount() {
+      const el = document.getElementById('wi-amount');
+      const val = parseFloat(el ? el.value : '0');
+      return isNaN(val) || val < 0 ? 0 : val;
+    }
+
+    function getWhatIfMonths(key) {
+      const el = document.getElementById(key === 'A' ? 'wi-months-a' : 'wi-months-b');
+      const fallback = key === 'A' ? 6 : 10;
+      const val = parseInt(el ? el.value : String(fallback), 10);
+      if (isNaN(val)) return fallback;
+      return Math.max(1, Math.min(36, val));
+    }
+
+    function makeMonthDateStr(startMonthStr, offsetIdx, dayNum) {
+      const [sy, sm] = startMonthStr.split('-').map(Number);
+      const totalM = (sm - 1) + offsetIdx;
+      const cy = sy + Math.floor(totalM / 12);
+      const cm = (totalM % 12) + 1;
+      const maxDay = new Date(cy, cm, 0).getDate();
+      const d = Math.min(dayNum, maxDay);
+      return toDateStr(new Date(cy, cm - 1, d));
+    }
+
+    function buildWhatIfItems(months, baseAmt, fillMode, startMonthStr, dayNum) {
+      const items = [];
+      let running = 0;
+      for (let i = 0; i < months; i++) {
+        let amt = 0;
+        if (fillMode === 'split') {
+          if (i === months - 1) {
+            amt = Math.max(0, Math.round((baseAmt - running) * 100) / 100);
+          } else {
+            amt = Math.round((baseAmt / months) * 100) / 100;
+            running = Math.round((running + amt) * 100) / 100;
+          }
+        } else {
+          amt = Math.round(baseAmt * 100) / 100;
+        }
+        items.push({
+          date: makeMonthDateStr(startMonthStr, i, dayNum),
+          amount: amt
+        });
+      }
+      return items;
+    }
+
+    function syncPlanFromSetup(key, { forceReset = false, rebuildDates = false } = {}) {
+      const plan = whatIfPlans[key];
+      const months = getWhatIfMonths(key);
+      const startMonth = getWhatIfStartMonth();
+      const dayNum = getWhatIfDay();
+      const baseAmt = getWhatIfBaseAmount();
+      const defaults = buildWhatIfItems(months, baseAmt, whatIfFillMode, startMonth, dayNum);
+
+      if (forceReset || !plan.edited || plan.items.length === 0) {
+        plan.months = months;
+        plan.edited = false;
+        plan.items = defaults;
+        return true;
+      }
+
+      let structureChanged = false;
+      if (rebuildDates) {
+        for (let i = 0; i < Math.min(plan.items.length, months); i++) {
+          plan.items[i].date = defaults[i].date;
+        }
+        structureChanged = true;
+      }
+
+      if (plan.items.length !== months) {
+        if (months < plan.items.length) {
+          plan.items = plan.items.slice(0, months);
+        } else {
+          const bulkEl = document.getElementById(`wi-bulk-amt-${key}`);
+          const bulkRaw = bulkEl ? bulkEl.value.trim() : '';
+          const bulkVal = bulkRaw !== '' ? parseFloat(bulkRaw) : NaN;
+          const hasBulk = !isNaN(bulkVal) && bulkVal >= 0;
+          for (let i = plan.items.length; i < months; i++) {
+            plan.items.push({
+              date: defaults[i].date,
+              amount: hasBulk ? Math.round(bulkVal * 100) / 100 : defaults[i].amount
+            });
+          }
+        }
+        plan.months = months;
+        structureChanged = true;
+      }
+
+      return structureChanged;
+    }
+
+    function renderWhatIfPlanRows(key) {
+      const lower = key.toLowerCase();
+      const container = document.getElementById(`wi-rows-${lower}`);
+      if (!container) return;
+      const plan = whatIfPlans[key];
+
+      document.getElementById(`wi-head-months-${lower}`).textContent = String(plan.months);
+      document.getElementById(`wi-tab-months-${lower}`).textContent = String(plan.months);
+
+      container.innerHTML = plan.items.map((item, idx) => `
+        <div class="whatif-row">
+          <span class="whatif-row-idx">#${idx + 1}</span>
+          <input type="date" class="wi-date-input" value="${item.date}" aria-label="วันที่งวดที่ ${idx + 1} แผน ${key}" onchange="onWhatIfRowDateChange('${key}', ${idx}, this.value)">
+          <input type="number" inputmode="decimal" min="0" step="100" class="wi-amt-input" id="wi-amt-${key}-${idx}" value="${item.amount}" aria-label="ยอดเงินงวดที่ ${idx + 1} แผน ${key}" oninput="onWhatIfRowAmountInput('${key}', ${idx}, this.value)">
+          <button type="button" class="wi-row-zero" onclick="zeroWhatIfRow('${key}', ${idx})" title="ตั้งงวดนี้เป็น 0" aria-label="ตั้งงวดที่ ${idx + 1} เป็น 0">0</button>
+        </div>
+      `).join('');
+
+      updateWhatIfPlanMeta(key);
+    }
+
+    function updateWhatIfPlanMeta(key) {
+      const lower = key.toLowerCase();
+      const plan = whatIfPlans[key];
+      const total = plan.items.reduce((acc, it) => acc + (it.amount > 0 ? it.amount : 0), 0);
+      const activeCount = plan.items.filter(it => it.amount > 0).length;
+
+      const totalEl = document.getElementById(`wi-total-${lower}`);
+      if (totalEl) totalEl.textContent = fn(total);
+
+      const badgeEl = document.getElementById(`wi-edited-badge-${key}`);
+      if (badgeEl) badgeEl.classList.toggle('show', plan.edited);
+
+      const applyBtn = document.getElementById(`wi-apply-${lower}`);
+      if (applyBtn) {
+        applyBtn.textContent = `+ เพิ่มแผน ${key} (${activeCount} งวด · ${fn(total)} บ.)`;
+      }
+    }
+
+    function getPeakDebt(rows) {
+      let peak = 0;
+      for (const r of rows) {
+        if (r.bal > peak) peak = r.bal;
+      }
+      return peak;
+    }
+
+    function formatSignedMoney(diff) {
+      const rounded = Math.round(diff * 100) / 100;
+      if (rounded === 0) return 'เท่าเดิม (0.00)';
+      return `${rounded > 0 ? '+' : '−'}${fn(Math.abs(rounded))} บ.`;
+    }
+
+    function formatClosedCompare(curDate, baseDate) {
+      if (!curDate && !baseDate) return '<span class="whatif-sub-diff">ยังไม่ปิดหนี้</span>';
+      if (curDate && !baseDate) return '<span class="whatif-sub-diff good">ปิดหนี้ได้</span>';
+      if (!curDate && baseDate) return '<span class="whatif-sub-diff bad">ยืดจนยังไม่ปิดใน 5 ปี</span>';
+      const days = dbDiff(baseDate, curDate);
+      if (days === 0) return '<span class="whatif-sub-diff">เท่าเดิม</span>';
+      return `<span class="whatif-sub-diff ${days < 0 ? 'good' : 'bad'}">${days > 0 ? 'ช้าลง +' : 'เร็วขึ้น −'}${Math.abs(days)} วัน</span>`;
+    }
+
+    function renderWhatIfComparison() {
+      const area = document.getElementById('whatif-compare-area');
+      if (!area) return;
+
+      const RATE = getRate();
+      const activeTxns = txns.filter(t => !t.hidden);
+      const hiddenCount = txns.length - activeTxns.length;
+
+      const hiddenNoteEl = document.getElementById('wi-hidden-note');
+      if (hiddenNoteEl) {
+        if (hiddenCount > 0) {
+          hiddenNoteEl.style.display = 'flex';
+          hiddenNoteEl.textContent = `👁‍🗨 กำลังคำนวณซ้อนบนแผนที่แสดงอยู่ (ไม่รวม ${hiddenCount} รายการที่ซ่อนอยู่)`;
+        } else {
+          hiddenNoteEl.style.display = 'none';
+        }
+      }
+
+      const toVirtualTxns = (plan) => plan.items
+        .filter(it => it.amount > 0 && it.date)
+        .map(it => ({ type: whatIfType, date: it.date, amount: it.amount, note: '' }));
+
+      const entriesA = toVirtualTxns(whatIfPlans.A);
+      const entriesB = toVirtualTxns(whatIfPlans.B);
+
+      const baseSim = computeSim(activeTxns, RATE);
+      const simA = computeSim([...activeTxns, ...entriesA], RATE);
+      const simB = computeSim([...activeTxns, ...entriesB], RATE);
+
+      const peakBase = getPeakDebt(baseSim.rows);
+      const peakA = getPeakDebt(simA.rows);
+      const peakB = getPeakDebt(simB.rows);
+
+      const sumA = entriesA.reduce((s, e) => s + e.amount, 0);
+      const sumB = entriesB.reduce((s, e) => s + e.amount, 0);
+
+      const diffIntA = simA.totalInt - baseSim.totalInt;
+      const diffIntB = simB.totalInt - baseSim.totalInt;
+      const diffPeakA = peakA - peakBase;
+      const diffPeakB = peakB - peakBase;
+
+      const totalImpactA = (whatIfType === 'W' ? sumA : -sumA) + diffIntA;
+      const totalImpactB = (whatIfType === 'W' ? sumB : -sumB) + diffIntB;
+      const diffBvsA = Math.round((simB.totalInt - simA.totalInt) * 100) / 100;
+      const diffTotalBvsA = Math.round((totalImpactB - totalImpactA) * 100) / 100;
+      const sumsDiffer = Math.round((sumB - sumA) * 100) / 100 !== 0;
+
+      let vsText = 'ดอกเบี้ยธนวัฏรวมเท่ากัน';
+      let vsStyle = '';
+      if (sumsDiffer && whatIfType === 'W') {
+        if (diffTotalBvsA > 0) {
+          vsText = `แผน B (${whatIfPlans.B.months} ด.) ต้นทุนรวม (ยอดแผน + ดอกเบี้ยธนวัฏ) สูงกว่า แผน A: +${fn(diffTotalBvsA)} บาท (ดอกเบี้ยธนวัฏ ${formatSignedMoney(diffBvsA)})`;
+          vsStyle = 'background: var(--danger-light); border-color: #f5c2c7; color: var(--danger);';
+        } else if (diffTotalBvsA < 0) {
+          vsText = `แผน B (${whatIfPlans.B.months} ด.) ต้นทุนรวม (ยอดแผน + ดอกเบี้ยธนวัฏ) ต่ำกว่า แผน A: −${fn(Math.abs(diffTotalBvsA))} บาท (ดอกเบี้ยธนวัฏ ${formatSignedMoney(diffBvsA)})`;
+          vsStyle = 'background: var(--green-light); border-color: #b6d9c5; color: var(--green);';
+        } else {
+          vsText = `ต้นทุนรวม แผน A และ แผน B เท่ากัน (ดอกเบี้ยธนวัฏ ${formatSignedMoney(diffBvsA)})`;
+        }
+      } else if (diffBvsA > 0) {
+        vsText = `แผน B (${whatIfPlans.B.months} ด.) เสียดอกเบี้ยมากกว่า แผน A (${whatIfPlans.A.months} ด.): +${fn(diffBvsA)} บาท`;
+        vsStyle = 'background: var(--danger-light); border-color: #f5c2c7; color: var(--danger);';
+      } else if (diffBvsA < 0) {
+        vsText = `แผน B (${whatIfPlans.B.months} ด.) ประหยัดดอกเบี้ยกว่า แผน A (${whatIfPlans.A.months} ด.): −${fn(Math.abs(diffBvsA))} บาท`;
+        vsStyle = 'background: var(--green-light); border-color: #b6d9c5; color: var(--green);';
+      }
+
+      let closeVsText = '';
+      if (simA.closedDate && simB.closedDate) {
+        const dDiff = dbDiff(simA.closedDate, simB.closedDate);
+        if (dDiff !== 0) {
+          closeVsText = `ปิดหนี้${dDiff > 0 ? 'ช้ากว่า' : 'เร็วกว่า'} ${Math.abs(dDiff)} วัน`;
+        }
+      }
+
+      area.innerHTML = `
+        <div class="whatif-diff-banner" style="${vsStyle}">
+          <span>📊 ${vsText}</span>
+          ${closeVsText ? `<span style="font-size:11px; opacity:0.9;">(${closeVsText})</span>` : ''}
+        </div>
+        <div class="whatif-table-wrap" tabindex="0" role="region" aria-labelledby="whatif-cmp-caption" style="margin-top:8px;">
+          <table class="whatif-cmp-table">
+            <caption id="whatif-cmp-caption">ตารางเปรียบเทียบผลกระทบดอกเบี้ยระหว่างแผนเดิม แผน A และแผน B</caption>
+            <thead>
+              <tr>
+                <th>รายการเปรียบเทียบ</th>
+                <th>แผนเดิม</th>
+                <th class="col-a">แผน A (${whatIfPlans.A.months} ด.)</th>
+                <th class="col-b">แผน B (${whatIfPlans.B.months} ด.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>ดอกเบี้ยรวม</th>
+                <td><div class="whatif-main-val" style="color:var(--warn);">${fn(baseSim.totalInt)}</div></td>
+                <td>
+                  <div class="whatif-main-val" style="color:var(--warn);">${fn(simA.totalInt)}</div>
+                  <div class="whatif-sub-diff ${diffIntA > 0 ? 'bad' : diffIntA < 0 ? 'good' : ''}">${formatSignedMoney(diffIntA)}</div>
+                </td>
+                <td>
+                  <div class="whatif-main-val" style="color:var(--warn);">${fn(simB.totalInt)}</div>
+                  <div class="whatif-sub-diff ${diffIntB > 0 ? 'bad' : diffIntB < 0 ? 'good' : ''}">${formatSignedMoney(diffIntB)}</div>
+                </td>
+              </tr>
+              <tr>
+                <th>ยอดหนี้สูงสุด</th>
+                <td><div class="whatif-main-val">${fn(peakBase)}</div></td>
+                <td>
+                  <div class="whatif-main-val">${fn(peakA)}</div>
+                  <div class="whatif-sub-diff ${diffPeakA > 0 ? 'bad' : diffPeakA < 0 ? 'good' : ''}">${formatSignedMoney(diffPeakA)}</div>
+                </td>
+                <td>
+                  <div class="whatif-main-val">${fn(peakB)}</div>
+                  <div class="whatif-sub-diff ${diffPeakB > 0 ? 'bad' : diffPeakB < 0 ? 'good' : ''}">${formatSignedMoney(diffPeakB)}</div>
+                </td>
+              </tr>
+              <tr>
+                <th>ยอดเพิ่มตามแผน</th>
+                <td><div class="whatif-main-val">—</div></td>
+                <td>
+                  <div class="whatif-main-val" style="color:${whatIfType === 'W' ? 'var(--danger)' : 'var(--green)'};">${fn(sumA)}</div>
+                  <div class="whatif-sub-diff">${entriesA.length} งวด</div>
+                </td>
+                <td>
+                  <div class="whatif-main-val" style="color:${whatIfType === 'W' ? 'var(--danger)' : 'var(--green)'};">${fn(sumB)}</div>
+                  <div class="whatif-sub-diff">${entriesB.length} งวด</div>
+                </td>
+              </tr>
+              <tr>
+                <th>${whatIfType === 'W' ? 'ภาระรวม (แผน+ดอกเบี้ย)' : 'ยอดสุทธิ (แผน+ดอกเบี้ย)'}</th>
+                <td><div class="whatif-main-val">—</div></td>
+                <td>
+                  <div class="whatif-main-val" style="color:${whatIfType === 'W' ? 'var(--danger)' : 'var(--green)'};">${fn(whatIfType === 'W' ? totalImpactA : (sumA - diffIntA))}</div>
+                  <div class="whatif-sub-diff">แผน ${fn(sumA)} ${diffIntA >= 0 ? '+' : '−'} ดอกเบี้ย ${fn(Math.abs(diffIntA))}</div>
+                </td>
+                <td>
+                  <div class="whatif-main-val" style="color:${whatIfType === 'W' ? 'var(--danger)' : 'var(--green)'};">${fn(whatIfType === 'W' ? totalImpactB : (sumB - diffIntB))}</div>
+                  <div class="whatif-sub-diff">แผน ${fn(sumB)} ${diffIntB >= 0 ? '+' : '−'} ดอกเบี้ย ${fn(Math.abs(diffIntB))}</div>
+                </td>
+              </tr>
+              <tr>
+                <th>ปิดหนี้วันที่</th>
+                <td><div class="whatif-main-val" style="font-size:12px;">${baseSim.closedDate ? fd(baseSim.closedDate) : '—'}</div></td>
+                <td>
+                  <div class="whatif-main-val" style="font-size:12px;">${simA.closedDate ? fd(simA.closedDate) : '—'}</div>
+                  ${formatClosedCompare(simA.closedDate, baseSim.closedDate)}
+                </td>
+                <td>
+                  <div class="whatif-main-val" style="font-size:12px;">${simB.closedDate ? fd(simB.closedDate) : '—'}</div>
+                  ${formatClosedCompare(simB.closedDate, baseSim.closedDate)}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openWhatIfModal() {
+      const dialog = document.getElementById('whatif-modal');
+      if (!dialog) return;
+
+      const startEl = document.getElementById('wi-start-month');
+      if (startEl && !startEl.value) {
+        const now = new Date();
+        startEl.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      syncPlanFromSetup('A');
+      syncPlanFromSetup('B');
+      renderWhatIfPlanRows('A');
+      renderWhatIfPlanRows('B');
+      renderWhatIfComparison();
+
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function closeWhatIfModal() {
+      const dialog = document.getElementById('whatif-modal');
+      if (dialog && dialog.open) dialog.close();
+    }
+
+    function setWhatIfType(t) {
+      whatIfType = t;
+      document.getElementById('wi-type-W').className = t === 'W' ? 'active-W' : '';
+      document.getElementById('wi-type-D').className = t === 'D' ? 'active-D' : '';
+      renderWhatIfComparison();
+    }
+
+    function setWhatIfFillMode(mode) {
+      whatIfFillMode = mode;
+      document.getElementById('wi-mode-split').className = mode === 'split' ? 'active' : '';
+      document.getElementById('wi-mode-fixed').className = mode === 'fixed' ? 'active' : '';
+      const lbl = document.getElementById('wi-amount-label');
+      if (lbl) lbl.textContent = mode === 'split' ? 'ยอดตั้งต้นรวม (ไม่บังคับ)' : 'ยอดตั้งต้นต่อเดือน (ไม่บังคับ)';
+      onWhatIfSetupChange();
+    }
+
+    function clearWhatIfAmount() {
+      const el = document.getElementById('wi-amount');
+      if (el) {
+        el.value = '';
+        el.focus();
+        onWhatIfSetupChange();
+      }
+    }
+
+    function onWhatIfSetupChange(opts = {}) {
+      if (syncPlanFromSetup('A', opts)) renderWhatIfPlanRows('A');
+      if (syncPlanFromSetup('B', opts)) renderWhatIfPlanRows('B');
+      renderWhatIfComparison();
+    }
+
+    function resetWhatIfSchedules() {
+      const bulkA = document.getElementById('wi-bulk-amt-A');
+      const bulkB = document.getElementById('wi-bulk-amt-B');
+      if (bulkA) bulkA.value = '';
+      if (bulkB) bulkB.value = '';
+      syncPlanFromSetup('A', { forceReset: true });
+      syncPlanFromSetup('B', { forceReset: true });
+      renderWhatIfPlanRows('A');
+      renderWhatIfPlanRows('B');
+      renderWhatIfComparison();
+    }
+
+    function applyWhatIfBulkAmount(key) {
+      const inputEl = document.getElementById(`wi-bulk-amt-${key}`);
+      const plan = whatIfPlans[key];
+      if (!inputEl || !plan) return;
+      const raw = inputEl.value.trim();
+      const val = parseFloat(raw);
+      if (raw === '' || isNaN(val) || val < 0) {
+        inputEl.focus();
+        return;
+      }
+      const rounded = Math.round(val * 100) / 100;
+      plan.items.forEach((item, idx) => {
+        item.amount = rounded;
+        const rowEl = document.getElementById(`wi-amt-${key}-${idx}`);
+        if (rowEl) rowEl.value = String(rounded);
+      });
+      plan.edited = true;
+      updateWhatIfPlanMeta(key);
+      renderWhatIfComparison();
+    }
+
+    function onWhatIfRowAmountInput(key, idx, val) {
+      const plan = whatIfPlans[key];
+      if (!plan || !plan.items[idx]) return;
+      const num = parseFloat(val);
+      plan.items[idx].amount = isNaN(num) || num < 0 ? 0 : num;
+      plan.edited = true;
+      updateWhatIfPlanMeta(key);
+      renderWhatIfComparison();
+    }
+
+    function onWhatIfRowDateChange(key, idx, val) {
+      const plan = whatIfPlans[key];
+      if (!plan || !plan.items[idx] || !val) return;
+      plan.items[idx].date = val;
+      plan.edited = true;
+      updateWhatIfPlanMeta(key);
+      renderWhatIfComparison();
+    }
+
+    function zeroWhatIfRow(key, idx) {
+      const plan = whatIfPlans[key];
+      if (!plan || !plan.items[idx]) return;
+      plan.items[idx].amount = 0;
+      plan.edited = true;
+      const inputEl = document.getElementById(`wi-amt-${key}-${idx}`);
+      if (inputEl) inputEl.value = '0';
+      updateWhatIfPlanMeta(key);
+      renderWhatIfComparison();
+    }
+
+    function setWhatIfMobileTab(key) {
+      whatIfMobileTab = key;
+      document.getElementById('wi-tab-a').classList.toggle('active', key === 'A');
+      document.getElementById('wi-tab-b').classList.toggle('active', key === 'B');
+      document.getElementById('wi-card-a').classList.toggle('mobile-hidden', key !== 'A');
+      document.getElementById('wi-card-b').classList.toggle('mobile-hidden', key !== 'B');
+    }
+
+    function applyWhatIfPlan(key) {
+      const plan = whatIfPlans[key];
+      if (!plan) return;
+      const validItems = plan.items.filter(it => it.amount > 0 && it.date);
+      if (validItems.length === 0) {
+        alert('ไม่มียอดเงินที่มากกว่า 0 ในแผนนี้');
+        return;
+      }
+      const total = validItems.reduce((s, it) => s + it.amount, 0);
+      const typeLabel = whatIfType === 'W' ? 'ถอนเงิน' : 'ฝากชำระ';
+      if (!confirm(`ยืนยันเพิ่มแผน ${key} (${typeLabel} ${validItems.length} งวด รวม ${fn(total)} บาท) ลงในรายการจริง?`)) {
+        return;
+      }
+
+      const noteEl = document.getElementById('wi-note');
+      const noteVal = noteEl && noteEl.value.trim()
+        ? noteEl.value.trim()
+        : `ผ่อน ${plan.months} เดือน`;
+
+      let firstAddedId = null;
+      let firstAddedDate = null;
+      for (const it of validItems) {
+        const newId = nextId++;
+        if (firstAddedId === null) {
+          firstAddedId = newId;
+          firstAddedDate = it.date;
+        }
+        txns.push({
+          id: newId,
+          type: whatIfType,
+          date: it.date,
+          amount: it.amount,
+          note: noteVal,
+          color: ''
+        });
+      }
+
+      saveData();
+      renderLeft();
+      simulate();
+      closeWhatIfModal();
+      if (firstAddedId !== null) {
+        setTimeout(() => {
+          scrollToTxn(firstAddedId, firstAddedDate);
+        }, 100);
+      }
+    }
+
+    // Light-dismiss fallback for browsers without native <dialog closedby="any">
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const wiDialog = document.getElementById('whatif-modal');
+      if (wiDialog) {
+        const isOutside = (e) => {
+          const r = wiDialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        wiDialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e); });
+        wiDialog.addEventListener('pointerup', (e) => { if (pressedOutside && isOutside(e)) wiDialog.close(); });
+      }
+    }
+
     window.toggleAddTxnModal = toggleAddTxnModal;
     window.updateAddTxnPreview = updateAddTxnPreview;
+    window.clearAddTxnAmount = clearAddTxnAmount;
+    window.clearRecAmount = clearRecAmount;
+    window.openWhatIfModal = openWhatIfModal;
+    window.closeWhatIfModal = closeWhatIfModal;
+    window.setWhatIfType = setWhatIfType;
+    window.setWhatIfFillMode = setWhatIfFillMode;
+    window.clearWhatIfAmount = clearWhatIfAmount;
+    window.onWhatIfSetupChange = onWhatIfSetupChange;
+    window.resetWhatIfSchedules = resetWhatIfSchedules;
+    window.applyWhatIfBulkAmount = applyWhatIfBulkAmount;
+    window.onWhatIfRowAmountInput = onWhatIfRowAmountInput;
+    window.onWhatIfRowDateChange = onWhatIfRowDateChange;
+    window.zeroWhatIfRow = zeroWhatIfRow;
+    window.setWhatIfMobileTab = setWhatIfMobileTab;
+    window.applyWhatIfPlan = applyWhatIfPlan;
     window.confirmAddTxn = confirmAddTxn;
     window.selectAddTxnColor = selectAddTxnColor;
     window.selectRecColor = selectRecColor;
@@ -3968,7 +5159,7 @@
       }
     }
 
-    function scrollToTxn(id, dateStr) {
+    function scrollToTxn(id) {
       // 1. Scroll left list to the specific transaction item
       const txnEl = document.querySelector(`.txn-item[data-id="${id}"]`);
       if (txnEl) {
@@ -3977,31 +5168,16 @@
         setTimeout(() => txnEl.classList.remove('highlight-pulse'), 2000);
       }
 
-      // 2. Scroll table to the closest row for that date
-      const rows = document.querySelectorAll('#tb tr[data-date]');
-      if (rows.length > 0) {
-        const targetDate = fromDateStr(dateStr);
-        targetDate.setHours(0, 0, 0, 0);
-        let closestRow = null;
-        let minDiff = Infinity;
-        rows.forEach(row => {
-          const dStr = row.dataset.date;
-          if (dStr) {
-            const d = fromDateStr(dStr);
-            d.setHours(0, 0, 0, 0);
-            const diff = Math.abs(d - targetDate);
-            if (diff < minDiff) {
-              minDiff = diff;
-              closestRow = row;
-            }
-          }
-        });
-        if (closestRow) {
-          closestRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          closestRow.classList.add('highlight-pulse');
-          setTimeout(() => closestRow.classList.remove('highlight-pulse'), 2000);
-        }
+      // Prefer the exact transaction when a day has multiple entries.
+      const exact = document.querySelector(`#tb tr[data-txn-id="${id}"]`);
+      if (exact) {
+        exact.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        exact.classList.add('highlight-pulse');
+        setTimeout(() => exact.classList.remove('highlight-pulse'), 2000);
+        return;
       }
+      // A filtered or post-payoff transaction has no matching row.
+      // Never highlight an unrelated transaction in its place.
     }
 
     window.scrollToCurrentDateTxn = scrollToCurrentDateTxn;
