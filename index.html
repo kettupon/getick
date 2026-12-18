@@ -121,9 +121,265 @@
         .billget-wrapper #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 
+        /* BillGet annual overview — isolated from Getick and existing tabs */
+        .billget-wrapper .annual-page { color:#18372e; padding:24px 24px 36px; max-width:1440px; margin:auto; }
+        .billget-wrapper.annual-active { background:#f3f6f5; }
+        .billget-wrapper.annual-active #billget-main { max-width: none; }
+        .billget-wrapper.annual-active #billget-header-inner { max-width:1440px; }
+        .billget-wrapper.annual-active #nav-annual { color:#11634f; }
+        .billget-wrapper .annual-page button:focus-visible, .billget-wrapper .annual-page select:focus-visible { outline:2px solid #16947b; outline-offset:2px; }
+        .billget-wrapper .annual-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap; }
+        .billget-wrapper .annual-heading h2 { font-size:clamp(25px, 3.5vw, 36px); font-weight:600; line-height:1.2; letter-spacing:-.025em; }
+        .billget-wrapper .annual-heading p { color:#6b817b; font-size:14px; margin-top:7px; }
+        .billget-wrapper .annual-actions { display:flex; align-items:center; gap:10px; }
+        .billget-wrapper .annual-select { background:#fff; border:1px solid #dce6e1; color:#214238; padding:9px 12px; border-radius:10px; font-size:13px; max-width:100%; }
+        .billget-wrapper .annual-primary { display:inline-flex; gap:8px; align-items:center; padding:10px 15px; color:#fff; background:#11634f; border-radius:10px; font-size:13px; font-weight:500; white-space:nowrap; }
+        .billget-wrapper .annual-primary:hover { background:#0b5140; }
+        .billget-wrapper .annual-hero { display:grid; grid-template-columns:minmax(230px,1fr) minmax(0,3fr); background:#103e34; color:#fff; border-radius:22px; padding:24px 26px; gap:26px; margin-bottom:22px; }
+        .billget-wrapper .annual-summary { min-width:0; border-right:1px solid #ffffff20; padding-right:25px; display:flex; flex-direction:column; justify-content:center; }
+        .billget-wrapper .annual-kicker, .billget-wrapper .annual-summary dt { color:#b4d9ce; font-size:13px; }
+        .billget-wrapper #annual-total { font-size:clamp(32px, 4vw, 45px); line-height:1.2; font-weight:600; letter-spacing:-.04em; font-variant-numeric:tabular-nums; margin:10px 0 22px; overflow-wrap:anywhere; }
+        .billget-wrapper .annual-summary dl { display:grid; gap:10px; }
+        .billget-wrapper .annual-summary dl div { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+        .billget-wrapper .annual-summary dd { font-size:15px; font-weight:500; text-align:right; font-variant-numeric:tabular-nums; }
+        .billget-wrapper .annual-summary .peak, .billget-wrapper .annual-summary .peak dt { color:#ffd096; }
+        .billget-wrapper .annual-chart { min-width:0; }
+        .billget-wrapper .annual-chart-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:13px; }
+        .billget-wrapper .annual-chart-head h3 { font-weight:500; font-size:14px; }
+        .billget-wrapper .annual-chart-head span { color:#b4d9ce; font-size:11px; text-align:right; }
+        .billget-wrapper .annual-chart-scroll { overflow-x:auto; scrollbar-color:#39695d transparent; scrollbar-width:thin; padding-bottom:3px; }
+        .billget-wrapper #annual-bars { display:grid; grid-template-columns:repeat(12,minmax(60px,1fr)); min-width:775px; gap:5px; padding-top:20px; background:repeating-linear-gradient(to top,transparent 0,transparent 34px,#ffffff14 34px,#ffffff14 35px) 0 20px / 100% 140px no-repeat; }
+        .billget-wrapper .annual-bar { height:167px; display:grid; grid-template-rows:140px 27px; min-width:0; color:#c0dfd6; padding:0 2px; position:relative; border-radius:6px; }
+        .billget-wrapper .annual-bar:hover, .billget-wrapper .annual-bar[aria-pressed="true"] { background:#ffffff10; }
+        .billget-wrapper .annual-bar-track { position:relative; display:flex; align-items:flex-end; justify-content:center; width:100%; border-bottom:1px solid #ffffff19; }
+        .billget-wrapper .annual-bar-fill { width:65%; max-width:48px; border-radius:6px 6px 3px 3px; background:#7fd6bb; height:var(--bar-height); }
+        .billget-wrapper .annual-bar-amount { position:absolute; bottom:calc(var(--bar-height) + 3px); font-size:11px; font-weight:500; color:#fff; font-variant-numeric:tabular-nums; white-space:nowrap; }
+        .billget-wrapper .annual-bar.peak .annual-bar-fill { background:#ffd096; }
+        .billget-wrapper .annual-bar.peak .annual-bar-amount { color:#ffd096; }
+        .billget-wrapper .annual-bar-month { font-size:12px; align-self:end; }
+        .billget-wrapper .annual-card { background:#fff; border:1px solid #e5ece8; border-radius:18px; overflow:hidden; margin-bottom:18px; }
+        .billget-wrapper .annual-table-head { padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+        .billget-wrapper .annual-table-head h3 { font-size:19px; font-weight:600; }
+        .billget-wrapper .annual-table-head h3 small { font-size:12px; font-weight:400; color:#758b82; margin-left:9px; }
+        .billget-wrapper .annual-table-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .billget-wrapper .annual-segment { display:flex; background:#edf2ef; border-radius:11px; padding:4px; }
+        .billget-wrapper .annual-segment button { border-radius:8px; padding:6px 13px; font-size:13px; color:#647e73; white-space:nowrap; }
+        .billget-wrapper .annual-segment button[aria-pressed="true"] { color:#18372e; background:white; font-weight:500; box-shadow:0 1px 3px #223a3010; }
+        .billget-wrapper .annual-table-scroll { overflow-x:auto; scrollbar-width:thin; scrollbar-color:#c2d8ce #f3f6f5; }
+        .billget-wrapper .annual-table { border-collapse:separate; border-spacing:0; width:100%; font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+        .billget-wrapper .annual-table.year { min-width:1120px; }
+        .billget-wrapper .annual-table.month { min-width:620px; }
+        .billget-wrapper .annual-table th, .billget-wrapper .annual-table td { padding:13px 10px; text-align:right; border-bottom:1px solid #edf1ef; }
+        .billget-wrapper .annual-table thead th { color:#6b8178; background:#f3f6f5; font-weight:500; }
+        .billget-wrapper .annual-table th:first-child, .billget-wrapper .annual-table td:first-child { text-align:left; position:sticky; left:0; z-index:1; min-width:145px; max-width:220px; padding-left:20px; background:white; }
+        .billget-wrapper .annual-table thead th:first-child { background:#f3f6f5; }
+        .billget-wrapper .annual-table td:first-child { white-space:normal; }
+        .billget-wrapper .annual-table tr:last-child td { border-bottom:0; }
+        .billget-wrapper .annual-table .peak-col { background:#fff5e8; color:#9b5b22; }
+        .billget-wrapper .annual-table .year-total { font-weight:600; padding-right:20px; }
+        .billget-wrapper .annual-table tfoot th { background:#e0f0ea !important; color:#173e31; font-weight:600; border:0; }
+        .billget-wrapper .annual-table .annual-value { display:block; width:100%; text-align:right; padding:2px 0; border-radius:4px; }
+        .billget-wrapper .annual-table button.annual-value:hover { color:#08735a; text-decoration:underline; }
+        .billget-wrapper .annual-table .missing { color:#a4b3ad; }
+        .billget-wrapper .annual-table .recorded-paid::after { content:''; display:inline-block; margin-left:4px; width:5px; height:5px; border-radius:50%; background:#3ca88c; vertical-align:middle; }
+        .billget-wrapper .annual-card-label { display:flex; align-items:center; gap:8px; font-weight:500; overflow-wrap:anywhere; }
+        .billget-wrapper .annual-card-dot { height:9px; width:9px; border-radius:50%; flex-shrink:0; }
+        .billget-wrapper .annual-inactive { display:block; color:#80948c; font-size:10px; font-weight:400; margin-top:3px; }
+        .billget-wrapper .annual-footnote { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:13px 20px; font-size:11px; color:#789087; }
+        .billget-wrapper .annual-legend { display:flex; align-items:center; gap:6px; }
+        .billget-wrapper .annual-legend span { display:block; width:7px; height:7px; border-radius:50%; background:#3ca88c; }
+        .billget-wrapper .annual-empty { padding:32px 20px; color:#6b8178; font-size:14px; text-align:center; }
+        .billget-wrapper .annual-status-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:18px; }
+        .billget-wrapper .annual-stat { background:white; border:1px solid #e5ece8; border-radius:15px; padding:15px 18px; }
+        .billget-wrapper .annual-stat p { color:#6d8279; font-size:12px; }
+        .billget-wrapper .annual-stat strong { display:block; font-size:24px; font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; margin-top:4px; }
+        .billget-wrapper .annual-usage { padding:18px 20px; }
+        .billget-wrapper .annual-usage summary { cursor:pointer; font-size:14px; font-weight:500; }
+        .billget-wrapper .annual-usage-note { color:#789087; font-size:11px; margin:8px 0 14px; }
+        .billget-wrapper .annual-usage-track { height:6px; border-radius:20px; background:#e4eee9; overflow:hidden; }
+        .billget-wrapper .annual-usage-track div { height:100%; border-radius:20px; background:#329b7d; }
+        .billget-wrapper .annual-status { font-size:11px; border-radius:5px; padding:3px 7px; display:inline-block; }
+        .billget-wrapper .annual-status.paid { color:#137a59; background:#e8f6ef; }
+        .billget-wrapper .annual-status.unpaid { color:#a05d29; background:#fff2e4; }
+        .billget-wrapper .annual-status.none { color:#84958e; background:#f1f5f3; }
+        @media(max-width:850px) {
+            .billget-wrapper .annual-page { padding:18px 14px 28px; }
+            .billget-wrapper .annual-hero { grid-template-columns:minmax(0,1fr); gap:18px; padding:20px; }
+            .billget-wrapper .annual-summary { border-right:0; border-bottom:1px solid #ffffff20; padding:0 0 17px; }
+            .billget-wrapper #annual-total { margin-bottom:14px; }
+        }
+        @media(max-width:540px) {
+            .billget-wrapper .annual-heading { gap:12px; margin-bottom:16px; }
+            .billget-wrapper .annual-actions { width:100%; justify-content:space-between; }
+            .billget-wrapper .annual-card, .billget-wrapper .annual-hero { border-radius:15px; }
+            .billget-wrapper .annual-hero { padding:16px; margin-bottom:14px; }
+            .billget-wrapper .annual-table-head { padding:15px 12px; }
+            .billget-wrapper .annual-table-controls { width:100%; }
+            .billget-wrapper .annual-table-controls select { flex:1; min-width:0; }
+            .billget-wrapper .annual-table th:first-child, .billget-wrapper .annual-table td:first-child { min-width:122px; width:122px; max-width:122px; padding-left:12px; }
+            .billget-wrapper .annual-status-grid { grid-template-columns:1fr; gap:8px; }
+            .billget-wrapper .annual-stat { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 14px; }
+            .billget-wrapper .annual-stat strong { font-size:19px; margin:0; text-align:right; }
+            .billget-wrapper .annual-footnote { padding:11px 12px; }
+        }
+
         /* =====================================
            TICKET_MSTR Specific Styles
         ===================================== */
+        /* GETICK: My Wish Lists (isolated from other Getick views and BillGet) */
+        .ticketmstr-wrapper .wish-page { color:#111; min-height:100vh; background:#f0f0f0; padding:20px 16px 48px; }
+        .ticketmstr-wrapper .wish-shell { max-width:780px; margin:0 auto; }
+        .ticketmstr-wrapper .wish-top { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fff; border:2px solid #111; padding:12px 15px; margin-bottom:19px; }
+        .ticketmstr-wrapper .wish-brand { display:inline-flex; align-items:center; gap:9px; font-size:24px; letter-spacing:-1.6px; font-weight:700; line-height:1; }
+        .ticketmstr-wrapper .wish-brand-dot { background:#fde047; padding:0 2px; margin-left:-7px; }
+        .ticketmstr-wrapper .wish-top-label { color:#555; font-size:11px; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
+        .ticketmstr-wrapper .wish-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 15px; }
+        .ticketmstr-wrapper .wish-heading h1 { font-size:clamp(19px,4.3vw,30px); font-weight:700; letter-spacing:-.07em; line-height:1.2; }
+        .ticketmstr-wrapper .wish-count { color:#666; font-size:11px; margin-top:3px; }
+        .ticketmstr-wrapper .wish-action { display:inline-flex; justify-content:center; align-items:center; gap:7px; border:2px solid #111; background:white; padding:8px 11px; min-height:40px; box-shadow:2px 2px 0 #111; font-weight:700; font-size:12px; white-space:nowrap; line-height:1.2; }
+        .ticketmstr-wrapper .wish-action.primary { background:#fde047; }
+        .ticketmstr-wrapper .wish-action.danger { color:#af2525; }
+        .ticketmstr-wrapper .wish-action:active:not(:disabled) { transform:translate(2px,2px); box-shadow:none; }
+        .ticketmstr-wrapper .wish-action:disabled { opacity:.5; cursor:not-allowed; }
+        .ticketmstr-wrapper .wish-action svg { width:16px; height:16px; flex-shrink:0; }
+        .ticketmstr-wrapper .wish-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+        .ticketmstr-wrapper .wish-card { display:block; width:100%; min-width:0; background:white; border:2px solid #111; box-shadow:3px 3px 0 #111; text-align:left; overflow:hidden; padding:0; }
+        .ticketmstr-wrapper .wish-heading-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+        .ticketmstr-wrapper .wish-layout-toggle { width:40px; height:40px; padding:7px; flex-shrink:0; }
+        .ticketmstr-wrapper .wish-layout-toggle[aria-pressed="true"] { background:#111; color:white; }
+        .ticketmstr-wrapper .wish-layout-toggle svg { width:21px; height:21px; }
+        .ticketmstr-wrapper .wish-grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        .ticketmstr-wrapper .wish-grid.three .wish-card-body { padding:9px 8px; }
+        .ticketmstr-wrapper .wish-grid.three .wish-name { font-size:13px; }
+        .ticketmstr-wrapper .wish-grid.three .wish-price { font-size:clamp(13px,3.1vw,20px); }
+        .ticketmstr-wrapper .wish-grid.three .wish-card-price svg { display:none; }
+        .ticketmstr-wrapper .wish-grid.three .wish-range-labels { font-size:9px; gap:1px 4px; }
+        .ticketmstr-wrapper .wish-card { touch-action:pan-y; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+        .ticketmstr-wrapper .wish-card img { pointer-events:none; -webkit-user-drag:none; }
+        .ticketmstr-wrapper .wish-card.purchased { background:#d6d6d6; color:#555; border-color:#777; box-shadow:3px 3px 0 #777; }
+        .ticketmstr-wrapper .wish-card.purchased .wish-photo { filter:grayscale(1); opacity:.72; border-bottom-color:#777; }
+        .ticketmstr-wrapper .wish-card.purchased .wish-range-dot { background:#666; box-shadow:0 0 0 1px #666; }
+        .ticketmstr-wrapper .wish-preview-modal { max-width:900px; }
+        .ticketmstr-wrapper .wish-preview-modal .wish-modal-content { padding:0; }
+        .ticketmstr-wrapper .wish-preview-modal .wish-photo { aspect-ratio:auto; height:min(72vh,720px); height:min(72dvh,720px); background:#111; color:#ddd; }
+        .ticketmstr-wrapper .wish-preview-modal .wish-photo img { object-fit:contain; }
+        .ticketmstr-wrapper .wish-item-controls { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:9px; padding-top:12px; border-top:1px solid #d4d4d4; }
+        @media(max-width:500px) {
+            .ticketmstr-wrapper .wish-heading-actions { gap:6px; }
+            .ticketmstr-wrapper .wish-layout-toggle { width:34px; min-height:34px; height:34px; padding:5px; }
+            .ticketmstr-wrapper .wish-heading h1 { font-size:clamp(15px,4.3vw,21px); }
+            .ticketmstr-wrapper .wish-grid.three { gap:7px; }
+            .ticketmstr-wrapper .wish-grid.three .wish-card-body { padding:7px 4px; }
+            .ticketmstr-wrapper .wish-grid.three .wish-name { font-size:11px; }
+            .ticketmstr-wrapper .wish-grid.three .wish-range { margin-top:9px; }
+            .ticketmstr-wrapper .wish-grid.three .wish-range-labels { font-size:8px; }
+        }
+        .ticketmstr-wrapper .wish-card:active { transform:translate(2px,2px); box-shadow:1px 1px 0 #111; }
+        .ticketmstr-wrapper .wish-photo { aspect-ratio:1; width:100%; position:relative; background:#e6e6e6; display:grid; place-items:center; overflow:hidden; }
+        .ticketmstr-wrapper .wish-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+        .ticketmstr-wrapper .wish-photo.empty { color:#888; }
+        .ticketmstr-wrapper .wish-photo.empty svg { width:32px; height:32px; stroke-width:1.8; }
+        .ticketmstr-wrapper .wish-card .wish-photo { border-bottom:2px solid #111; }
+        .ticketmstr-wrapper .wish-card-body { padding:12px; }
+        .ticketmstr-wrapper .wish-name { font-family:Arial,sans-serif; font-size:15px; line-height:1.3; font-weight:700; overflow-wrap:anywhere; }
+        .ticketmstr-wrapper .wish-card-price { display:flex; justify-content:space-between; align-items:center; gap:4px; margin-top:6px; }
+        .ticketmstr-wrapper .wish-price { font-size:clamp(16px,3.6vw,24px); line-height:1.2; font-weight:700; letter-spacing:-.065em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+        .ticketmstr-wrapper .wish-card-price svg { width:16px; height:16px; flex-shrink:0; }
+        .ticketmstr-wrapper .wish-range { margin-top:13px; min-width:0; }
+        .ticketmstr-wrapper .wish-range-track { height:5px; background:#d8d8d8; position:relative; margin:0 4px 7px; }
+        .ticketmstr-wrapper .wish-range-dot { position:absolute; width:9px; height:9px; top:50%; transform:translate(-50%,-50%); background:#111; border:1px solid white; box-shadow:0 0 0 1px #111; }
+        .ticketmstr-wrapper .wish-range-labels { display:flex; justify-content:space-between; flex-wrap:wrap; gap:3px 6px; font-size:10px; font-variant-numeric:tabular-nums; color:#555; }
+        .ticketmstr-wrapper .wish-range-labels span { min-width:0; overflow-wrap:anywhere; }
+        .ticketmstr-wrapper .wish-empty { grid-column:1/-1; border:2px dashed #999; padding:40px 18px; color:#666; text-align:center; }
+        .ticketmstr-wrapper .wish-empty svg { margin:0 auto 12px; width:32px; height:32px; }
+        .ticketmstr-wrapper .wish-empty strong { display:block; color:#111; font-size:15px; margin-bottom:7px; }
+        .ticketmstr-wrapper .wish-error { padding:10px 12px; background:#fff1f0; border:1px solid #ba3535; color:#9b1c1c; font-size:12px; overflow-wrap:anywhere; }
+        .ticketmstr-wrapper .wish-overlay { position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.65); padding:16px; display:flex; align-items:center; justify-content:center; }
+        .ticketmstr-wrapper .wish-modal { width:100%; max-width:600px; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow-y:auto; overscroll-behavior:contain; background:white; border:3px solid #111; box-shadow:5px 5px 0 #111; position:relative; }
+        .ticketmstr-wrapper .wish-modal-top { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 15px; background:white; border-bottom:2px solid #111; }
+        .ticketmstr-wrapper .wish-modal-top h2 { font-size:16px; font-weight:700; letter-spacing:-.045em; }
+        .ticketmstr-wrapper .wish-close { display:grid; place-items:center; width:38px; height:38px; flex-shrink:0; border:2px solid #111; background:white; }
+        .ticketmstr-wrapper .wish-close svg { width:20px; height:20px; }
+        .ticketmstr-wrapper .wish-modal-content { padding:15px; display:grid; gap:14px; }
+        .ticketmstr-wrapper .wish-detail-head { display:grid; grid-template-columns:110px minmax(0,1fr); align-items:center; gap:14px; }
+        .ticketmstr-wrapper .wish-detail-head .wish-photo { border:2px solid #111; }
+        .ticketmstr-wrapper .wish-detail-head .wish-photo img { object-fit:contain; }
+        .ticketmstr-wrapper .wish-detail-head .wish-name { font-size:20px; }
+        .ticketmstr-wrapper .wish-detail-head .wish-price { font-size:30px; margin-top:6px; }
+        .ticketmstr-wrapper .wish-muted { font-size:11px; color:#666; line-height:1.45; }
+        .ticketmstr-wrapper .wish-delta { font-size:11px; color:#15803d; margin-top:5px; }
+        .ticketmstr-wrapper .wish-delta.up { color:#b91c1c; }
+        .ticketmstr-wrapper .wish-section { border-top:1px solid #d4d4d4; padding-top:14px; }
+        .ticketmstr-wrapper .wish-section-title { font-size:12px; letter-spacing:.04em; font-weight:700; margin-bottom:10px; }
+        .ticketmstr-wrapper .wish-notes { font-size:14px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; font-family:Arial,sans-serif; }
+        .ticketmstr-wrapper .wish-section .wish-range { margin:13px 0 8px; }
+        .ticketmstr-wrapper .wish-section .wish-range-track { height:9px; }
+        .ticketmstr-wrapper .wish-section .wish-range-dot { width:14px; height:14px; }
+        .ticketmstr-wrapper .wish-section .wish-range-labels { font-size:12px; }
+        .ticketmstr-wrapper .wish-chart { width:100%; min-width:0; }
+        .ticketmstr-wrapper .wish-chart svg { display:block; width:100%; height:auto; }
+        .ticketmstr-wrapper .wish-log { display:grid; gap:0; }
+        .ticketmstr-wrapper .wish-log-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:9px; padding:10px 0; border-bottom:1px solid #e4e4e4; font-size:12px; }
+        .ticketmstr-wrapper .wish-log-row:last-child { border-bottom:0; padding-bottom:0; }
+        .ticketmstr-wrapper .wish-log-row strong { font-size:13px; font-weight:700; overflow-wrap:anywhere; text-align:right; }
+        .ticketmstr-wrapper .wish-log-row strong.low { color:#15803d; }
+        .ticketmstr-wrapper .wish-log-source { font-size:11px; color:#666; display:block; overflow-wrap:anywhere; margin-top:2px; }
+        .ticketmstr-wrapper .wish-log-note { white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.4 Arial,sans-serif; color:#333; margin-top:4px; }
+        .ticketmstr-wrapper .wish-form { display:grid; gap:13px; }
+        .ticketmstr-wrapper .wish-form label { display:grid; gap:5px; font-size:11px; font-weight:700; min-width:0; }
+        .ticketmstr-wrapper .wish-form input, .ticketmstr-wrapper .wish-form textarea { width:100%; min-width:0; border:2px solid #111; border-radius:0; background:white; color:#111; padding:9px; font:16px/1.4 Arial,sans-serif; }
+        .ticketmstr-wrapper .wish-form input:focus-visible, .ticketmstr-wrapper .wish-form textarea:focus-visible { outline:2px solid #eab308; outline-offset:1px; }
+        .ticketmstr-wrapper .wish-form textarea { min-height:90px; resize:vertical; }
+        .ticketmstr-wrapper .wish-form-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+        .ticketmstr-wrapper .wish-form-top-row { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,3fr); gap:9px; align-items:end; }
+        .ticketmstr-wrapper .wish-price-field { min-width:0; display:grid; gap:5px; }
+        .ticketmstr-wrapper .wish-price-label { display:flex; align-items:center; justify-content:space-between; gap:3px; }
+        .ticketmstr-wrapper .wish-price-label label { white-space:nowrap; font-size:10px; }
+        .ticketmstr-wrapper .wish-clear-price { display:grid; place-items:center; width:20px; height:20px; flex-shrink:0; color:#555; border:1px solid #a5a5a5; background:#fff; }
+        .ticketmstr-wrapper .wish-clear-price svg { width:12px; height:12px; stroke-width:3; }
+        .ticketmstr-wrapper .wish-clear-price:disabled { opacity:.35; }
+        .ticketmstr-wrapper .wish-price-field input { appearance:textfield; -moz-appearance:textfield; padding-left:7px; padding-right:4px; }
+        .ticketmstr-wrapper .wish-price-field input::-webkit-inner-spin-button, .ticketmstr-wrapper .wish-price-field input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+        .ticketmstr-wrapper .wish-form-preview { display:grid; gap:7px; position:relative; }
+        .ticketmstr-wrapper .wish-image-heading { font-size:11px; font-weight:700; }
+        .ticketmstr-wrapper .wish-image-area { position:relative; background:#f3f3f3; border:2px solid #111; overflow:hidden; }
+        .ticketmstr-wrapper .wish-form-preview .wish-photo { aspect-ratio:auto; height:clamp(185px,45vw,265px); background:#f3f3f3; }
+        .ticketmstr-wrapper .wish-form-preview .wish-photo img { object-fit:contain; }
+        .ticketmstr-wrapper .wish-image-placeholder { position:absolute; left:8px; right:8px; top:calc(50% + 25px); font-size:10px; text-align:center; color:#777; pointer-events:none; }
+        .ticketmstr-wrapper .wish-image-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+        .ticketmstr-wrapper .wish-form .wish-file-input { position:absolute; width:1px; height:1px; padding:0; border:0; opacity:0; overflow:hidden; pointer-events:none; }
+        .ticketmstr-wrapper .wish-photo-button { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:29px; padding:4px 7px; border:1px solid #111; background:#fff; font-size:10px; font-weight:700; white-space:nowrap; }
+        .ticketmstr-wrapper .wish-photo-button svg { width:14px; height:14px; }
+        .ticketmstr-wrapper .wish-photo-button.remove { color:#a52b2b; margin-left:auto; }
+        .ticketmstr-wrapper .wish-photo-button:disabled { opacity:.4; }
+        .ticketmstr-wrapper .wish-product-link { color:#222; text-decoration:underline; overflow-wrap:anywhere; font-size:12px; }
+        .ticketmstr-wrapper .wish-actions { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:9px; }
+        .ticketmstr-wrapper .wish-actions > .wish-action.danger { margin-right:auto; }
+        @media(max-width:500px) {
+            .ticketmstr-wrapper .wish-page { padding:10px 12px 30px; }
+            .ticketmstr-wrapper .wish-top { padding:11px; margin-bottom:15px; }
+            .ticketmstr-wrapper .wish-brand { font-size:21px; }
+            .ticketmstr-wrapper .wish-grid { gap:10px; }
+            .ticketmstr-wrapper .wish-card-body { padding:9px 7px 10px; }
+            .ticketmstr-wrapper .wish-name { font-size:13px; }
+            .ticketmstr-wrapper .wish-action { font-size:11px; padding:7px 8px; }
+            .ticketmstr-wrapper .wish-range-labels { font-size:9px; }
+            .ticketmstr-wrapper .wish-overlay { padding:10px; align-items:center; }
+            .ticketmstr-wrapper .wish-modal { max-height:calc(100dvh - 20px); }
+            .ticketmstr-wrapper .wish-modal-content { padding:12px; }
+            .ticketmstr-wrapper .wish-detail-head { grid-template-columns:85px minmax(0,1fr); gap:10px; }
+            .ticketmstr-wrapper .wish-detail-head .wish-name { font-size:17px; }
+            .ticketmstr-wrapper .wish-detail-head .wish-price { font-size:25px; }
+        }
+        @media(max-width:350px) {
+            .ticketmstr-wrapper .wish-page { padding:8px 9px 30px; }
+            .ticketmstr-wrapper .wish-grid { gap:8px; }
+            .ticketmstr-wrapper .wish-card-body { padding:8px 5px; }
+            .ticketmstr-wrapper .wish-card-price svg { display:none; }
+            .ticketmstr-wrapper .wish-range-labels { font-size:8px; }
+            .ticketmstr-wrapper .wish-form-row { grid-template-columns:1fr; }
+        }
+
         .ticketmstr-wrapper .brutal-shadow { box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); }
         .ticketmstr-wrapper .brutal-shadow-lg { box-shadow: 8px 8px 0px 0px rgba(0,0,0,1); }
         .ticketmstr-wrapper .brutal-shadow-xl { box-shadow: 16px 16px 0px 0px rgba(0,0,0,1); }
@@ -195,7 +451,7 @@
 
     <!-- Header -->
     <header class="bg-white sticky top-0 z-20 shadow-sm">
-        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+        <div id="billget-header-inner" class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
             <!-- Navigate back to TICKET_MSTR -->
             <button onclick="window.switchApp('ticketmstr')" class="text-[11px] bg-indigo-600 text-white px-3 py-1.5 rounded-full font-bold shadow flex items-center gap-1.5 hover:bg-indigo-700 transition">
                 <i class="fas fa-ticket-alt"></i> GETICK
@@ -207,17 +463,67 @@
                     <span id="online-count">กำลังโหลด...</span>
                 </div>
             </div>
-            <button onclick="openOverview()" class="w-8 h-8 flex items-center justify-center text-orange-500 hover:bg-orange-50 rounded-full">
+            <button onclick="openOverview()" title="ภาพรวมรายปี" aria-label="ภาพรวมรายปี" class="w-8 h-8 flex items-center justify-center text-emerald-700 hover:bg-emerald-50 rounded-full">
                 <i class="fas fa-chart-pie"></i>
             </button>
         </div>
-        <div class="max-w-md mx-auto flex border-b border-slate-100">
+        <div id="billget-dashboard-filters" class="max-w-md mx-auto flex border-b border-slate-100">
             <button onclick="switchDashboardView('unpaid')" id="tab-unpaid" class="flex-1 py-3 text-center text-[15px] font-medium tab-active">ยังไม่ได้ชำระ</button>
             <button onclick="switchDashboardView('paid')"   id="tab-paid"   class="flex-1 py-3 text-center text-[15px] font-medium text-slate-500">ชำระแล้ว</button>
         </div>
     </header>
 
-    <main class="max-w-md mx-auto min-h-screen">
+    <main id="billget-main" class="max-w-md mx-auto min-h-screen">
+        <section id="tab-annual" class="tab-panel hidden annual-page" aria-label="ภาพรวมบัตรเครดิตรายปี">
+            <div class="annual-heading">
+                <div><h2>ภาพรวมบัตรเครดิต</h2><p id="annual-period"></p></div>
+                <div class="annual-actions">
+                    <select id="annual-year" class="annual-select" aria-label="เลือกปี" onchange="changeAnnualYear(this.value)"></select>
+                    <button class="annual-primary" onclick="openAnnualEntry()"><i class="fas fa-plus" aria-hidden="true"></i> บันทึกยอดบิล</button>
+                </div>
+            </div>
+            <div class="annual-hero">
+                <div class="annual-summary">
+                    <p class="annual-kicker" id="annual-total-label">ยอดบิลรวมทั้งปี</p>
+                    <p id="annual-total">฿0</p>
+                    <dl>
+                        <div><dt>เฉลี่ยต่อเดือน (12 เดือน)</dt><dd id="annual-average">฿0</dd></div>
+                        <div class="peak"><dt id="annual-peak-label">เดือนสูงสุด</dt><dd id="annual-peak">—</dd></div>
+                    </dl>
+                </div>
+                <div class="annual-chart">
+                    <div class="annual-chart-head"><h3>ยอดบิลรายเดือน (บาท)</h3><span>แตะแท่งเพื่อดูรายละเอียด</span></div>
+                    <div class="annual-chart-scroll"><div id="annual-bars" role="group" aria-label="กราฟยอดบิลรายเดือน"></div></div>
+                </div>
+            </div>
+            <div class="annual-card">
+                <div class="annual-table-head">
+                    <h3>ตารางยอดบิล <small id="annual-count"></small></h3>
+                    <div class="annual-table-controls">
+                        <select id="annual-card-filter" class="annual-select" aria-label="กรองบัตร" onchange="changeAnnualCard(this.value)"></select>
+                        <select id="annual-month" class="annual-select hidden" aria-label="เลือกเดือน" onchange="selectAnnualMonth(Number(this.value))"></select>
+                        <div class="annual-segment" role="group" aria-label="มุมมองตาราง">
+                            <button id="annual-year-mode" aria-pressed="true" onclick="setAnnualMode('year')">ทั้งปี</button>
+                            <button id="annual-month-mode" aria-pressed="false" onclick="setAnnualMode('month')">รายเดือน</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="annual-table-scroll" tabindex="0" aria-label="เลื่อนดูตารางยอดบิล"><div id="annual-table"></div></div>
+                <div class="annual-footnote"><span class="annual-legend"><span></span> ทำเครื่องหมายว่าชำระแล้ว</span><span id="annual-table-hint">แตะยอดเพื่อแก้ไข · เลื่อนตารางเพื่อดูเดือนอื่น</span></div>
+            </div>
+            <div class="annual-status-grid">
+                <div class="annual-stat"><p>ยอดบิลที่ยังไม่ชำระ (ตามสถานะ)</p><strong id="annual-unpaid" style="color:#a76528">฿0</strong></div>
+                <div class="annual-stat"><p>ยอดบิลที่ทำเครื่องหมายว่าชำระแล้ว</p><strong id="annual-paid" style="color:#18765a">฿0</strong></div>
+                <div class="annual-stat"><p>ยอดจ่ายจริงที่บันทึก (ปีที่เลือก)</p><strong id="annual-actual">฿0</strong></div>
+            </div>
+            <p class="annual-usage-note">สถานะชำระอ้างอิงการทำเครื่องหมายใน BillGet · ยอดจ่ายจริงรวมเฉพาะยอดที่บันทึกไว้ ไม่ใช่ยอดหนี้คงเหลือ</p>
+            <details class="annual-card annual-usage">
+                <summary>ยอดบิลล่าสุดเทียบวงเงินบัตร</summary>
+                <p class="annual-usage-note">เปรียบเทียบยอดบิลที่บันทึกล่าสุดกับวงเงิน ไม่ใช่วงเงินคงเหลือจริง</p>
+                <div id="annual-usage-bars" class="space-y-4"></div>
+            </details>
+        </section>
+
         <div id="tab-dashboard" class="tab-panel">
             <div class="px-4 py-3 text-[14px] text-slate-500">สรุปยอดรายเดือน</div>
             <div id="dashboard-month-list" class="space-y-2"></div>
@@ -236,7 +542,7 @@
                         <h2 class="font-bold text-slate-800">บันทึกยอดบิล</h2>
                         <p class="text-[10px] text-slate-400">ระบุยอดที่ใช้จริงในแต่ละเดือน</p>
                     </div>
-                    <select id="entry-year" onchange="renderBillList()" class="text-xs border border-slate-200 rounded-lg px-3 py-1.5 bg-white font-medium outline-none focus:border-orange-500"></select>
+                    <select id="entry-year" onchange="renderBillList(); renderMonthSelector()" class="text-xs border border-slate-200 rounded-lg px-3 py-1.5 bg-white font-medium outline-none focus:border-orange-500"></select>
                 </div>
                 <div id="month-quick-select" class="grid grid-cols-6 gap-2"></div>
             </div>
@@ -245,6 +551,9 @@
     </main>
 
     <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 flex justify-around py-3 z-20 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+        <button onclick="switchTab('annual')" class="nav-btn flex flex-col items-center gap-1 text-slate-400" id="nav-annual">
+            <i class="fas fa-chart-bar text-xl"></i><span class="text-[10px] font-medium">ภาพรวม</span>
+        </button>
         <button onclick="switchTab('dashboard')" class="nav-btn flex flex-col items-center gap-1 shopee-orange" id="nav-dashboard">
             <i class="fas fa-file-invoice text-xl"></i><span class="text-[10px] font-medium">บิล</span>
         </button>
@@ -255,36 +564,6 @@
             <i class="fas fa-edit text-xl"></i><span class="text-[10px] font-medium">ลงยอด</span>
         </button>
     </nav>
-
-    <!-- Overview Modal -->
-    <div id="overview-modal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl h-[85vh] flex flex-col">
-            <div class="p-6 border-b flex justify-between items-center">
-                <h3 class="text-lg font-bold text-slate-800">ภาพรวม</h3>
-                <button onclick="closeModal('overview-modal')" class="text-slate-400 p-1"><i class="fas fa-times text-xl"></i></button>
-            </div>
-            <div class="flex-1 overflow-y-auto p-6 space-y-6 no-scrollbar">
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-orange-50 p-4 rounded-xl border border-orange-100">
-                        <p class="text-[10px] font-bold text-orange-400 uppercase mb-1">ค้างชำระ</p>
-                        <p id="ov-total-unpaid" class="text-xl font-bold text-orange-600">฿0</p>
-                    </div>
-                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
-                        <p class="text-[10px] font-bold text-emerald-400 uppercase mb-1">ชำระแล้ว (ปีนี้)</p>
-                        <p id="ov-total-paid" class="text-xl font-bold text-emerald-600">฿0</p>
-                    </div>
-                </div>
-                <div class="bg-slate-50 p-5 rounded-2xl">
-                    <h4 class="text-xs font-bold text-slate-400 uppercase mb-4 tracking-wider">การใช้วงเงิน</h4>
-                    <div id="usage-bars" class="space-y-4"></div>
-                </div>
-                <div>
-                    <h4 class="text-xs font-bold text-slate-400 uppercase mb-4 tracking-wider">แนวโน้ม 6 เดือนล่าสุด</h4>
-                    <div class="flex items-end justify-between h-32 gap-2 px-2" id="trend-bars"></div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Card Modal -->
     <div id="card-modal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-6 backdrop-blur-sm">
@@ -386,7 +665,7 @@
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, doc, updateDoc, deleteDoc, serverTimestamp, arrayUnion, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { getStorage, ref, uploadBytes, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
     const rawConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
@@ -763,6 +1042,408 @@
         );
     };
 
+    // --- GETICK / MY WISH LISTS ---
+    // Separate Firestore collection; uses the existing Getick auth/Storage scope.
+    const IconWish = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>;
+    const wishCollection = () => collection(db,'artifacts',appId,'public','data','wishlists');
+    const wishDoc = id => doc(db,'artifacts',appId,'public','data','wishlists',id);
+    const wishToday = () => {
+        const d=new Date();
+        return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    };
+    const wishValidDate = value => {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
+        const d=new Date(value+'T00:00:00Z');
+        return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10)===value && value<=wishToday();
+    };
+    const wishNumber = value => Number(value).toLocaleString('en-US',{maximumFractionDigits:2});
+    const wishMoney = value => '฿'+wishNumber(value);
+    const wishFormatDate = (date,short=false) => {
+        const d=new Date(date+'T12:00:00');
+        if (!Number.isFinite(d.getTime())) return '—';
+        return d.toLocaleDateString('en-GB',short?{day:'2-digit',month:'short'}:{day:'2-digit',month:'short',year:'numeric'});
+    };
+    const wishId = () => window.crypto?.randomUUID ? window.crypto.randomUUID() : Date.now()+'-'+Math.random().toString(36).slice(2);
+    function wishPriceRecords(item) {
+        return (Array.isArray(item?.prices)?item.prices:[])
+            .filter(record=>record && /^\d{4}-\d{2}-\d{2}$/.test(record.date||'') && Number.isFinite(Date.parse(record.date+'T00:00:00Z')) && typeof record.price==='number' && Number.isFinite(record.price) && record.price>0)
+            .slice().sort((a,b)=>a.date.localeCompare(b.date)||(a.loggedAt||0)-(b.loggedAt||0)||String(a.id||'').localeCompare(String(b.id||'')));
+    }
+    function wishStats(item) {
+        const records=wishPriceRecords(item);
+        if (!records.length) return {records, current:null, first:null, low:null, high:null, position:50};
+        const first=records[0].price,current=records[records.length-1].price;
+        let low=first,high=first;
+        records.forEach(r=>{low=Math.min(low,r.price);high=Math.max(high,r.price)});
+        return {records,first,current,low,high,position:high===low?50:(current-low)/(high-low)*100};
+    }
+    const WishButton = ({children,onClick,primary=false,danger=false,disabled=false,type='button',icon:Icon,title}) => (
+        <button type={type} title={title} onClick={onClick} disabled={disabled} className={'wish-action'+(primary?' primary':'')+(danger?' danger':'')}>
+            {Icon&&<Icon/>}{children}
+        </button>
+    );
+    function WishPhoto({item,previewUrl,onImageError}) {
+        const src=previewUrl||item?.imageUrl||'';
+        const [failed,setFailed]=useState(false);
+        useEffect(()=>setFailed(false),[src]);
+        return <div className={'wish-photo'+(!src||failed?' empty':'')}>
+            {src&&!failed?<img src={src} alt={item?.name||'Wish item'} loading="lazy" referrerPolicy="no-referrer" onError={()=>{setFailed(true);onImageError?.()}}/>:<IconImage/>}
+        </div>;
+    }
+    function WishRange({stats,detail=false}) {
+        if (stats.current===null) return <p className="wish-muted">No price recorded</p>;
+        return <div className="wish-range" aria-label={`Recorded range ${wishMoney(stats.low)} to ${wishMoney(stats.high)}; latest ${wishMoney(stats.current)}`}>
+            <div className="wish-range-track"><span className="wish-range-dot" style={{left:stats.position+'%'}}/></div>
+            <div className="wish-range-labels"><span>{detail?'LOW ':''}<strong>{wishMoney(stats.low)}</strong></span><span>{detail?'HIGH ':''}<strong>{wishMoney(stats.high)}</strong></span></div>
+            {detail&&<p className="wish-muted mt-2">Marker = latest recorded price</p>}
+        </div>;
+    }
+    function WishPriceChart({records}) {
+        const host=useRef(null);
+        const [width,setWidth]=useState(320);
+        useEffect(()=>{
+            const element=host.current;
+            if(!element)return;
+            const measure=()=>setWidth(Math.max(220,Math.round(element.getBoundingClientRect().width)||320));
+            measure();
+            if(typeof ResizeObserver==='undefined'){window.addEventListener('resize',measure);return()=>window.removeEventListener('resize',measure)}
+            const observer=new ResizeObserver(measure);observer.observe(element);return()=>observer.disconnect();
+        },[]);
+        if(!records.length)return <p className="wish-muted">Add a price to start tracking.</p>;
+        const prices=records.map(r=>r.price), minRecorded=Math.min(...prices),maxRecorded=Math.max(...prices);
+        const pad=Math.max((maxRecorded-minRecorded)*.12,maxRecorded*.025,0.01);
+        const rawMin=Math.max(0,minRecorded-pad),rawMax=maxRecorded+pad;
+        const ideal=(rawMax-rawMin)/4,power=Math.pow(10,Math.floor(Math.log10(ideal)));
+        const step=Math.max(.01,([1,2,2.5,5,10].find(n=>n*power>=ideal)||10)*power);
+        const min=Math.max(0,Math.floor(rawMin/step)*step),max=Math.ceil(rawMax/step)*step;
+        const height=180, left=Math.min(100,Math.max(42,String(wishNumber(max)).length*6+9)), right=13, top=12,bottom=30;
+        const plotW=width-left-right,plotH=height-top-bottom;
+        const times=records.map(r=>Date.parse(r.date+'T00:00:00Z')),span=times[times.length-1]-times[0];
+        const x=i=>span===0?left+plotW/2:left+(times[i]-times[0])/span*plotW;
+        const y=value=>top+(max-value)/(max-min)*plotH;
+        const path=records.map((record,index)=>(index?'L':'M')+x(index).toFixed(2)+','+y(record.price).toFixed(2)).join(' ');
+        const tickCount=Math.round((max-min)/step);
+        const yticks=Array.from({length:tickCount+1},(_,index)=>min+step*index);
+        const middle=Math.floor((records.length-1)/2), farEnough=x(middle)-x(0)>53&&x(records.length-1)-x(middle)>53;
+        const xticks=span===0?[0]:[0,...(farEnough?[middle]:[]),records.length-1].filter((v,i,a)=>a.indexOf(v)===i);
+        return <div className="wish-chart" ref={host}>
+            <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Recorded product prices by observation date, in Thai baht">
+                {yticks.map((value,index)=><g key={index}><line x1={left} x2={width-right} y1={y(value)} y2={y(value)} stroke="#ddd" strokeWidth="1"/><text x={left-5} y={y(value)+3} textAnchor="end" fontSize="10" fill="#666">{wishNumber(Math.round(value*100)/100)}</text></g>)}
+                <path d={path} fill="none" stroke="#111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                {records.map((record,index)=><circle key={record.id||index} cx={x(index)} cy={y(record.price)} r={index===records.length-1?4.5:3.2} fill={index===records.length-1?'#111':'#555'} stroke="#fff" strokeWidth="1.5"><title>{wishFormatDate(record.date)}: {wishMoney(record.price)}</title></circle>)}
+                {xticks.map((index,i)=><text key={index} x={x(index)} y={height-9} textAnchor={xticks.length===1?'middle':i===0?'start':i===xticks.length-1?'end':'middle'} fontSize="10" fill="#666">{wishFormatDate(records[index].date,true)}</text>)}
+            </svg>
+        </div>;
+    }
+    function WishDialog({title,children,onClose,busy=false,previewMode=false}) {
+        const modal=useRef(null),close=useRef(null),closeFn=useRef(onClose),busyRef=useRef(busy),openedAt=useRef(Date.now());
+        closeFn.current=onClose;busyRef.current=busy;
+        useEffect(()=>{
+            const previous=document.activeElement;
+            const previousOverflow=document.body.style.overflow;
+            document.body.style.overflow='hidden';
+            close.current?.focus();
+            const keydown=event=>{
+                if(event.key==='Escape'&&!busyRef.current){event.preventDefault();closeFn.current();return}
+                if(event.key!=='Tab'||!modal.current)return;
+                const controls=[...modal.current.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),a[href]')].filter(element=>element.getClientRects().length>0);
+                if(!controls.length){event.preventDefault();return}
+                if(event.shiftKey&&(document.activeElement===controls[0]||!modal.current.contains(document.activeElement))){event.preventDefault();controls[controls.length-1].focus()}
+                else if(!event.shiftKey&&(document.activeElement===controls[controls.length-1]||!modal.current.contains(document.activeElement))){event.preventDefault();controls[0].focus()}
+            };
+            document.addEventListener('keydown',keydown);
+            return()=>{document.removeEventListener('keydown',keydown);document.body.style.overflow=previousOverflow;if(previous?.isConnected)previous.focus()};
+        },[]);
+        useEffect(()=>{if(modal.current)modal.current.scrollTop=0},[title,previewMode]);
+        return <div className="wish-overlay" onMouseDown={event=>{if(event.target===event.currentTarget&&!busy&&(!previewMode||Date.now()-openedAt.current>400))onClose()}}>
+            <section className={'wish-modal'+(previewMode?' wish-preview-modal':'')} ref={modal} role="dialog" aria-modal="true" aria-labelledby="wish-dialog-title">
+                <div className="wish-modal-top"><h2 id="wish-dialog-title">{title}</h2><button ref={close} type="button" className="wish-close" aria-label="Close dialog" onClick={onClose} disabled={busy}><IconX/></button></div>
+                <div className="wish-modal-content">{children}</div>
+            </section>
+        </div>;
+    }
+    // Allow store names as plain text, and only open safe http(s) product links.
+    function wishLinkHref(value) {
+        const text=String(value||'').trim();
+        if(!text)return '';
+        try{
+            const url=new URL(/^www\./i.test(text)?'https://'+text:text);
+            return ['http:','https:'].includes(url.protocol)?url.href:'';
+        }catch{return ''}
+    }
+    function WishItemForm({item,mode,onSave,onCancel,busy,error}) {
+        const isNew=mode==='new',isPrice=mode==='price',isEdit=mode==='edit';
+        const existingPrices=wishPriceRecords(item);
+        const latest=existingPrices[existingPrices.length-1];
+        // The first stored observation is the original entry, even if later logs are backdated.
+        const [originalPrice]=useState(()=>isEdit?(Array.isArray(item?.prices)?item.prices:[]).find(record=>existingPrices.includes(record))||null:null);
+        const [initialPrice]=useState(originalPrice?String(originalPrice.price):'');
+        const [initialDate]=useState(originalPrice?.date||wishToday());
+        const [name,setName]=useState(item?.name||'');
+        const [notes,setNotes]=useState(item?.notes||'');
+        const [price,setPrice]=useState(initialPrice);
+        const [date,setDate]=useState(initialDate);
+        const [source,setSource]=useState(item&&typeof item.link==='string'?item.link:latest?.source||'');
+        const [priceNote,setPriceNote]=useState('');
+        const [file,setFile]=useState(null);
+        const [imageAddress,setImageAddress]=useState(!item?.imagePath?item?.imageUrl||'':'');
+        const [imageAddressChanged,setImageAddressChanged]=useState(false);
+        const [addressFailed,setAddressFailed]=useState(false);
+        const [removeImage,setRemoveImage]=useState(false);
+        const [preview,setPreview]=useState('');
+        const [localError,setLocalError]=useState('');
+        const [pasteHint,setPasteHint]=useState('');
+        const fileInput=useRef(null),priceInput=useRef(null),imageArea=useRef(null);
+        useEffect(()=>{
+            if(!file){setPreview('');return}
+            const url=URL.createObjectURL(file);setPreview(url);return()=>URL.revokeObjectURL(url);
+        },[file]);
+        const chooseImage=selected=>{
+            if(!selected||busy)return;
+            if(!selected.type.startsWith('image/')||selected.size>15*1024*1024){setLocalError('Choose an image under 15 MB.');return}
+            setLocalError('');setPasteHint('');setAddressFailed(false);setImageAddress('');setImageAddressChanged(false);setFile(selected);setRemoveImage(false);
+        };
+        const resolvedImageAddress=wishLinkHref(imageAddress);
+        const changeImageAddress=value=>{
+            setImageAddress(value);setImageAddressChanged(true);setAddressFailed(false);
+            setFile(null);setRemoveImage(!value.trim());setLocalError('');setPasteHint('');
+            if(fileInput.current)fileInput.current.value='';
+        };
+        const selectedImageUrl=removeImage?'':imageAddressChanged?resolvedImageAddress:item?.imageUrl||'';
+        const pasteImage=event=>{
+            if(isPrice||busy)return;
+            const clipboard=event.clipboardData;
+            const image=[...(clipboard?.items||[])].find(entry=>entry.kind==='file'&&entry.type.startsWith('image/'))?.getAsFile()
+                ||[...(clipboard?.files||[])].find(entry=>entry.type.startsWith('image/'));
+            if(image){event.preventDefault();chooseImage(image)}
+        };
+        const readClipboard=async()=>{
+            setPasteHint('');
+            try{
+                if(!navigator.clipboard?.read)throw Error('Clipboard unavailable');
+                const entries=await navigator.clipboard.read();
+                for(const entry of entries){
+                    const type=entry.types.find(value=>value.startsWith('image/'));
+                    if(type){const blob=await entry.getType(type);chooseImage(new File([blob],'pasted-image.'+(type.split('/')[1]||'png'),{type}));return}
+                }
+                setPasteHint('Copy an image first, then paste it here.');
+            }catch{setPasteHint('Copy an image, then press Cmd+V / Ctrl+V or use Paste on your phone.');imageArea.current?.focus()}
+        };
+        const changePrice=value=>setPrice(value);
+        const clearPrice=()=>{changePrice('');priceInput.current?.focus()};
+        const submit=event=>{
+            event.preventDefault();setLocalError('');
+            if(!isPrice&&!name.trim()){setLocalError('Enter an item name.');return}
+            const amount=Math.round(Number(price)*100)/100;
+            if(!Number.isFinite(amount)||amount<=0||amount>1e12||!wishValidDate(date)){setLocalError('Enter a positive price and a valid observation date.');return}
+            if(file&&(!file.type.startsWith('image/')||file.size>15*1024*1024)){setLocalError('Choose an image under 15 MB.');return}
+            if(!isPrice&&imageAddressChanged&&imageAddress.trim()&&!resolvedImageAddress){setLocalError('Enter a valid http:// or https:// image address.');return}
+            const priceCorrection=isEdit&&(!originalPrice||amount!==Number(initialPrice)||date!==initialDate);
+            onSave({name:name.trim(),notes:notes.trim(),amount,date,source:source.trim(),link:source.trim(),priceNote:priceNote.trim(),file,imageAddress:imageAddressChanged?resolvedImageAddress:'',removeImage,priceCorrection,originalPrice,priceChanged:amount!==Number(initialPrice),dateChanged:date!==initialDate});
+        };
+        return <form className="wish-form" onSubmit={submit} onPaste={pasteImage}>
+            <div className="wish-form-top-row">
+                <label>ITEM NAME<input autoComplete="off" required={!isPrice} maxLength={150} value={name} onChange={event=>setName(event.target.value)} placeholder="Item name" readOnly={isPrice} disabled={busy}/></label>
+                <div className="wish-price-field">
+                    <div className="wish-price-label"><label htmlFor="wish-form-price">{isEdit?'ORIGINAL PRICE (฿)':'PRICE (฿)'}</label><button type="button" className="wish-clear-price" aria-label="Clear price" title="Clear price" disabled={busy||!price} onClick={clearPrice}><IconX/></button></div>
+                    <input id="wish-form-price" ref={priceInput} type="number" inputMode="decimal" min="0.01" max="1000000000000" step="0.01" required value={price} onChange={event=>changePrice(event.target.value)} placeholder="0.00" disabled={busy}/>
+                </div>
+            </div>
+            {!isPrice&&<>
+                <div className="wish-form-preview">
+                    <label>IMAGE ADDRESS / URL<input aria-label="IMAGE ADDRESS / URL" type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={4000} value={imageAddress} onChange={event=>changeImageAddress(event.target.value)} placeholder="Paste image address here…" disabled={busy}/></label>
+                    <div className="wish-image-area" ref={imageArea} tabIndex={0} aria-label="Product image preview, paste an image here">
+                        <WishPhoto item={{name:name||item?.name,imageUrl:selectedImageUrl}} previewUrl={file?preview:''} onImageError={()=>{if(imageAddress.trim())setAddressFailed(true)}}/>
+                        {!file&&!selectedImageUrl&&<span className="wish-image-placeholder">Paste image address or choose file</span>}
+                    </div>
+                    {imageAddress.trim()&&!resolvedImageAddress&&<p className="wish-muted">Use a direct image URL starting with https:// or http://.</p>}
+                    {addressFailed&&resolvedImageAddress&&<p className="wish-muted" role="status">This image could not load. Try another image address, or choose a file.</p>}
+                    <div className="wish-image-tools">
+                        <input ref={fileInput} className="wish-file-input" type="file" tabIndex={-1} aria-label="PRODUCT IMAGE" accept="image/*" disabled={busy} onChange={event=>chooseImage(event.target.files?.[0]||null)}/>
+                        <button type="button" className="wish-photo-button" disabled={busy} onClick={()=>fileInput.current?.click()}><IconImage/> CHOOSE FILE</button>
+                        <button type="button" className="wish-photo-button" disabled={busy} onClick={readClipboard}><IconPaste/> PASTE</button>
+                        {(file||imageAddress||selectedImageUrl)&&<button type="button" className="wish-photo-button remove" disabled={busy} onClick={()=>{setFile(null);setImageAddress('');setImageAddressChanged(false);setAddressFailed(false);setRemoveImage(true);setPasteHint('');if(fileInput.current)fileInput.current.value=''}}>REMOVE</button>}
+                    </div>
+                    {pasteHint&&<p className="wish-muted" role="status">{pasteHint}</p>}
+                </div>
+                <label>DETAILS / NOTES<textarea aria-label="DETAILS / NOTES" maxLength={4000} value={notes} onChange={event=>setNotes(event.target.value)} placeholder="Specs, store, why you want it…" disabled={busy}/></label>
+            </>}
+            {isPrice&&<label>PRICE NOTE (OPTIONAL)<textarea aria-label="PRICE NOTE (OPTIONAL)" maxLength={1500} value={priceNote} onChange={event=>setPriceNote(event.target.value)} placeholder="Sale, coupon, promotion…" disabled={busy}/></label>}
+            <label>OBSERVED DATE<input type="date" max={wishToday()} required value={date} onChange={event=>setDate(event.target.value)} disabled={busy}/></label>
+            <label>LINK / SOURCE (OPTIONAL)<input type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" aria-label="LINK / SOURCE (OPTIONAL)" maxLength={2000} value={source} onChange={event=>setSource(event.target.value)} placeholder="Paste product link or store name" disabled={busy}/></label>
+            {(localError||error)&&<div className="wish-error" role="alert">{localError||error}</div>}
+            <div className="wish-actions"><WishButton onClick={onCancel} disabled={busy}>CANCEL</WishButton><WishButton type="submit" primary disabled={busy}>{busy?'SAVING…':mode==='price'?'SAVE PRICE':mode==='edit'?'SAVE CHANGES':'ADD ITEM'}</WishButton></div>
+        </form>;
+    }
+    async function deleteWishPhoto(path) {
+        if(!path||!path.startsWith(`artifacts/${appId}/public/wish-`))return true;
+        try{await deleteObject(ref(storage,path));return true}catch(error){if(error.code==='storage/object-not-found')return true;console.warn('Unable to remove wishlist photo',error);return false}
+    }
+    async function uploadWishPhoto(file) {
+        const path=`artifacts/${appId}/public/wish-${wishId()}`;
+        const imageRef=ref(storage,path);
+        try {
+            await uploadBytes(imageRef,file,{contentType:file.type});
+            const imageUrl=await getDownloadURL(imageRef);
+            return {imageUrl,imagePath:path};
+        }catch(error){await deleteWishPhoto(path);throw error}
+    }
+    const WishLayoutIcon = ({columns}) => {
+        const count=columns===3?3:2,spacing=2.5,size=(20-(count-1)*spacing)/count;
+        return <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+            {Array.from({length:count*count},(_,index)=><rect key={index} x={2+(index%count)*(size+spacing)} y={2+Math.floor(index/count)*(size+spacing)} width={size} height={size}/>)}
+        </svg>;
+    };
+    function WishCard({wish,onOpen,onPreview}) {
+        const timer=useRef(null),start=useRef(null),held=useRef(false);
+        const stats=wishStats(wish);
+        const stop=()=>{if(timer.current!==null){clearTimeout(timer.current);timer.current=null}start.current=null};
+        useEffect(()=>()=>{if(timer.current!==null)clearTimeout(timer.current)},[]);
+        const pointerDown=event=>{
+            if(event.isPrimary===false||event.button!==0)return;
+            stop();held.current=false;
+            start.current={id:event.pointerId,x:event.clientX,y:event.clientY};
+            timer.current=setTimeout(()=>{timer.current=null;held.current=true;onPreview()},480);
+        };
+        const pointerMove=event=>{
+            const origin=start.current;
+            if(origin&&event.pointerId===origin.id&&Math.hypot(event.clientX-origin.x,event.clientY-origin.y)>12)stop();
+        };
+        return <button type="button" className={'wish-card'+(wish.purchased?' purchased':'')} aria-label={`Open ${wish.name}`} aria-description={wish.purchased?'Purchased. Tap for details, hold to view image.':'Tap for details, hold to view image.'} title="Tap for details · Hold to view image"
+            onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={stop} onPointerCancel={stop} onPointerLeave={stop}
+            onContextMenu={event=>{event.preventDefault()}} onDragStart={event=>event.preventDefault()}
+            onKeyDown={event=>{if(event.shiftKey&&event.key==='Enter'){event.preventDefault();held.current=true;onPreview()}}}
+            onClick={event=>{if(held.current&&event.detail!==0){held.current=false;event.preventDefault();return}held.current=false;onOpen()}}>
+            <WishPhoto item={wish}/>
+            <div className="wish-card-body"><div className="wish-name">{wish.name}</div><div className="wish-card-price"><span className="wish-price">{stats.current===null?'—':wishMoney(stats.current)}</span><IconRight/></div><WishRange stats={stats}/></div>
+        </button>;
+    }
+    function WishLists({user,onBack}) {
+        const [items,setItems]=useState([]);
+        const [columns,setColumns]=useState(2);
+        const [pending,setPending]=useState(true);
+        const [readError,setReadError]=useState('');
+        const [retry,setRetry]=useState(0);
+        const [modal,setModal]=useState(null);
+        const [busy,setBusy]=useState(false);
+        const [error,setError]=useState('');
+        const [notice,setNotice]=useState('');
+        const busyGuard=useRef(false);
+        const item=modal?.id?items.find(wish=>wish.id===modal.id):null;
+        const stats=wishStats(item);
+        useEffect(()=>{
+            if(!user){setPending(false);setReadError('Sign in to load your wish list.');return}
+            setPending(true);setReadError('');
+            return onSnapshot(wishCollection(),snapshot=>{
+                setItems(snapshot.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.timestamp?.seconds||Math.floor((b.createdAt||0)/1000))-(a.timestamp?.seconds||Math.floor((a.createdAt||0)/1000))));
+                setPending(false);setReadError('');
+            },err=>{console.error('Wishlist sync error:',err);setPending(false);setReadError('Unable to load wish lists. '+(err.code==='permission-denied'?'Check Firestore permissions.':'Please try again.'))});
+        },[user?.uid,retry]);
+        function open(mode,id=null){setError('');setNotice('');setModal({mode,id})}
+        function close(){if(busyGuard.current)return;setModal(null);setError('')}
+        function backToDetails(){if(busyGuard.current)return;setError('');setModal({mode:'detail',id:modal.id})}
+        async function save(values) {
+            if(busyGuard.current||!user||!modal)return;
+            if(modal.mode!=='new'&&!item){setError('This item is no longer available.');return}
+            busyGuard.current=true;setBusy(true);setError('');setNotice('');
+            let uploaded=null,committed=false;
+            const currentMode=modal.mode;
+            try{
+                if(currentMode!=='price'&&values.file)uploaded=await uploadWishPhoto(values.file);
+                const record={id:wishId(),price:values.amount,date:values.date,source:values.source,note:values.priceNote,loggedAt:Date.now()};
+                if(currentMode==='new'){
+                    await addDoc(wishCollection(),{name:values.name,notes:values.notes,link:values.link,imageUrl:uploaded?.imageUrl||values.imageAddress||'',imagePath:uploaded?.imagePath||'',prices:[record],createdAt:Date.now(),timestamp:serverTimestamp(),updatedAt:serverTimestamp(),createdBy:user.uid});
+                    committed=true;setModal(null);
+                }else if(currentMode==='edit'){
+                    const patch={name:values.name,notes:values.notes,link:values.link,updatedAt:serverTimestamp()};
+                    if(uploaded)Object.assign(patch,uploaded);
+                    else if(values.imageAddress)Object.assign(patch,{imageUrl:values.imageAddress,imagePath:''});
+                    else if(values.removeImage)Object.assign(patch,{imageUrl:'',imagePath:''});
+                    if(values.priceCorrection){
+                        // Correct the original observation atomically without erasing later logs
+                        // that another device may have added while the form was open.
+                        const target=wishDoc(item.id);
+                        await runTransaction(db,async transaction=>{
+                            const snapshot=await transaction.get(target);
+                            if(!snapshot.exists())throw Error('Wishlist item no longer exists');
+                            const current=snapshot.data();
+                            const prices=Array.isArray(current.prices)?current.prices.slice():[];
+                            const original=values.originalPrice;
+                            if(original){
+                                const index=prices.findIndex(entry=>entry&&(original.id?entry.id===original.id:entry.date===original.date&&entry.price===original.price&&entry.loggedAt===original.loggedAt));
+                                if(index<0)throw Error('Original price is no longer available');
+                                prices[index]={...prices[index],...(values.priceChanged?{price:values.amount}:{}),...(values.dateChanged?{date:values.date}:{})};
+                            }else{
+                                if(wishPriceRecords(current).length)throw Error('Original price was added elsewhere; reopen item');
+                                prices.unshift(record);
+                            }
+                            transaction.update(target,{...patch,prices});
+                        });
+                    }else await updateDoc(wishDoc(item.id),patch);
+                    committed=true;
+                    if((uploaded||values.imageAddress||values.removeImage)&&item.imagePath&&item.imagePath!==uploaded?.imagePath){
+                        if(!await deleteWishPhoto(item.imagePath))setNotice('Item saved, but the previous photo could not be removed.');
+                    }
+                    setModal({mode:'detail',id:item.id});
+                }else if(currentMode==='price'){
+                    // arrayUnion appends a dated record without replacing another device's price history.
+                    await updateDoc(wishDoc(item.id),{prices:arrayUnion(record),updatedAt:serverTimestamp()});
+                    committed=true;setModal({mode:'detail',id:item.id});
+                }
+            }catch(err){
+                console.error('Wishlist save failed:',err);
+                if(uploaded&&!committed)await deleteWishPhoto(uploaded.imagePath);
+                setError(err.code==='permission-denied'||err.code==='storage/unauthorized'?'Permission denied. Check Getick Firebase access.':'Could not save this item. Please try again.');
+            }finally{busyGuard.current=false;setBusy(false)}
+        }
+        async function togglePurchase(){
+            if(!item||busyGuard.current)return;
+            busyGuard.current=true;setBusy(true);setError('');
+            try{
+                const purchased=!item.purchased;
+                await updateDoc(wishDoc(item.id),{purchased,purchasedAt:purchased?serverTimestamp():null,updatedAt:serverTimestamp()});
+            }catch(err){console.error('Wishlist purchase status failed:',err);setError('Could not update purchase status. Please try again.')}
+            finally{busyGuard.current=false;setBusy(false)}
+        }
+        function itemControls(){
+            return <div className="wish-item-controls"><WishButton danger icon={IconTrash} onClick={removeItem} disabled={busy}>DELETE ITEM</WishButton><WishButton primary={!item.purchased} icon={item.purchased?IconUndo:IconCheck} onClick={togglePurchase} disabled={busy}>{item.purchased?'UNDO PURCHASE':'PURCHASE'}</WishButton></div>;
+        }
+        async function removeItem(){
+            if(!item||busyGuard.current||!confirm('Delete this wish item and its entire price history?'))return;
+            busyGuard.current=true;setBusy(true);setError('');
+            try{
+                await deleteDoc(wishDoc(item.id));
+                setModal(null);
+                if(!await deleteWishPhoto(item.imagePath))setNotice('Item deleted, but its uploaded photo could not be removed.');
+            }catch(err){console.error('Wishlist delete failed:',err);setError('Could not delete this item. Please try again.')}
+            finally{busyGuard.current=false;setBusy(false)}
+        }
+        return <div className="wish-page"><div className="wish-shell">
+            <header className="wish-top"><button type="button" className="wish-brand" aria-label="Back to Getick board" onClick={onBack}><IconLeft/>GETICK<span className="wish-brand-dot">.</span></button><span className="wish-top-label">WISH LISTS</span></header>
+            <div className="wish-heading"><div><h1>MY WISH LISTS</h1><p className="wish-count">{pending?'Loading…':`${items.length} ${items.length===1?'item':'items'}`}</p></div><div className="wish-heading-actions"><button type="button" className="wish-action wish-layout-toggle" aria-label={columns===2?'Switch to 3 columns':'Switch to 2 columns'} title={columns===2?'Switch to 3 columns':'Switch to 2 columns'} aria-pressed={columns===3} onClick={()=>setColumns(value=>value===2?3:2)}><WishLayoutIcon columns={columns}/></button><WishButton primary icon={IconPlus} onClick={()=>open('new')} disabled={pending||!!readError}>ADD ITEM</WishButton></div></div>
+            {readError&&<div className="wish-error mb-4" role="alert">{readError}<div className="mt-3"><WishButton onClick={()=>setRetry(value=>value+1)}>RETRY</WishButton></div></div>}
+            {notice&&!modal&&<p className="wish-error mb-4" role="status">{notice}</p>}
+            <div className={'wish-grid'+(columns===3?' three':'')}>
+                {pending?<div className="wish-empty">Loading wish lists…</div>:!readError&&!items.length?<div className="wish-empty"><IconWish/><strong>No wishes yet</strong><span>Add an item, then log prices over time.</span></div>:items.map(wish=><WishCard key={wish.id} wish={wish} onOpen={()=>open('detail',wish.id)} onPreview={()=>open('preview',wish.id)}/>)}
+            </div>
+            {modal&&<WishDialog title={modal.mode==='new'?'ADD WISH ITEM':modal.mode==='edit'?'EDIT WISH ITEM':modal.mode==='price'?'LOG NEW PRICE':modal.mode==='preview'?(item?.name||'IMAGE PREVIEW'):'ITEM DETAILS'} previewMode={modal.mode==='preview'} busy={busy} onClose={close}>
+                {modal.mode==='new'?<WishItemForm key="new" mode="new" busy={busy} error={error} onSave={save} onCancel={close}/>:!item?<div className="wish-muted">This item was removed or is no longer available.</div>:modal.mode==='preview'?<WishPhoto item={item}/>:modal.mode==='edit'||modal.mode==='price'?<>
+                    <WishItemForm key={modal.mode+item.id} item={item} mode={modal.mode} busy={busy} error={error} onSave={save} onCancel={backToDetails}/>
+                </>:<>
+                    <div className="wish-detail-head"><WishPhoto item={item}/><div><div className="wish-name">{item.name}</div><div className="wish-price">{stats.current===null?'—':wishMoney(stats.current)}</div>{stats.current!==null&&<><p className={'wish-delta'+(stats.current>stats.first?' up':'')}>{stats.current===stats.first?'No change':`${stats.current<stats.first?'−':'+'}${Math.abs((stats.current-stats.first)/stats.first*100).toFixed(1)}%`} from first price</p><p className="wish-muted">Latest: {wishFormatDate(stats.records[stats.records.length-1].date)}</p></>}</div></div>
+                    <div className="wish-actions"><WishButton icon={IconPencil} onClick={()=>open('edit',item.id)} disabled={busy}>EDIT ITEM</WishButton><WishButton primary icon={IconPlus} onClick={()=>open('price',item.id)} disabled={busy}>ADD PRICE</WishButton></div>
+                    <section className="wish-section"><h3 className="wish-section-title">DETAILS / NOTES</h3>{item.notes?<p className="wish-notes">{item.notes}</p>:<p className="wish-muted">No notes yet.</p>}</section>
+                    <section className="wish-section"><h3 className="wish-section-title">PRICE RANGE</h3><WishRange stats={stats} detail/></section>
+                    <section className="wish-section"><h3 className="wish-section-title">PRICE OVER TIME · THB</h3><WishPriceChart records={stats.records}/></section>
+                    <section className="wish-section"><h3 className="wish-section-title">PRICE LOG · {stats.records.length}</h3><div className="wish-log">{stats.records.slice().reverse().map((record,index)=><div className="wish-log-row" key={record.id||index}><div>{wishFormatDate(record.date)}{record.source&&<span className="wish-log-source">{record.source}</span>}{record.note&&<p className="wish-log-note">{record.note}</p>}</div><strong className={record.price===stats.low?'low':''}>{wishMoney(record.price)}{record.price===stats.low?' ✓':''}</strong></div>)}</div>{!stats.records.length&&<p className="wish-muted">No price history yet.</p>}</section>
+                    {item.link&&<section className="wish-section"><h3 className="wish-section-title">LINK / SOURCE</h3>{wishLinkHref(item.link)?<a className="wish-product-link" href={wishLinkHref(item.link)} target="_blank" rel="noopener noreferrer">{item.link}</a>:<p className="wish-notes">{item.link}</p>}</section>}
+                    {(error||notice)&&<div role="alert" className="wish-error">{error||notice}</div>}
+                    {itemControls()}
+                </>}
+            </WishDialog>}
+        </div></div>;
+    }
+
     function App() {
         const [tickets, setTickets] = useState([]);
         const [clipboards, setClipboards] = useState([]);
@@ -1051,6 +1732,8 @@
             );
         }
 
+        if (viewMode === 'wishes') return <WishLists user={user} onBack={()=>setViewMode('board')}/>;
+
         const activeTickets = tickets.filter(t => t.status !== 'archive');
         const archivedTickets = tickets.filter(t => t.status === 'archive');
 
@@ -1080,6 +1763,8 @@
                             Clip
                         </BrutalButton>
                         
+                        <BrutalButton onClick={() => setViewMode('wishes')} color="bg-gray-200" icon={IconWish}>Wish Lists</BrutalButton>
+
                         {viewMode === 'board' && (
                             <BrutalButton onClick={() => openTicketModal()} color="bg-cyan-400" icon={IconPlus} className="flex-grow md:flex-grow-0">
                                 New Ticket
@@ -1434,7 +2119,7 @@
     let cards              = [];
     let bills              = {};
     let uid                = null;
-    let currentTab         = 'dashboard';
+    let currentTab         = 'annual';
     let dashFilter         = 'unpaid';
     let expandedMonths     = new Set();
     let editingCardId      = null;
@@ -1483,15 +2168,20 @@
     }
 
     window.switchTab = (tab) => {
+        const changed = currentTab !== tab;
         currentTab = tab;
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('app-billget').classList.toggle('annual-active', tab === 'annual');
+        document.getElementById('billget-dashboard-filters').classList.toggle('hidden', tab !== 'dashboard');
+        document.querySelectorAll('#app-billget .tab-panel').forEach(p => p.classList.add('hidden'));
         document.getElementById('tab-' + tab).classList.remove('hidden');
-        document.querySelectorAll('.nav-btn').forEach(b => {
+        document.querySelectorAll('#app-billget .nav-btn').forEach(b => {
             b.classList.remove('shopee-orange'); b.classList.add('text-slate-400');
         });
         document.getElementById('nav-' + tab).classList.add('shopee-orange');
         document.getElementById('nav-' + tab).classList.remove('text-slate-400');
+        document.querySelectorAll('#app-billget .nav-btn').forEach(button => button.setAttribute('aria-current', button.id === 'nav-' + tab ? 'page' : 'false'));
         renderAll();
+        if (changed) window.scrollTo({top:0,behavior:'instant'});
     };
 
     window.switchDashboardView = (status) => {
@@ -1504,47 +2194,153 @@
     };
 
     window.toggleMonth = (key) => { expandedMonths.has(key) ? expandedMonths.delete(key) : expandedMonths.add(key); renderDashboard(); };
-    window.openOverview = () => { calcOverview(); document.getElementById('overview-modal').classList.remove('hidden'); };
     window.closeModal   = (id) => document.getElementById(id)?.classList.add('hidden');
 
-    function calcOverview() {
-        let unpaid = 0, paid = 0;
-        const cy = new Date().getFullYear().toString();
-        Object.keys(bills).forEach(k => {
-            const [y] = k.split('-');
-            Object.values(bills[k]).forEach(b => {
-                if (!b.paid) unpaid += b.max || 0;
-                else if (y === cy) paid += b.max || 0;
-            });
-        });
-        document.getElementById('ov-total-unpaid').innerText = `฿${unpaid.toLocaleString()}`;
-        document.getElementById('ov-total-paid').innerText   = `฿${paid.toLocaleString()}`;
-
-        const ub = document.getElementById('usage-bars');
-        ub.innerHTML = cards.length ? '' : '<p class="text-xs text-slate-300 italic text-center py-4">ยังไม่มีบัตร</p>';
-        cards.forEach(card => {
-            let used = 0;
-            Object.keys(bills).sort().reverse().some(k => {
-                if (bills[k][card.name]) { used = bills[k][card.name].max || 0; return true; }
-            });
-            const pct = card.limit > 0 ? Math.min(100, used / card.limit * 100) : 0;
-            ub.innerHTML += `<div><div class="flex justify-between text-[11px] mb-1 font-medium"><span class="text-slate-600 font-semibold">${card.name}</span><span class="text-slate-400">${pct.toFixed(0)}% (${used.toLocaleString()} / ${card.limit.toLocaleString()})</span></div><div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-orange-500 rounded-full" style="width:${pct}%"></div></div></div>`;
-        });
-
-        const tb = document.getElementById('trend-bars');
-        tb.innerHTML = '';
-        const last6 = [];
-        let t = new Date();
-        for (let i = 0; i < 6; i++) {
-            last6.unshift(`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}`);
-            t.setMonth(t.getMonth() - 1);
+    // The overview is a read-only projection of the existing monthly Firestore documents.
+    // No duplicate collection or synthetic expense records are created.
+    const annualState = { year: new Date().getFullYear(), month: new Date().getMonth() + 1, mode: 'year', card: '' };
+    const ANNUAL_COLORS = ['#647acb','#239f89','#e49a75','#ad83c8','#d5a64a','#6a9fc0'];
+    const annualNumber = value => Number.isFinite(Number(value)) ? Number(value) : 0;
+    const annualFmt = value => annualNumber(value).toLocaleString('en-US', {maximumFractionDigits:2});
+    const annualMoney = value => '฿' + annualFmt(value);
+    const annualKey = (year, month) => `${year}-${String(month).padStart(2,'0')}`;
+    const annualEscape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const annualHas = (object, key) => Object.prototype.hasOwnProperty.call(object || {}, key);
+    const annualRecord = (year, month, name) => {
+        const document = bills[annualKey(year, month)];
+        return annualHas(document, name) && document[name] && typeof document[name] === 'object' ? document[name] : null;
+    };
+    function availableYears() {
+        const current = new Date().getFullYear();
+        return [...new Set([...YEARS, current, current + 1, ...Object.keys(bills).filter(key => /^\d{4}-(0[1-9]|1[0-2])$/.test(key)).map(key => Number(key.slice(0,4)))])].sort((a,b) => b-a);
+    }
+    function fillYearSelector(id, selected, thai = false) {
+        const select = document.getElementById(id);
+        if (!select) return;
+        const years = [...new Set([...availableYears(), Number(selected)])].filter(Number.isFinite).sort((a,b) => b-a);
+        const previous = Array.from(select.options).map(option => Number(option.value));
+        if (previous.join(',') !== years.join(',')) {
+            select.replaceChildren(...years.map(year => new Option(thai ? `ปี ${year + 543}` : String(year), String(year))));
         }
-        const maxV = Math.max(...last6.map(k => bills[k] ? Object.values(bills[k]).reduce((s,b) => s+(b.max||0),0) : 0), 1000);
-        last6.forEach(k => {
-            const [,m] = k.split('-');
-            const total = bills[k] ? Object.values(bills[k]).reduce((s,b) => s+(b.max||0),0) : 0;
-            tb.innerHTML += `<div class="flex flex-col items-center flex-1 gap-1 h-full"><div class="w-full bg-orange-50 rounded-t-md relative flex flex-col justify-end min-h-[4px] h-full"><div class="w-full bg-orange-400 rounded-t-md" style="height:${(total/maxV)*100}%"></div></div><span class="text-[8px] font-bold text-slate-400">${MONTHS[parseInt(m)-1]}</span></div>`;
-        });
+        select.value = String(selected);
+    }
+    function annualRows(year, filter = '') {
+        const active = new Set(cards.map(card => card.name));
+        const names = new Set(active);
+        for (let month = 1; month <= 12; month++) {
+            Object.keys(bills[annualKey(year, month)] || {}).forEach(name => names.add(name));
+        }
+        return [...names].map((name, index) => ({name, active:active.has(name), color:ANNUAL_COLORS[index % ANNUAL_COLORS.length], records:Array.from({length:12}, (_,i) => annualRecord(year, i+1, name))}))
+            .filter(row => !filter || row.name === filter)
+            .map(row => ({...row, total:row.records.reduce((sum, record) => sum + annualNumber(record?.max), 0)}));
+    }
+    // Paid flags represent the existing BillGet workflow, not a calculated outstanding balance.
+    function summarizeAnnual(rows) {
+        const months = Array(12).fill(0);
+        let paid = 0, unpaid = 0, actual = 0;
+        rows.forEach(row => row.records.forEach((record, index) => {
+            if (!record) return;
+            const amount = annualNumber(record.max);
+            months[index] += amount;
+            if (record.paid) {
+                paid += amount;
+                if (record.paidAmount != null && record.paidAmount !== '') actual += annualNumber(record.paidAmount);
+            } else unpaid += amount;
+        }));
+        const total = months.reduce((sum, amount) => sum + amount, 0);
+        const maximum = Math.max(0, ...months);
+        return { months, total, average:total/12, maximum, peak:maximum > 0 ? months.indexOf(maximum) : -1, paid, unpaid, actual };
+    }
+    window.changeAnnualYear = value => { annualState.year = Number(value); renderAnnual(); };
+    window.changeAnnualCard = value => { annualState.card = value ? value.slice(5) : ''; renderAnnual(); };
+    window.setAnnualMode = mode => { annualState.mode = mode === 'month' ? 'month' : 'year'; renderAnnual(); };
+    window.selectAnnualMonth = month => { annualState.month = Math.max(1,Math.min(12,month)); annualState.mode = 'month'; renderAnnual(); };
+    window.openOverview = () => window.switchTab('annual');
+    window.openAnnualEntry = (name = annualState.card, month = annualState.month) => {
+        if (!cards.length) { window.switchTab('cards'); window.openModal('card-modal'); return; }
+        selectedMonth = month;
+        fillYearSelector('entry-year', annualState.year);
+        window.switchTab('bills');
+        if (name) {
+            const entry = [...document.querySelectorAll('#bill-entry-list [data-card-name]')].find(el => el.dataset.cardName === name);
+            if (entry) {
+                entry.scrollIntoView({block:'center', behavior:'smooth'});
+                entry.querySelector('.max-input')?.focus({preventScroll:true});
+            }
+        }
+    };
+    function renderAnnual() {
+        const allRows = annualRows(annualState.year);
+        if (annualState.card && !allRows.some(row => row.name === annualState.card)) annualState.card = '';
+        const rows = annualState.card ? allRows.filter(row => row.name === annualState.card) : allRows;
+        const summary = summarizeAnnual(rows);
+        const {year, month, mode} = annualState;
+        const setText = (id, value) => document.getElementById(id).textContent = value;
+        fillYearSelector('annual-year', year, true);
+        setText('annual-period', `มกราคม – ธันวาคม ${year+543} · อ้างอิงยอดบิลที่บันทึก`);
+        setText('annual-total-label', `ยอดบิลรวมทั้งปี ${year+543}`);
+        setText('annual-total', annualMoney(summary.total));
+        setText('annual-average', annualMoney(summary.average));
+        setText('annual-peak-label', summary.peak < 0 ? 'เดือนสูงสุด' : `สูงสุด ${MONTHS[summary.peak]}`);
+        setText('annual-peak', summary.peak < 0 ? '—' : annualMoney(summary.maximum));
+        setText('annual-count', `${rows.length} บัตร`);
+        setText('annual-unpaid', annualMoney(summary.unpaid));
+        setText('annual-paid', annualMoney(summary.paid));
+        setText('annual-actual', annualMoney(summary.actual));
+        const filter = document.getElementById('annual-card-filter');
+        filter.replaceChildren(new Option('ทุกบัตร',''), ...allRows.map(row => new Option(row.name, 'card:' + row.name)));
+        filter.value = annualState.card ? 'card:' + annualState.card : '';
+        const monthSelect = document.getElementById('annual-month');
+        if (!monthSelect.options.length) monthSelect.replaceChildren(...MONTHS.map((label,i) => new Option(label,String(i+1))));
+        monthSelect.value = String(month);
+        monthSelect.classList.toggle('hidden', mode !== 'month');
+        document.getElementById('annual-year-mode').setAttribute('aria-pressed', String(mode === 'year'));
+        document.getElementById('annual-month-mode').setAttribute('aria-pressed', String(mode === 'month'));
+        setText('annual-table-hint', mode === 'year' ? 'แตะยอดเพื่อแก้ไข · เลื่อนตารางเพื่อดูเดือนอื่น' : 'แตะยอดหรือปุ่มแก้ไขเพื่อบันทึกบิลเดือนนี้');
+        const bars = document.getElementById('annual-bars');
+        bars.innerHTML = summary.months.map((amount,index) => {
+            const height = summary.maximum > 0 ? Math.max(0,amount)/summary.maximum*100 : 0;
+            return `<button type="button" class="annual-bar${index===summary.peak?' peak':''}" data-month="${index+1}" aria-pressed="${mode==='month' && month===index+1}" aria-label="${MONTHS[index]} ${annualMoney(amount)}" style="--bar-height:${height}%"><span class="annual-bar-track"><span class="annual-bar-fill"></span><span class="annual-bar-amount">${annualFmt(amount)}</span></span><span class="annual-bar-month">${MONTHS[index]}</span></button>`;
+        }).join('');
+        bars.querySelectorAll('button').forEach(button => button.onclick = () => window.selectAnnualMonth(Number(button.dataset.month)));
+        const table = document.getElementById('annual-table');
+        const rowLabel = row => `<span class="annual-card-label"><span class="annual-card-dot" style="background:${row.color}"></span>${annualEscape(row.name)}</span>${row.active?'':'<small class="annual-inactive">บัตรในประวัติ</small>'}`;
+        const valueCell = (row, rowIndex, monthIndex) => {
+            const record = row.records[monthIndex];
+            const text = record && record.max != null ? annualFmt(record.max) : '—';
+            const style = 'annual-value' + (text==='—'?' missing':'') + (record?.paid?' recorded-paid':'');
+            return row.active ? `<button type="button" class="${style}" data-row="${rowIndex}" data-month="${monthIndex+1}" aria-label="แก้ไข ${annualEscape(row.name)} ${MONTHS[monthIndex]} ${text}">${text}</button>` : `<span class="${style}">${text}</span>`;
+        };
+        if (!rows.length) {
+            table.innerHTML = '<p class="annual-empty">ยังไม่มีบัตรหรือยอดบิลในปีนี้ เริ่มต้นได้ที่เมนูบัตร</p>';
+        } else if (mode === 'year') {
+            table.innerHTML = `<table class="annual-table year"><thead><tr><th scope="col">บัตรเครดิต</th>${MONTHS.map((label,index) => `<th scope="col" class="${index===summary.peak?'peak-col':''}">${label}</th>`).join('')}<th scope="col" class="year-total">รวมทั้งปี</th></tr></thead><tbody>${rows.map((row,rowIndex) => `<tr><td>${rowLabel(row)}</td>${row.records.map((_,index) => `<td class="${index===summary.peak?'peak-col':''}">${valueCell(row,rowIndex,index)}</td>`).join('')}<td class="year-total">${annualFmt(row.total)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">รวม (บาท)</th>${summary.months.map(amount => `<th>${annualFmt(amount)}</th>`).join('')}<th class="year-total">${annualFmt(summary.total)}</th></tr></tfoot></table>`;
+        } else {
+            const index = month - 1;
+            table.innerHTML = `<table class="annual-table month"><thead><tr><th scope="col">บัตรเครดิต</th><th scope="col">ยอดบิล (฿)</th><th scope="col">ครบกำหนด</th><th scope="col">สถานะ</th><th scope="col">จ่ายจริง (฿)</th><th scope="col" class="year-total">จัดการ</th></tr></thead><tbody>${rows.map((row,rowIndex) => {
+                const record = row.records[index];
+                const paid = !!record?.paid;
+                const due = record?.actualDue ? `${annualEscape(record.actualDue)} ${MONTHS[index]}` : '—';
+                const actual = paid && record.paidAmount != null && record.paidAmount !== '' ? annualFmt(record.paidAmount) : '—';
+                const status = !record || record.max == null ? ['none','ยังไม่บันทึก'] : paid ? ['paid','ชำระแล้ว'] : ['unpaid','ยังไม่ชำระ'];
+                return `<tr><td>${rowLabel(row)}</td><td>${valueCell(row,rowIndex,index)}</td><td>${due}</td><td><span class="annual-status ${status[0]}">${status[1]}</span></td><td>${actual}</td><td class="year-total">${row.active?`<button class="annual-value" type="button" data-row="${rowIndex}" data-month="${month}"><i class="fas fa-edit" aria-hidden="true"></i> แก้ไข</button>`:'—'}</td></tr>`;
+            }).join('')}</tbody><tfoot><tr><th scope="row">รวม ${MONTHS[index]} (บาท)</th><th>${annualFmt(summary.months[index])}</th><th></th><th></th><th>${annualFmt(rows.reduce((sum,row) => {const record=row.records[index];return sum+(record?.paid&&record.paidAmount!=null?annualNumber(record.paidAmount):0)},0))}</th><th></th></tr></tfoot></table>`;
+        }
+        table.querySelectorAll('button[data-row]').forEach(button => button.onclick = () => window.openAnnualEntry(rows[Number(button.dataset.row)].name, Number(button.dataset.month)));
+        renderAnnualUsage();
+    }
+    function renderAnnualUsage() {
+        const element = document.getElementById('annual-usage-bars');
+        const activeCards = cards.filter(card => !annualState.card || card.name === annualState.card);
+        const keys = Object.keys(bills).filter(key => /^\d{4}-(0[1-9]|1[0-2])$/.test(key)).sort().reverse();
+        element.innerHTML = activeCards.map(card => {
+            const key = keys.find(key => annualHas(bills[key], card.name) && bills[key][card.name]?.max != null);
+            const used = key ? annualNumber(bills[key][card.name].max) : 0;
+            const limit = annualNumber(card.limit);
+            const percent = key && limit > 0 ? used/limit*100 : 0;
+            const label = !key ? 'ยังไม่มีข้อมูล' : `${annualMoney(used)} / ${annualMoney(limit)}${limit>0 ? ` · ${percent.toFixed(0)}%` : ''}`;
+            return `<div><div class="flex flex-wrap justify-between gap-1 text-xs mb-1.5"><span>${annualEscape(card.name)}</span><span class="text-slate-500">${label}</span></div><div class="annual-usage-track"><div style="width:${Math.max(0,Math.min(100,percent))}%"></div></div></div>`;
+        }).join('') || '<p class="text-xs text-slate-400">ไม่มีข้อมูลวงเงินของบัตรที่เลือก</p>';
     }
 
     function renderDashboard() {
@@ -1751,6 +2547,7 @@
             const stateClass = isFull ? 'bill-card-full' : hasAmount ? 'bill-card-partial' : '';
             const el = document.createElement('div');
             el.className = `bg-white p-5 rounded-2xl border border-slate-100 shadow-sm ${stateClass}`;
+            el.dataset.cardName = card.name;
             el.innerHTML = `<div class="flex justify-between items-center mb-4"><p class="font-bold text-slate-800">${card.name}</p><div class="flex items-center gap-2 px-3 py-1 bg-slate-50 rounded-full border border-slate-100"><span class="text-[10px] font-bold text-slate-400">วันจ่ายจริง:</span><input type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="31" value="${b.actualDue}" class="actual-due-input w-6 bg-transparent text-xs font-bold shopee-orange outline-none text-center"></div></div><div class="grid grid-cols-2 gap-4"><div><label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase">ยอดที่ใช้ (฿)</label><input type="number" inputmode="decimal" step="any" value="${b.max||''}" placeholder="0.00" class="max-input w-full border-b border-slate-200 py-1 text-lg font-bold outline-none focus:border-orange-500"></div><div class="flex items-center justify-end pt-3"><label class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none"><input type="checkbox" ${b.paid?'checked':''} class="paid-check w-4 h-4 accent-orange-500">ชำระแล้ว</label></div></div>`;
             el.querySelector('.actual-due-input').onchange = e => saveBill(card.name, 'actualDue', e.target.value);
             el.querySelector('.max-input').onchange        = e => saveBill(card.name, 'max',       e.target.value);
@@ -1778,15 +2575,18 @@
     }
 
     function renderAll() {
-        if      (currentTab === 'dashboard') renderDashboard();
+        initYearSelector();
+        if      (currentTab === 'annual')    renderAnnual();
+        else if (currentTab === 'dashboard') renderDashboard();
         else if (currentTab === 'cards')     renderCardList();
         else if (currentTab === 'bills')     { renderMonthSelect(); renderBillList(); }
     }
 
     function initYearSelector() {
-        const sel = document.getElementById('entry-year'); if (!sel) return; sel.innerHTML = '';
-        YEARS.forEach(y => { const opt = document.createElement('option'); opt.value = y; opt.innerText = y; if (y === new Date().getFullYear()) opt.selected = true; sel.appendChild(opt); });
+        const select = document.getElementById('entry-year');
+        if (select) fillYearSelector('entry-year', select.value || new Date().getFullYear());
     }
+    window.renderMonthSelector = renderMonthSelect;
 
     function renderMonthSelect() {
         const yearSel = document.getElementById('entry-year'); const year    = yearSel?.value || new Date().getFullYear();
@@ -1803,7 +2603,7 @@
         });
     }
 
-    initYearSelector(); renderMonthSelect();
+    initYearSelector(); renderMonthSelect(); window.switchTab('annual');
 
     signInAnonymously(auth).catch(err => {
         console.error('Auth failed:', err);
