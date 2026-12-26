@@ -387,6 +387,10 @@
         .ticketmstr-wrapper .wish-form-preview .wish-photo img { object-fit:contain; }
         .ticketmstr-wrapper .wish-image-placeholder { position:absolute; left:8px; right:8px; top:calc(50% + 25px); font-size:10px; text-align:center; color:#777; pointer-events:none; }
         .ticketmstr-wrapper .wish-image-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+        .ticketmstr-wrapper .wish-image-status { display:flex; align-items:center; gap:6px; font-size:11px; line-height:1.45; color:#555; }
+        .ticketmstr-wrapper .wish-image-status.stored { color:#166534; }
+        .ticketmstr-wrapper .wish-image-status.linked { color:#92400e; }
+        .ticketmstr-wrapper .wish-image-status svg { width:14px; height:14px; flex-shrink:0; }
         .ticketmstr-wrapper .wish-form .wish-file-input { position:absolute; width:1px; height:1px; padding:0; border:0; opacity:0; overflow:hidden; pointer-events:none; }
         .ticketmstr-wrapper .wish-photo-button { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:29px; padding:4px 7px; border:1px solid #111; background:#fff; font-size:10px; font-weight:700; white-space:nowrap; }
         .ticketmstr-wrapper .wish-photo-button svg { width:14px; height:14px; }
@@ -1124,6 +1128,9 @@
         </button>
     );
     const WISH_IMAGE_LIMIT=3;
+    const WISH_IMAGE_MAX_BYTES=15*1024*1024;
+    const WISH_IMAGE_IMPORT_TIMEOUT=20000;
+    const wishIsLinkedImage=image=>!!(image?.imageUrl&&!image.imagePath);
     function wishImages(item) {
         const raw=Array.isArray(item?.images)?item.images:item?.imageUrl?[{imageUrl:item.imageUrl,imagePath:item.imagePath||''}]:[];
         return raw.filter(image=>image&&typeof image.imageUrl==='string'&&image.imageUrl.trim()).slice(0,WISH_IMAGE_LIMIT)
@@ -1318,7 +1325,7 @@
         const chooseImages=(selected,replace=false)=>{
             if(busy)return;
             const files=Array.from(selected||[]);if(!files.length)return;
-            if(files.some(file=>!file.type.startsWith('image/')||file.size>15*1024*1024)){setLocalError('Choose images under 15 MB each.');return}
+            if(files.some(file=>!file.type.startsWith('image/')||file.size>WISH_IMAGE_MAX_BYTES)){setLocalError('Choose images under 15 MB each.');return}
             const empty=imageSlots.map((slot,i)=>i).filter(i=>!wishDraftHasImage(imageSlots[i]));
             const targets=replace?[imageIndex]:[...empty.filter(i=>i===imageIndex),...empty.filter(i=>i!==imageIndex)];
             if(files.length>targets.length){setLocalError(replace?'Select only one replacement image.':'Maximum 3 images per item. Select fewer images or remove one first.');return}
@@ -1378,13 +1385,14 @@
             if(!isPrice){
                 for(let i=0;i<imageSlots.length;i++){
                     const slot=imageSlots[i];
-                    if(slot.file&&(!slot.file.type.startsWith('image/')||slot.file.size>15*1024*1024)){setLocalError('Choose images under 15 MB each.');return}
+                    if(slot.file&&(!slot.file.type.startsWith('image/')||slot.file.size>WISH_IMAGE_MAX_BYTES)){setLocalError('Choose images under 15 MB each.');return}
                     if(!slot.file&&slot.address.trim()&&!wishLinkHref(slot.address)){setLocalError('Image '+(i+1)+': enter a valid http:// or https:// image address.');return}
                     if(slot.file)images.push({file:slot.file});
                     else if(wishDraftUrl(slot))images.push({imageUrl:wishDraftUrl(slot),imagePath:slot.imagePath||''});
                 }
             }
-            const imagesChanged=!isPrice&&(images.some(image=>image.file)||wishImageSignature(images)!==wishImageSignature(baseImages));
+            // Also migrate existing link-only images when the item is edited and saved.
+            const imagesChanged=!isPrice&&(images.some(image=>image.file||wishIsLinkedImage(image))||wishImageSignature(images)!==wishImageSignature(baseImages));
             const priceCorrection=isEdit&&(!originalPrice||amount!==Number(initialPrice)||date!==initialDate);
             onSave({name:name.trim(),notes:notes.trim(),amount,date,source:source.trim(),link:source.trim(),priceNote:priceNote.trim(),images,imagesChanged,baseImages,priceCorrection,originalPrice,priceChanged:amount!==Number(initialPrice),dateChanged:date!==initialDate});
         };
@@ -1407,6 +1415,9 @@
                     </div>
                     {imageAddress.trim()&&!resolvedImageAddress&&<p className="wish-muted">Use a direct image URL starting with https:// or http://.</p>}
                     {addressFailed&&resolvedImageAddress&&<p className="wish-muted" role="status">This image could not load. Try another image address, or choose a file.</p>}
+                    {selectedSlot.imagePath?<p className="wish-image-status stored"><IconCheck/> Saved in Firebase Storage</p>
+                        :selectedSlot.file?<p className="wish-image-status"><IconUpload/> Ready to save to Firebase Storage</p>
+                        :resolvedImageAddress?<p className="wish-image-status linked"><IconUpload/> The image will be copied to Firebase Storage when you save.</p>:null}
                     <div className="wish-image-tools">
                         <input ref={fileInput} className="wish-file-input" type="file" multiple tabIndex={-1} aria-label="PRODUCT IMAGES" accept="image/*" disabled={busy} onChange={event=>{chooseImages(event.target.files,filePickMode.current==='replace');event.target.value=''}}/>
                         {occupiedCount<WISH_IMAGE_LIMIT&&<button type="button" className="wish-photo-button" disabled={busy} onClick={()=>openFilePicker(false)}><IconPlus/> ADD FILES</button>}
@@ -1415,7 +1426,7 @@
                         {imageIndex!==0&&wishDraftHasImage(selectedSlot)&&<button type="button" className="wish-photo-button set-cover" disabled={busy} onClick={setAsCover}><IconCheck/> SET AS COVER</button>}
                         {wishDraftHasImage(selectedSlot)&&<button type="button" className="wish-photo-button remove" disabled={busy} onClick={removeSelectedImage}>REMOVE</button>}
                     </div>
-                    <p className="wish-muted">Add up to 3 images. Select an image to replace it or set it as the cover.</p>
+                    <p className="wish-muted">Add up to 3 images. If a website blocks image downloads, copy the actual image or download it and choose the file instead.</p>
                     {pasteHint&&<p className="wish-muted" role="status">{pasteHint}</p>}
                 </div>
                 <label>DETAILS / NOTES<textarea aria-label="DETAILS / NOTES" maxLength={4000} value={notes} onChange={event=>setNotes(event.target.value)} placeholder="Specs, store, why you want it…" disabled={busy}/></label>
@@ -1426,6 +1437,70 @@
             {(localError||error)&&<div className="wish-error" role="alert">{localError||error}</div>}
             <div className="wish-actions"><WishButton onClick={onCancel} disabled={busy}>CANCEL</WishButton><WishButton type="submit" primary disabled={busy}>{busy?'SAVING…':mode==='price'?'SAVE PRICE':mode==='edit'?'SAVE CHANGES':'ADD ITEM'}</WishButton></div>
         </form>;
+    }
+    // Read the actual image bytes rather than persisting a potentially expiring image URL.
+    // Recognize common raster formats from their signatures, not just an untrusted MIME header.
+    function wishRasterImageType(bytes) {
+        const starts=(...prefix)=>prefix.every((value,i)=>bytes[i]===value);
+        const text=(start,end)=>String.fromCharCode(...bytes.slice(start,end));
+        if(starts(0xff,0xd8,0xff))return 'image/jpeg';
+        if(starts(0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a))return 'image/png';
+        if(text(0,6)==='GIF87a'||text(0,6)==='GIF89a')return 'image/gif';
+        if(text(0,4)==='RIFF'&&text(8,12)==='WEBP')return 'image/webp';
+        if(text(0,2)==='BM')return 'image/bmp';
+        if(starts(0x49,0x49,0x2a,0x00)||starts(0x4d,0x4d,0x00,0x2a))return 'image/tiff';
+        if(starts(0,0,1,0))return 'image/x-icon';
+        if(starts(0xff,0x0a)||starts(0,0,0,12,0x4a,0x58,0x4c,0x20,0x0d,0x0a,0x87,0x0a))return 'image/jxl';
+        if(text(4,8)==='ftyp'){
+            const brands=[text(8,12)];
+            for(let i=16;i+4<=bytes.length;i+=4)brands.push(text(i,i+4));
+            if(brands.some(brand=>['avif','avis'].includes(brand)))return 'image/avif';
+            if(brands.some(brand=>['heic','heix','hevc','hevx'].includes(brand)))return 'image/heic';
+            if(brands.some(brand=>['mif1','msf1'].includes(brand)))return 'image/heif';
+        }
+        return '';
+    }
+    async function downloadWishImage(address) {
+        const url=wishLinkHref(address);
+        if(!url)throw Error('Enter a direct HTTP(S) image URL.');
+        const controller=new AbortController();
+        const timer=setTimeout(()=>controller.abort(),WISH_IMAGE_IMPORT_TIMEOUT);
+        try{
+            let response;
+            try{response=await fetch(url,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})}
+            catch(error){throw Error(controller.signal.aborted?'The image download timed out.':'The image website blocks downloads or the URL is unavailable (CORS/network).')}
+            if(!response.ok)throw Error('The image website returned HTTP '+response.status+'.');
+            const length=Number(response.headers.get('content-length'));
+            if(length>WISH_IMAGE_MAX_BYTES)throw Error('The image exceeds the 15 MB limit.');
+            let blob;
+            if(response.body?.getReader){
+                const reader=response.body.getReader(),chunks=[];
+                let size=0;
+                try{
+                    while(true){
+                        const {done,value}=await reader.read();
+                        if(done)break;
+                        size+=value.byteLength;
+                        if(size>WISH_IMAGE_MAX_BYTES){controller.abort();throw Error('The image exceeds the 15 MB limit.')}
+                        chunks.push(value);
+                    }
+                }finally{reader.releaseLock()}
+                blob=new Blob(chunks);
+            }else blob=await response.blob();
+            if(!blob.size)throw Error('The image file is empty.');
+            if(blob.size>WISH_IMAGE_MAX_BYTES)throw Error('The image exceeds the 15 MB limit.');
+            const type=wishRasterImageType(new Uint8Array(await blob.slice(0,64).arrayBuffer()));
+            if(!type)throw Error('This URL did not return a supported image file. Use a direct JPG, PNG, WebP or other raster image URL.');
+            return blob.slice(0,blob.size,type);
+        }catch(error){
+            if(error?.name==='AbortError')throw Error('The image download timed out.');
+            throw error;
+        }finally{clearTimeout(timer)}
+    }
+    function wishImageImportFailure(index,error) {
+        const failure=Error('Image '+(index+1)+': '+error.message+' Copy the actual image (not its address) and use PASTE, or download it and use REPLACE / ADD FILES.');
+        failure.code='wish-image-import';
+        return failure;
     }
     async function deleteWishPhoto(path) {
         if(!path||!path.startsWith(`artifacts/${appId}/public/wish-`))return true;
@@ -1517,11 +1592,22 @@
             const currentMode=modal.mode;
             try{
                 const changeImages=currentMode==='new'||(currentMode==='edit'&&values.imagesChanged);
-                const images=[];
+                const images=[],unmigrated=[];
                 if(changeImages){
                     if(!Array.isArray(values.images)||values.images.length>WISH_IMAGE_LIMIT)throw Error('Too many images');
-                    for(const image of values.images){
-                        if(image.file){const photo=await uploadWishPhoto(image.file);uploaded.push(photo);images.push(photo)}
+                    for(const [index,image] of values.images.entries()){
+                        let file=image.file;
+                        if(!file&&wishIsLinkedImage(image)){
+                            try{file=await downloadWishImage(image.imageUrl)}
+                            catch(error){
+                                // Never silently save a new URL as a link-only image.
+                                // For old items, keep an unavailable original link and allow other corrections.
+                                const legacy=currentMode==='edit'&&(values.baseImages||[]).some(base=>!base.imagePath&&base.imageUrl===image.imageUrl);
+                                if(!legacy)throw wishImageImportFailure(index,error);
+                                unmigrated.push(index+1);
+                            }
+                        }
+                        if(file){const photo=await uploadWishPhoto(file);uploaded.push(photo);images.push(photo)}
                         else images.push({imageUrl:image.imageUrl,imagePath:image.imagePath||''});
                     }
                 }
@@ -1560,7 +1646,10 @@
                         const retainedPaths=new Set(images.map(image=>image.imagePath));
                         const removedPaths=[...new Set(values.baseImages.map(image=>image.imagePath).filter(path=>path&&!retainedPaths.has(path)))];
                         const cleanup=await Promise.all(removedPaths.map(deleteWishPhoto));
-                        if(cleanup.some(ok=>!ok))setNotice('Item saved, but a previous photo could not be removed.');
+                        const warnings=[];
+                        if(unmigrated.length)warnings.push('Image '+unmigrated.join(', ')+' could not be copied. The existing link was preserved. Download the image and replace it to keep a permanent copy.');
+                        if(cleanup.some(ok=>!ok))warnings.push('A previous photo could not be removed.');
+                        if(warnings.length)setNotice('Item saved. '+warnings.join(' '));
                     }
                     setModalImageIndex(0);setModal({mode:'detail',id:item.id});
                 }else if(currentMode==='price'){
@@ -1571,7 +1660,7 @@
             }catch(err){
                 console.error('Wishlist save failed:',err);
                 if(!committed)await Promise.all(uploaded.map(photo=>deleteWishPhoto(photo.imagePath)));
-                setError(err.message?.includes('changed elsewhere')?'Images changed on another device. Reopen this item and try again.':err.code==='permission-denied'||err.code==='storage/unauthorized'?'Permission denied. Check Getick Firebase access.':'Could not save this item. Please try again.');
+                setError(err.code==='wish-image-import'?err.message:err.message?.includes('changed elsewhere')?'Images changed on another device. Reopen this item and try again.':err.code==='permission-denied'||err.code==='storage/unauthorized'?'Permission denied. Check Getick Firebase access.':'Could not save this item. Please try again.');
             }finally{busyGuard.current=false;setBusy(false)}
         }
         async function togglePurchase(){
@@ -1612,6 +1701,7 @@
                     <WishItemForm key={modal.mode+item.id} item={item} mode={modal.mode} busy={busy} error={error} onSave={save} onCancel={backToDetails}/>
                 </>:<>
                     <div className="wish-detail-head"><WishGallery item={item} index={modalImageIndex} onIndexChange={setModalImageIndex} onOpen={i=>open('preview',item.id,i)}/><div><div className="wish-name">{item.name}</div><div className="wish-price">{stats.current===null?'—':wishMoney(stats.current)}</div>{stats.current!==null&&<><p className={'wish-delta'+(stats.current>stats.first?' up':'')}>{stats.current===stats.first?'No change':`${stats.current<stats.first?'−':'+'}${Math.abs((stats.current-stats.first)/stats.first*100).toFixed(1)}%`} from first price</p><p className="wish-muted">Latest: {wishFormatDate(stats.records[stats.records.length-1].date)}</p></>}</div></div>
+                    {wishImages(item).some(wishIsLinkedImage)&&<p className="wish-image-status linked"><IconAlert/> This item still uses external image links. Open EDIT ITEM and save to copy them into Firebase Storage.</p>}
                     <div className="wish-actions"><WishButton icon={IconPencil} onClick={()=>open('edit',item.id)} disabled={busy}>EDIT ITEM</WishButton><WishButton primary icon={IconPlus} onClick={()=>open('price',item.id)} disabled={busy}>ADD PRICE</WishButton></div>
                     <section className="wish-section"><h3 className="wish-section-title">DETAILS / NOTES</h3>{item.notes?<p className="wish-notes">{item.notes}</p>:<p className="wish-muted">No notes yet.</p>}</section>
                     <section className="wish-section"><h3 className="wish-section-title">PRICE RANGE</h3><WishRange stats={stats} detail/></section>
