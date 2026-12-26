@@ -236,6 +236,18 @@
         .ticketmstr-wrapper .wish-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 15px; }
         .ticketmstr-wrapper .wish-heading h1 { font-size:clamp(19px,4.3vw,30px); font-weight:700; letter-spacing:-.07em; line-height:1.2; }
         .ticketmstr-wrapper .wish-count { color:#666; font-size:11px; margin-top:3px; }
+        .ticketmstr-wrapper .wish-purchased-summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; padding:11px 14px; margin:0 0 15px; background:#fff; border:2px solid #111; }
+        .ticketmstr-wrapper .wish-purchased-label { font-size:11px; font-weight:700; letter-spacing:.04em; }
+        .ticketmstr-wrapper .wish-purchased-count { font-size:11px; color:#666; margin-top:2px; }
+        .ticketmstr-wrapper .wish-purchased-total { font-size:clamp(20px,5vw,28px); font-weight:700; letter-spacing:-.04em; line-height:1.15; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+        .ticketmstr-wrapper .wish-purchase-overview .wish-purchased-summary { margin-bottom:0; }
+        .ticketmstr-wrapper .wish-purchase-list { display:grid; }
+        .ticketmstr-wrapper .wish-purchase-row { display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,auto); align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid #ddd; text-align:left; }
+        .ticketmstr-wrapper .wish-purchase-row:last-child { border-bottom:0; }
+        .ticketmstr-wrapper .wish-purchase-row .wish-photo { border:1px solid #bbb; }
+        .ticketmstr-wrapper .wish-purchase-row .wish-photo.empty svg { width:20px; height:20px; }
+        .ticketmstr-wrapper .wish-purchase-row .wish-purchase-price { font-size:14px; font-weight:700; text-align:right; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+        .ticketmstr-wrapper .wish-purchase-row .wish-muted { margin-top:3px; }
         .ticketmstr-wrapper .wish-action { display:inline-flex; justify-content:center; align-items:center; gap:7px; border:2px solid #111; background:white; padding:8px 11px; min-height:40px; box-shadow:2px 2px 0 #111; font-weight:700; font-size:12px; white-space:nowrap; line-height:1.2; }
         .ticketmstr-wrapper .wish-action.primary { background:#fde047; }
         .ticketmstr-wrapper .wish-action.danger { color:#af2525; }
@@ -245,6 +257,7 @@
         .ticketmstr-wrapper .wish-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
         .ticketmstr-wrapper .wish-card { display:block; width:100%; min-width:0; background:white; border:2px solid #111; box-shadow:3px 3px 0 #111; text-align:left; overflow:hidden; padding:0; }
         .ticketmstr-wrapper .wish-heading-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+        .ticketmstr-wrapper .wish-heading > div:first-child { min-width:0; }
         .ticketmstr-wrapper .wish-layout-toggle { width:40px; height:40px; padding:7px; flex-shrink:0; }
         .ticketmstr-wrapper .wish-layout-toggle[aria-pressed="true"] { background:#111; color:white; }
         .ticketmstr-wrapper .wish-layout-toggle svg { width:21px; height:21px; }
@@ -279,7 +292,34 @@
         .ticketmstr-wrapper .wish-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
         .ticketmstr-wrapper .wish-photo.empty { color:#888; }
         .ticketmstr-wrapper .wish-photo.empty svg { width:32px; height:32px; stroke-width:1.8; }
-        .ticketmstr-wrapper .wish-card .wish-photo { border-bottom:2px solid #111; }
+        .ticketmstr-wrapper .wish-card .wish-gallery { border-bottom:2px solid #111; }
+        .ticketmstr-wrapper .wish-card.purchased .wish-gallery { border-bottom-color:#777; }
+        .ticketmstr-wrapper .wish-card-body { display:block; width:100%; text-align:left; background:transparent; }
+        .ticketmstr-wrapper .wish-gallery { width:100%; min-width:0; position:relative; overflow:hidden; background:#e6e6e6; }
+        .ticketmstr-wrapper .wish-gallery-surface { display:block; width:100%; padding:0; overflow:hidden; touch-action:pan-y; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+        .ticketmstr-wrapper .wish-gallery-surface:focus-visible { outline:2px solid #eab308; outline-offset:-3px; }
+        .ticketmstr-wrapper .wish-gallery-track { display:flex; width:100%; transition:transform .22s cubic-bezier(.2,.65,.3,1); }
+        .ticketmstr-wrapper .wish-gallery-track.dragging { transition:none; }
+        .ticketmstr-wrapper .wish-gallery-track .wish-photo { flex:0 0 100%; min-width:0; border:0; }
+        .ticketmstr-wrapper .wish-gallery-track img { pointer-events:none; -webkit-user-drag:none; }
+        .ticketmstr-wrapper .wish-gallery-dots { position:absolute; bottom:7px; left:50%; transform:translateX(-50%); display:flex; align-items:center; justify-content:center; gap:1px; padding:1px 3px; background:rgba(0,0,0,.46); border-radius:999px; z-index:1; }
+        .ticketmstr-wrapper .wish-gallery-dot { display:grid; place-items:center; width:17px; height:18px; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; }
+        .ticketmstr-wrapper .wish-gallery-dot::before { content:''; display:block; width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.55); }
+        .ticketmstr-wrapper .wish-gallery-dot[aria-current="true"]::before { width:7px; height:7px; background:white; box-shadow:0 0 1px #333; }
+        .ticketmstr-wrapper .wish-gallery-dot:focus-visible { outline:1px solid white; }
+        .ticketmstr-wrapper .wish-detail-head .wish-gallery { border:2px solid #111; }
+        .ticketmstr-wrapper .wish-detail-head .wish-gallery-track .wish-photo { border:0; }
+        .ticketmstr-wrapper .wish-detail-head .wish-gallery-dots { bottom:4px; }
+        .ticketmstr-wrapper .wish-image-slots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+        .ticketmstr-wrapper .wish-image-slot { position:relative; display:block; min-width:0; padding:0; border:2px solid #bbb; text-align:center; background:#fff; }
+        .ticketmstr-wrapper .wish-image-slot[aria-pressed="true"] { border-color:#111; box-shadow:2px 2px 0 #111; }
+        .ticketmstr-wrapper .wish-image-slot .wish-photo { height:68px; aspect-ratio:auto; }
+        .ticketmstr-wrapper .wish-image-slot .wish-photo img { object-fit:cover; }
+        .ticketmstr-wrapper .wish-image-slot .wish-photo.empty svg { width:20px; height:20px; }
+        .ticketmstr-wrapper .wish-image-slot-label { display:block; padding:3px 2px; font-size:10px; font-weight:700; }
+        .ticketmstr-wrapper .wish-image-slot[aria-pressed="true"] .wish-image-slot-label { background:#fde047; }
+        .ticketmstr-wrapper .wish-images-heading { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px; font-weight:700; }
+        @media (prefers-reduced-motion:reduce) { .ticketmstr-wrapper .wish-gallery-track { transition:none; } }
         .ticketmstr-wrapper .wish-card-body { padding:12px; }
         .ticketmstr-wrapper .wish-name { font-family:Arial,sans-serif; font-size:15px; line-height:1.3; font-weight:700; overflow-wrap:anywhere; }
         .ticketmstr-wrapper .wish-card-price { display:flex; justify-content:space-between; align-items:center; gap:4px; margin-top:6px; }
@@ -334,7 +374,7 @@
         .ticketmstr-wrapper .wish-form-top-row { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,3fr); gap:9px; align-items:end; }
         .ticketmstr-wrapper .wish-price-field { min-width:0; display:grid; gap:5px; }
         .ticketmstr-wrapper .wish-price-label { display:flex; align-items:center; justify-content:space-between; gap:3px; }
-        .ticketmstr-wrapper .wish-price-label label { white-space:nowrap; font-size:10px; }
+        .ticketmstr-wrapper .wish-price-label label { min-width:0; white-space:normal; font-size:10px; }
         .ticketmstr-wrapper .wish-clear-price { display:grid; place-items:center; width:20px; height:20px; flex-shrink:0; color:#555; border:1px solid #a5a5a5; background:#fff; }
         .ticketmstr-wrapper .wish-clear-price svg { width:12px; height:12px; stroke-width:3; }
         .ticketmstr-wrapper .wish-clear-price:disabled { opacity:.35; }
@@ -351,6 +391,7 @@
         .ticketmstr-wrapper .wish-photo-button { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:29px; padding:4px 7px; border:1px solid #111; background:#fff; font-size:10px; font-weight:700; white-space:nowrap; }
         .ticketmstr-wrapper .wish-photo-button svg { width:14px; height:14px; }
         .ticketmstr-wrapper .wish-photo-button.remove { color:#a52b2b; margin-left:auto; }
+        .ticketmstr-wrapper .wish-photo-button.set-cover { background:#fde047; }
         .ticketmstr-wrapper .wish-photo-button:disabled { opacity:.4; }
         .ticketmstr-wrapper .wish-product-link { color:#222; text-decoration:underline; overflow-wrap:anywhere; font-size:12px; }
         .ticketmstr-wrapper .wish-actions { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:9px; }
@@ -665,7 +706,7 @@
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, doc, updateDoc, deleteDoc, serverTimestamp, arrayUnion, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit, doc, updateDoc, deleteDoc, serverTimestamp, arrayUnion, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { getStorage, ref, uploadBytes, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
     const rawConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
@@ -1082,13 +1123,88 @@
             {Icon&&<Icon/>}{children}
         </button>
     );
+    const WISH_IMAGE_LIMIT=3;
+    function wishImages(item) {
+        const raw=Array.isArray(item?.images)?item.images:item?.imageUrl?[{imageUrl:item.imageUrl,imagePath:item.imagePath||''}]:[];
+        return raw.filter(image=>image&&typeof image.imageUrl==='string'&&image.imageUrl.trim()).slice(0,WISH_IMAGE_LIMIT)
+            .map(image=>({imageUrl:image.imageUrl,imagePath:typeof image.imagePath==='string'?image.imagePath:''}));
+    }
+    const wishImageSignature=images=>JSON.stringify(images.map(image=>[image.imageUrl,image.imagePath||'']));
+    function wishImagePatch(images) {
+        const normalized=wishImages({images});
+        return {images:normalized,imageUrl:normalized[0]?.imageUrl||'',imagePath:normalized[0]?.imagePath||''};
+    }
     function WishPhoto({item,previewUrl,onImageError}) {
-        const src=previewUrl||item?.imageUrl||'';
+        const src=previewUrl||wishImages(item)[0]?.imageUrl||'';
         const [failed,setFailed]=useState(false);
         useEffect(()=>setFailed(false),[src]);
         return <div className={'wish-photo'+(!src||failed?' empty':'')}>
             {src&&!failed?<img src={src} alt={item?.name||'Wish item'} loading="lazy" referrerPolicy="no-referrer" onError={()=>{setFailed(true);onImageError?.()}}/>:<IconImage/>}
         </div>;
+    }
+    function WishGallery({item,index=0,onIndexChange,onOpen,onPreview}) {
+        const images=wishImages(item),count=images.length;
+        const current=Math.min(Math.max(index,0),Math.max(count-1,0));
+        const [drag,setDrag]=useState(0);
+        const gesture=useRef(null),timer=useRef(null),suppressClick=useRef(false);
+        const clearTimer=()=>{if(timer.current!==null){clearTimeout(timer.current);timer.current=null}};
+        useEffect(()=>()=>{if(timer.current!==null)clearTimeout(timer.current)},[]);
+        const goTo=next=>{onIndexChange?.(Math.min(Math.max(next,0),Math.max(count-1,0)));setDrag(0)};
+        const pointerDown=event=>{
+            if(event.isPrimary===false||event.button!==0)return;
+            clearTimer();suppressClick.current=false;
+            gesture.current={id:event.pointerId,x:event.clientX,y:event.clientY,axis:null};
+            try{event.currentTarget.setPointerCapture(event.pointerId)}catch{}
+            if(onPreview)timer.current=setTimeout(()=>{timer.current=null;suppressClick.current=true;gesture.current=null;setDrag(0);onPreview(current)},480);
+        };
+        const pointerMove=event=>{
+            const g=gesture.current;if(!g||g.id!==event.pointerId)return;
+            const dx=event.clientX-g.x,dy=event.clientY-g.y;
+            if(Math.hypot(dx,dy)>10){clearTimer();suppressClick.current=true;
+                if(!g.axis)g.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+                if(g.axis==='x'&&count>1){const edge=(current===0&&dx>0)||(current===count-1&&dx<0);setDrag(edge?dx*.2:dx)}
+            }
+        };
+        const pointerUp=event=>{
+            clearTimer();const g=gesture.current;
+            if(g&&g.id===event.pointerId){
+                const dx=event.clientX-g.x,dy=event.clientY-g.y;
+                if(Math.hypot(dx,dy)>10)suppressClick.current=true;
+                if(count>1&&Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>=Math.min(48,event.currentTarget.clientWidth*.22))goTo(current+(dx<0?1:-1));
+            }
+            gesture.current=null;setDrag(0);
+        };
+        const cancel=()=>{clearTimer();gesture.current=null;suppressClick.current=true;setDrag(0)};
+        const click=event=>{
+            if(suppressClick.current&&event.detail!==0){event.preventDefault();suppressClick.current=false;return}
+            suppressClick.current=false;onOpen?.(current)
+        };
+        const keyDown=event=>{
+            if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();goTo(current+(event.key==='ArrowRight'?1:-1))}
+            else if(event.shiftKey&&event.key==='Enter'&&onPreview){event.preventDefault();onPreview(current)}
+        };
+        const Surface=onOpen?'button':'div';
+        return <div className="wish-gallery" aria-label={count>1?'Image gallery':undefined}>
+            <Surface type={onOpen?'button':undefined} tabIndex={!onOpen&&count>1?0:undefined} className="wish-gallery-surface" aria-label={count?((onOpen?'Open '+item.name+' · ':'')+'Image '+(current+1)+' of '+count):'Open '+item.name}
+                onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={cancel}
+                onContextMenu={event=>event.preventDefault()} onDragStart={event=>event.preventDefault()} onKeyDown={keyDown} onClick={click}>
+                <div className={'wish-gallery-track'+(drag?' dragging':'')} style={{transform:'translateX(calc('+(-current*100)+'% + '+drag+'px))'}}>
+                    {images.length?images.map((image,i)=><WishPhoto key={i+':'+image.imageUrl} item={{name:item.name,imageUrl:image.imageUrl}}/>):<WishPhoto item={item}/>}
+                </div>
+            </Surface>
+            {count>1&&<div className="wish-gallery-dots">{images.map((image,i)=><button type="button" key={i} className="wish-gallery-dot" aria-label={'Show image '+(i+1)+' of '+count} aria-current={i===current?'true':undefined} onClick={()=>goTo(i)}/>)}</div>}
+        </div>;
+    }
+    const wishBlankImage=()=>({imageUrl:'',imagePath:'',address:'',file:null});
+    const wishDraftHasImage=slot=>!!(slot.file||slot.imageUrl||slot.address.trim());
+    const wishDraftUrl=slot=>slot.file?'':slot.imageUrl||wishLinkHref(slot.address);
+    function WishDraftPhoto({slot,name,onImageError}) {
+        const [preview,setPreview]=useState('');
+        useEffect(()=>{
+            if(!slot.file){setPreview('');return}
+            const url=URL.createObjectURL(slot.file);setPreview(url);return()=>URL.revokeObjectURL(url);
+        },[slot.file]);
+        return <WishPhoto item={{name,imageUrl:wishDraftUrl(slot)}} previewUrl={slot.file?preview:''} onImageError={onImageError}/>;
     }
     function WishRange({stats,detail=false}) {
         if (stats.current===null) return <p className="wish-muted">No price recorded</p>;
@@ -1185,31 +1301,53 @@
         const [date,setDate]=useState(initialDate);
         const [source,setSource]=useState(item&&typeof item.link==='string'?item.link:latest?.source||'');
         const [priceNote,setPriceNote]=useState('');
-        const [file,setFile]=useState(null);
-        const [imageAddress,setImageAddress]=useState(!item?.imagePath?item?.imageUrl||'':'');
-        const [imageAddressChanged,setImageAddressChanged]=useState(false);
+        const [baseImages]=useState(()=>wishImages(item));
+        const [imageSlots,setImageSlots]=useState(()=>Array.from({length:WISH_IMAGE_LIMIT},(_,index)=>{
+            const image=wishImages(item)[index];
+            return image?{...image,address:image.imagePath?'':image.imageUrl,file:null}:wishBlankImage();
+        }));
+        const [imageIndex,setImageIndex]=useState(0);
         const [addressFailed,setAddressFailed]=useState(false);
-        const [removeImage,setRemoveImage]=useState(false);
-        const [preview,setPreview]=useState('');
         const [localError,setLocalError]=useState('');
         const [pasteHint,setPasteHint]=useState('');
-        const fileInput=useRef(null),priceInput=useRef(null),imageArea=useRef(null);
-        useEffect(()=>{
-            if(!file){setPreview('');return}
-            const url=URL.createObjectURL(file);setPreview(url);return()=>URL.revokeObjectURL(url);
-        },[file]);
-        const chooseImage=selected=>{
-            if(!selected||busy)return;
-            if(!selected.type.startsWith('image/')||selected.size>15*1024*1024){setLocalError('Choose an image under 15 MB.');return}
-            setLocalError('');setPasteHint('');setAddressFailed(false);setImageAddress('');setImageAddressChanged(false);setFile(selected);setRemoveImage(false);
-        };
+        const fileInput=useRef(null),priceInput=useRef(null),imageArea=useRef(null),filePickMode=useRef('add');
+        const selectedSlot=imageSlots[imageIndex],imageAddress=selectedSlot.address;
+        const occupiedCount=imageSlots.filter(wishDraftHasImage).length;
         const resolvedImageAddress=wishLinkHref(imageAddress);
+        const selectImageSlot=index=>{setImageIndex(index);setAddressFailed(false);setPasteHint('');setLocalError('')};
+        const chooseImages=(selected,replace=false)=>{
+            if(busy)return;
+            const files=Array.from(selected||[]);if(!files.length)return;
+            if(files.some(file=>!file.type.startsWith('image/')||file.size>15*1024*1024)){setLocalError('Choose images under 15 MB each.');return}
+            const empty=imageSlots.map((slot,i)=>i).filter(i=>!wishDraftHasImage(imageSlots[i]));
+            const targets=replace?[imageIndex]:[...empty.filter(i=>i===imageIndex),...empty.filter(i=>i!==imageIndex)];
+            if(files.length>targets.length){setLocalError(replace?'Select only one replacement image.':'Maximum 3 images per item. Select fewer images or remove one first.');return}
+            setImageSlots(previous=>previous.map((slot,i)=>{const target=targets.indexOf(i);return target>=0&&target<files.length?{...wishBlankImage(),file:files[target]}:slot}));
+            setImageIndex(targets[0]);setLocalError('');setPasteHint('');setAddressFailed(false);
+        };
+        const chooseImage=selected=>chooseImages(selected?[selected]:[],true);
+        const openFilePicker=replace=>{
+            filePickMode.current=replace?'replace':'add';
+            if(fileInput.current){fileInput.current.multiple=!replace;fileInput.current.click()}
+        };
+        const setAsCover=()=>{
+            if(imageIndex===0||!wishDraftHasImage(selectedSlot))return;
+            setImageSlots(previous=>[previous[imageIndex],...previous.filter((slot,i)=>i!==imageIndex)]);
+            selectImageSlot(0);
+        };
         const changeImageAddress=value=>{
-            setImageAddress(value);setImageAddressChanged(true);setAddressFailed(false);
-            setFile(null);setRemoveImage(!value.trim());setLocalError('');setPasteHint('');
+            setImageSlots(previous=>previous.map((slot,i)=>i===imageIndex?{...wishBlankImage(),address:value}:slot));
+            setAddressFailed(false);setLocalError('');setPasteHint('');
             if(fileInput.current)fileInput.current.value='';
         };
-        const selectedImageUrl=removeImage?'':imageAddressChanged?resolvedImageAddress:item?.imageUrl||'';
+        const removeSelectedImage=()=>{
+            setImageSlots(previous=>{
+                const remaining=previous.filter((slot,i)=>i!==imageIndex&&wishDraftHasImage(slot));
+                return Array.from({length:WISH_IMAGE_LIMIT},(_,i)=>remaining[i]||wishBlankImage());
+            });
+            setImageIndex(Math.max(0,imageIndex-1));setAddressFailed(false);setPasteHint('');setLocalError('');
+            if(fileInput.current)fileInput.current.value='';
+        };
         const pasteImage=event=>{
             if(isPrice||busy)return;
             const clipboard=event.clipboardData;
@@ -1236,10 +1374,19 @@
             if(!isPrice&&!name.trim()){setLocalError('Enter an item name.');return}
             const amount=Math.round(Number(price)*100)/100;
             if(!Number.isFinite(amount)||amount<=0||amount>1e12||!wishValidDate(date)){setLocalError('Enter a positive price and a valid observation date.');return}
-            if(file&&(!file.type.startsWith('image/')||file.size>15*1024*1024)){setLocalError('Choose an image under 15 MB.');return}
-            if(!isPrice&&imageAddressChanged&&imageAddress.trim()&&!resolvedImageAddress){setLocalError('Enter a valid http:// or https:// image address.');return}
+            const images=[];
+            if(!isPrice){
+                for(let i=0;i<imageSlots.length;i++){
+                    const slot=imageSlots[i];
+                    if(slot.file&&(!slot.file.type.startsWith('image/')||slot.file.size>15*1024*1024)){setLocalError('Choose images under 15 MB each.');return}
+                    if(!slot.file&&slot.address.trim()&&!wishLinkHref(slot.address)){setLocalError('Image '+(i+1)+': enter a valid http:// or https:// image address.');return}
+                    if(slot.file)images.push({file:slot.file});
+                    else if(wishDraftUrl(slot))images.push({imageUrl:wishDraftUrl(slot),imagePath:slot.imagePath||''});
+                }
+            }
+            const imagesChanged=!isPrice&&(images.some(image=>image.file)||wishImageSignature(images)!==wishImageSignature(baseImages));
             const priceCorrection=isEdit&&(!originalPrice||amount!==Number(initialPrice)||date!==initialDate);
-            onSave({name:name.trim(),notes:notes.trim(),amount,date,source:source.trim(),link:source.trim(),priceNote:priceNote.trim(),file,imageAddress:imageAddressChanged?resolvedImageAddress:'',removeImage,priceCorrection,originalPrice,priceChanged:amount!==Number(initialPrice),dateChanged:date!==initialDate});
+            onSave({name:name.trim(),notes:notes.trim(),amount,date,source:source.trim(),link:source.trim(),priceNote:priceNote.trim(),images,imagesChanged,baseImages,priceCorrection,originalPrice,priceChanged:amount!==Number(initialPrice),dateChanged:date!==initialDate});
         };
         return <form className="wish-form" onSubmit={submit} onPaste={pasteImage}>
             <div className="wish-form-top-row">
@@ -1251,19 +1398,24 @@
             </div>
             {!isPrice&&<>
                 <div className="wish-form-preview">
-                    <label>IMAGE ADDRESS / URL<input aria-label="IMAGE ADDRESS / URL" type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={4000} value={imageAddress} onChange={event=>changeImageAddress(event.target.value)} placeholder="Paste image address here…" disabled={busy}/></label>
+                    <div className="wish-images-heading"><span>PRODUCT IMAGES</span><span>{occupiedCount} / {WISH_IMAGE_LIMIT}</span></div>
+                    <div className="wish-image-slots">{imageSlots.map((slot,i)=><button type="button" key={i} className="wish-image-slot" aria-label={'Select image '+(i+1)+(wishDraftHasImage(slot)?'':' (empty)')} aria-pressed={i===imageIndex} disabled={busy} onClick={()=>selectImageSlot(i)}><WishDraftPhoto slot={slot} name={name}/><span className="wish-image-slot-label">{i===0?'COVER':'IMAGE '+(i+1)}{!wishDraftHasImage(slot)?' +':''}</span></button>)}</div>
+                    <label>IMAGE {imageIndex+1} ADDRESS / URL<input aria-label={'Image '+(imageIndex+1)+' address / URL'} type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={4000} value={imageAddress} onChange={event=>changeImageAddress(event.target.value)} placeholder="Paste image address here…" disabled={busy}/></label>
                     <div className="wish-image-area" ref={imageArea} tabIndex={0} aria-label="Product image preview, paste an image here">
-                        <WishPhoto item={{name:name||item?.name,imageUrl:selectedImageUrl}} previewUrl={file?preview:''} onImageError={()=>{if(imageAddress.trim())setAddressFailed(true)}}/>
-                        {!file&&!selectedImageUrl&&<span className="wish-image-placeholder">Paste image address or choose file</span>}
+                        <WishDraftPhoto key={imageIndex} slot={selectedSlot} name={name||item?.name} onImageError={()=>{if(imageAddress.trim())setAddressFailed(true)}}/>
+                        {!wishDraftHasImage(selectedSlot)&&<span className="wish-image-placeholder">Paste image address or choose file</span>}
                     </div>
                     {imageAddress.trim()&&!resolvedImageAddress&&<p className="wish-muted">Use a direct image URL starting with https:// or http://.</p>}
                     {addressFailed&&resolvedImageAddress&&<p className="wish-muted" role="status">This image could not load. Try another image address, or choose a file.</p>}
                     <div className="wish-image-tools">
-                        <input ref={fileInput} className="wish-file-input" type="file" tabIndex={-1} aria-label="PRODUCT IMAGE" accept="image/*" disabled={busy} onChange={event=>chooseImage(event.target.files?.[0]||null)}/>
-                        <button type="button" className="wish-photo-button" disabled={busy} onClick={()=>fileInput.current?.click()}><IconImage/> CHOOSE FILE</button>
+                        <input ref={fileInput} className="wish-file-input" type="file" multiple tabIndex={-1} aria-label="PRODUCT IMAGES" accept="image/*" disabled={busy} onChange={event=>{chooseImages(event.target.files,filePickMode.current==='replace');event.target.value=''}}/>
+                        {occupiedCount<WISH_IMAGE_LIMIT&&<button type="button" className="wish-photo-button" disabled={busy} onClick={()=>openFilePicker(false)}><IconPlus/> ADD FILES</button>}
+                        {wishDraftHasImage(selectedSlot)&&<button type="button" className="wish-photo-button" disabled={busy} onClick={()=>openFilePicker(true)}><IconImage/> REPLACE</button>}
                         <button type="button" className="wish-photo-button" disabled={busy} onClick={readClipboard}><IconPaste/> PASTE</button>
-                        {(file||imageAddress||selectedImageUrl)&&<button type="button" className="wish-photo-button remove" disabled={busy} onClick={()=>{setFile(null);setImageAddress('');setImageAddressChanged(false);setAddressFailed(false);setRemoveImage(true);setPasteHint('');if(fileInput.current)fileInput.current.value=''}}>REMOVE</button>}
+                        {imageIndex!==0&&wishDraftHasImage(selectedSlot)&&<button type="button" className="wish-photo-button set-cover" disabled={busy} onClick={setAsCover}><IconCheck/> SET AS COVER</button>}
+                        {wishDraftHasImage(selectedSlot)&&<button type="button" className="wish-photo-button remove" disabled={busy} onClick={removeSelectedImage}>REMOVE</button>}
                     </div>
+                    <p className="wish-muted">Add up to 3 images. Select an image to replace it or set it as the cover.</p>
                     {pasteHint&&<p className="wish-muted" role="status">{pasteHint}</p>}
                 </div>
                 <label>DETAILS / NOTES<textarea aria-label="DETAILS / NOTES" maxLength={4000} value={notes} onChange={event=>setNotes(event.target.value)} placeholder="Specs, store, why you want it…" disabled={busy}/></label>
@@ -1288,6 +1440,25 @@
             return {imageUrl,imagePath:path};
         }catch(error){await deleteWishPhoto(path);throw error}
     }
+    const wishHasPurchasePrice=wish=>typeof wish.purchasedPrice==='number'&&Number.isFinite(wish.purchasedPrice)&&wish.purchasedPrice>0;
+    const wishPurchasedPrice=wish=>wishHasPurchasePrice(wish)?wish.purchasedPrice:wishStats(wish).current;
+    function wishPurchaseTime(wish){
+        const time=wish.purchasedAt;
+        const ms=typeof time?.toMillis==='function'?time.toMillis():typeof time?.seconds==='number'?time.seconds*1000+Math.floor((time.nanoseconds||0)/1e6):typeof time==='number'?time:NaN;
+        return Number.isFinite(ms)?ms:null;
+    }
+    function WishPurchaseOverview({items,total,onOpen}){
+        const sorted=items.slice().sort((a,b)=>(wishPurchaseTime(b)??-Infinity)-(wishPurchaseTime(a)??-Infinity));
+        const formatter=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+        return <div className="wish-purchase-overview">
+            <div className="wish-purchased-summary"><div><div className="wish-purchased-label">PURCHASED TOTAL</div><div className="wish-purchased-count">{items.length} purchased</div></div><strong className="wish-overview-total wish-purchased-total">{wishMoney(total)}</strong></div>
+            {sorted.length?<div className="wish-purchase-list">{sorted.map(wish=>{
+                const time=wishPurchaseTime(wish),price=wishPurchasedPrice(wish);
+                return <button type="button" className="wish-purchase-row" key={wish.id} onClick={()=>onOpen(wish.id)}><WishPhoto item={wish}/><div><div className="wish-name">{wish.name}</div><div className="wish-muted wish-purchase-date">{time===null?'Purchase date unavailable':formatter.format(new Date(time))}</div></div><div className="wish-purchase-price">{price===null?'—':wishMoney(price)}{!wishHasPurchasePrice(wish)&&price!==null&&<div className="wish-muted">Latest logged price</div>}</div></button>;
+            })}</div>:<div className="wish-empty" style={{marginTop:14}}><strong>No purchases yet</strong><span>Items marked as purchased will appear here.</span></div>}
+        </div>;
+    }
+    const WishOverviewIcon=()=> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 17v-5h3v5zM12 17V8h3v9zM17 17V5h3v12z"/></svg>;
     const WishLayoutIcon = ({columns}) => {
         const count=columns===3?3:2,spacing=2.5,size=(20-(count-1)*spacing)/count;
         return <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
@@ -1295,28 +1466,17 @@
         </svg>;
     };
     function WishCard({wish,onOpen,onPreview}) {
-        const timer=useRef(null),start=useRef(null),held=useRef(false);
+        const [imageIndex,setImageIndex]=useState(0);
+        const coverUrl=wishImages(wish)[0]?.imageUrl||'';
+        useEffect(()=>{setImageIndex(0)},[coverUrl]);
         const stats=wishStats(wish);
-        const stop=()=>{if(timer.current!==null){clearTimeout(timer.current);timer.current=null}start.current=null};
-        useEffect(()=>()=>{if(timer.current!==null)clearTimeout(timer.current)},[]);
-        const pointerDown=event=>{
-            if(event.isPrimary===false||event.button!==0)return;
-            stop();held.current=false;
-            start.current={id:event.pointerId,x:event.clientX,y:event.clientY};
-            timer.current=setTimeout(()=>{timer.current=null;held.current=true;onPreview()},480);
-        };
-        const pointerMove=event=>{
-            const origin=start.current;
-            if(origin&&event.pointerId===origin.id&&Math.hypot(event.clientX-origin.x,event.clientY-origin.y)>12)stop();
-        };
-        return <button type="button" className={'wish-card'+(wish.purchased?' purchased':'')} aria-label={`Open ${wish.name}`} aria-description={wish.purchased?'Purchased. Tap for details, hold to view image.':'Tap for details, hold to view image.'} title="Tap for details · Hold to view image"
-            onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={stop} onPointerCancel={stop} onPointerLeave={stop}
-            onContextMenu={event=>{event.preventDefault()}} onDragStart={event=>event.preventDefault()}
-            onKeyDown={event=>{if(event.shiftKey&&event.key==='Enter'){event.preventDefault();held.current=true;onPreview()}}}
-            onClick={event=>{if(held.current&&event.detail!==0){held.current=false;event.preventDefault();return}held.current=false;onOpen()}}>
-            <WishPhoto item={wish}/>
-            <div className="wish-card-body"><div className="wish-name">{wish.name}</div><div className="wish-card-price"><span className="wish-price">{stats.current===null?'—':wishMoney(stats.current)}</span><IconRight/></div><WishRange stats={stats}/></div>
-        </button>;
+        const current=Math.min(imageIndex,Math.max(wishImages(wish).length-1,0));
+        return <article className={'wish-card'+(wish.purchased?' purchased':'')}>
+            <WishGallery item={wish} index={current} onIndexChange={setImageIndex} onOpen={onOpen} onPreview={onPreview}/>
+            <button type="button" className="wish-card-body" aria-label={'Open '+wish.name} onClick={()=>onOpen(current)}>
+                <div className="wish-name">{wish.name}</div><div className="wish-card-price"><span className="wish-price">{stats.current===null?'—':wishMoney(stats.current)}</span><IconRight/></div><WishRange stats={stats}/>
+            </button>
+        </article>;
     }
     function WishLists({user,onBack}) {
         const [items,setItems]=useState([]);
@@ -1325,12 +1485,19 @@
         const [readError,setReadError]=useState('');
         const [retry,setRetry]=useState(0);
         const [modal,setModal]=useState(null);
+        const [modalImageIndex,setModalImageIndex]=useState(0);
         const [busy,setBusy]=useState(false);
         const [error,setError]=useState('');
         const [notice,setNotice]=useState('');
         const busyGuard=useRef(false);
         const item=modal?.id?items.find(wish=>wish.id===modal.id):null;
         const stats=wishStats(item);
+        const purchasedItems=items.filter(wish=>wish.purchased);
+        // New purchases keep the price at purchase time; older purchases use the latest logged price.
+        const purchasedTotal=purchasedItems.reduce((sum,wish)=>{
+            const price=wishPurchasedPrice(wish);
+            return sum+Math.round((price||0)*100);
+        },0)/100;
         useEffect(()=>{
             if(!user){setPending(false);setReadError('Sign in to load your wish list.');return}
             setPending(true);setReadError('');
@@ -1339,52 +1506,63 @@
                 setPending(false);setReadError('');
             },err=>{console.error('Wishlist sync error:',err);setPending(false);setReadError('Unable to load wish lists. '+(err.code==='permission-denied'?'Check Firestore permissions.':'Please try again.'))});
         },[user?.uid,retry]);
-        function open(mode,id=null){setError('');setNotice('');setModal({mode,id})}
+        function open(mode,id=null,imageIndex=0){setError('');setNotice('');setModalImageIndex(imageIndex);setModal({mode,id})}
         function close(){if(busyGuard.current)return;setModal(null);setError('')}
         function backToDetails(){if(busyGuard.current)return;setError('');setModal({mode:'detail',id:modal.id})}
         async function save(values) {
             if(busyGuard.current||!user||!modal)return;
             if(modal.mode!=='new'&&!item){setError('This item is no longer available.');return}
             busyGuard.current=true;setBusy(true);setError('');setNotice('');
-            let uploaded=null,committed=false;
+            let uploaded=[],committed=false;
             const currentMode=modal.mode;
             try{
-                if(currentMode!=='price'&&values.file)uploaded=await uploadWishPhoto(values.file);
+                const changeImages=currentMode==='new'||(currentMode==='edit'&&values.imagesChanged);
+                const images=[];
+                if(changeImages){
+                    if(!Array.isArray(values.images)||values.images.length>WISH_IMAGE_LIMIT)throw Error('Too many images');
+                    for(const image of values.images){
+                        if(image.file){const photo=await uploadWishPhoto(image.file);uploaded.push(photo);images.push(photo)}
+                        else images.push({imageUrl:image.imageUrl,imagePath:image.imagePath||''});
+                    }
+                }
                 const record={id:wishId(),price:values.amount,date:values.date,source:values.source,note:values.priceNote,loggedAt:Date.now()};
                 if(currentMode==='new'){
-                    await addDoc(wishCollection(),{name:values.name,notes:values.notes,link:values.link,imageUrl:uploaded?.imageUrl||values.imageAddress||'',imagePath:uploaded?.imagePath||'',prices:[record],createdAt:Date.now(),timestamp:serverTimestamp(),updatedAt:serverTimestamp(),createdBy:user.uid});
+                    await addDoc(wishCollection(),{name:values.name,notes:values.notes,link:values.link,...wishImagePatch(images),prices:[record],createdAt:Date.now(),timestamp:serverTimestamp(),updatedAt:serverTimestamp(),createdBy:user.uid});
                     committed=true;setModal(null);
                 }else if(currentMode==='edit'){
                     const patch={name:values.name,notes:values.notes,link:values.link,updatedAt:serverTimestamp()};
-                    if(uploaded)Object.assign(patch,uploaded);
-                    else if(values.imageAddress)Object.assign(patch,{imageUrl:values.imageAddress,imagePath:''});
-                    else if(values.removeImage)Object.assign(patch,{imageUrl:'',imagePath:''});
-                    if(values.priceCorrection){
-                        // Correct the original observation atomically without erasing later logs
-                        // that another device may have added while the form was open.
+                    if(changeImages)Object.assign(patch,wishImagePatch(images));
+                    if(values.priceCorrection||changeImages){
+                        // Keep price logs and concurrent image edits from other devices intact.
                         const target=wishDoc(item.id);
                         await runTransaction(db,async transaction=>{
                             const snapshot=await transaction.get(target);
                             if(!snapshot.exists())throw Error('Wishlist item no longer exists');
                             const current=snapshot.data();
-                            const prices=Array.isArray(current.prices)?current.prices.slice():[];
-                            const original=values.originalPrice;
-                            if(original){
-                                const index=prices.findIndex(entry=>entry&&(original.id?entry.id===original.id:entry.date===original.date&&entry.price===original.price&&entry.loggedAt===original.loggedAt));
-                                if(index<0)throw Error('Original price is no longer available');
-                                prices[index]={...prices[index],...(values.priceChanged?{price:values.amount}:{}),...(values.dateChanged?{date:values.date}:{})};
-                            }else{
-                                if(wishPriceRecords(current).length)throw Error('Original price was added elsewhere; reopen item');
-                                prices.unshift(record);
-                            }
-                            transaction.update(target,{...patch,prices});
+                            if(changeImages&&wishImageSignature(wishImages(current))!==wishImageSignature(values.baseImages))throw Error('Wishlist images changed elsewhere; reopen item');
+                            if(values.priceCorrection){
+                                const prices=Array.isArray(current.prices)?current.prices.slice():[];
+                                const original=values.originalPrice;
+                                if(original){
+                                    const index=prices.findIndex(entry=>entry&&(original.id?entry.id===original.id:entry.date===original.date&&entry.price===original.price&&entry.loggedAt===original.loggedAt));
+                                    if(index<0)throw Error('Original price is no longer available');
+                                    prices[index]={...prices[index],...(values.priceChanged?{price:values.amount}:{}),...(values.dateChanged?{date:values.date}:{})};
+                                }else{
+                                    if(wishPriceRecords(current).length)throw Error('Original price was added elsewhere; reopen item');
+                                    prices.unshift(record);
+                                }
+                                transaction.update(target,{...patch,prices});
+                            }else transaction.update(target,patch);
                         });
                     }else await updateDoc(wishDoc(item.id),patch);
                     committed=true;
-                    if((uploaded||values.imageAddress||values.removeImage)&&item.imagePath&&item.imagePath!==uploaded?.imagePath){
-                        if(!await deleteWishPhoto(item.imagePath))setNotice('Item saved, but the previous photo could not be removed.');
+                    if(changeImages){
+                        const retainedPaths=new Set(images.map(image=>image.imagePath));
+                        const removedPaths=[...new Set(values.baseImages.map(image=>image.imagePath).filter(path=>path&&!retainedPaths.has(path)))];
+                        const cleanup=await Promise.all(removedPaths.map(deleteWishPhoto));
+                        if(cleanup.some(ok=>!ok))setNotice('Item saved, but a previous photo could not be removed.');
                     }
-                    setModal({mode:'detail',id:item.id});
+                    setModalImageIndex(0);setModal({mode:'detail',id:item.id});
                 }else if(currentMode==='price'){
                     // arrayUnion appends a dated record without replacing another device's price history.
                     await updateDoc(wishDoc(item.id),{prices:arrayUnion(record),updatedAt:serverTimestamp()});
@@ -1392,8 +1570,8 @@
                 }
             }catch(err){
                 console.error('Wishlist save failed:',err);
-                if(uploaded&&!committed)await deleteWishPhoto(uploaded.imagePath);
-                setError(err.code==='permission-denied'||err.code==='storage/unauthorized'?'Permission denied. Check Getick Firebase access.':'Could not save this item. Please try again.');
+                if(!committed)await Promise.all(uploaded.map(photo=>deleteWishPhoto(photo.imagePath)));
+                setError(err.message?.includes('changed elsewhere')?'Images changed on another device. Reopen this item and try again.':err.code==='permission-denied'||err.code==='storage/unauthorized'?'Permission denied. Check Getick Firebase access.':'Could not save this item. Please try again.');
             }finally{busyGuard.current=false;setBusy(false)}
         }
         async function togglePurchase(){
@@ -1401,7 +1579,7 @@
             busyGuard.current=true;setBusy(true);setError('');
             try{
                 const purchased=!item.purchased;
-                await updateDoc(wishDoc(item.id),{purchased,purchasedAt:purchased?serverTimestamp():null,updatedAt:serverTimestamp()});
+                await updateDoc(wishDoc(item.id),{purchased,purchasedPrice:purchased?stats.current:null,purchasedAt:purchased?serverTimestamp():null,updatedAt:serverTimestamp()});
             }catch(err){console.error('Wishlist purchase status failed:',err);setError('Could not update purchase status. Please try again.')}
             finally{busyGuard.current=false;setBusy(false)}
         }
@@ -1414,23 +1592,26 @@
             try{
                 await deleteDoc(wishDoc(item.id));
                 setModal(null);
-                if(!await deleteWishPhoto(item.imagePath))setNotice('Item deleted, but its uploaded photo could not be removed.');
+                const paths=[...new Set(wishImages(item).map(image=>image.imagePath).filter(Boolean))];
+                const cleanup=await Promise.all(paths.map(deleteWishPhoto));
+                if(cleanup.some(ok=>!ok))setNotice('Item deleted, but an uploaded photo could not be removed.');
             }catch(err){console.error('Wishlist delete failed:',err);setError('Could not delete this item. Please try again.')}
             finally{busyGuard.current=false;setBusy(false)}
         }
         return <div className="wish-page"><div className="wish-shell">
             <header className="wish-top"><button type="button" className="wish-brand" aria-label="Back to Getick board" onClick={onBack}><IconLeft/>GETICK<span className="wish-brand-dot">.</span></button><span className="wish-top-label">WISH LISTS</span></header>
-            <div className="wish-heading"><div><h1>MY WISH LISTS</h1><p className="wish-count">{pending?'Loading…':`${items.length} ${items.length===1?'item':'items'}`}</p></div><div className="wish-heading-actions"><button type="button" className="wish-action wish-layout-toggle" aria-label={columns===2?'Switch to 3 columns':'Switch to 2 columns'} title={columns===2?'Switch to 3 columns':'Switch to 2 columns'} aria-pressed={columns===3} onClick={()=>setColumns(value=>value===2?3:2)}><WishLayoutIcon columns={columns}/></button><WishButton primary icon={IconPlus} onClick={()=>open('new')} disabled={pending||!!readError}>ADD ITEM</WishButton></div></div>
+            <div className="wish-heading"><div><h1>MY WISH LISTS</h1><p className="wish-count">{pending?'Loading…':`${items.length} ${items.length===1?'item':'items'}`}</p></div><div className="wish-heading-actions"><button type="button" className="wish-action wish-layout-toggle" aria-label="Purchase overview" title="Purchase overview" disabled={pending||!!readError} onClick={()=>open('purchases')}><WishOverviewIcon/></button><button type="button" className="wish-action wish-layout-toggle" aria-label={columns===2?'Switch to 3 columns':'Switch to 2 columns'} title={columns===2?'Switch to 3 columns':'Switch to 2 columns'} aria-pressed={columns===3} onClick={()=>setColumns(value=>value===2?3:2)}><WishLayoutIcon columns={columns}/></button><WishButton primary icon={IconPlus} onClick={()=>open('new')} disabled={pending||!!readError}>ADD ITEM</WishButton></div></div>
             {readError&&<div className="wish-error mb-4" role="alert">{readError}<div className="mt-3"><WishButton onClick={()=>setRetry(value=>value+1)}>RETRY</WishButton></div></div>}
             {notice&&!modal&&<p className="wish-error mb-4" role="status">{notice}</p>}
+            {!pending&&!readError&&<div className="wish-purchased-summary" role="status" aria-live="polite"><div><div className="wish-purchased-label">PURCHASED TOTAL</div><div className="wish-purchased-count">{purchasedItems.length} of {items.length} purchased</div></div><strong className="wish-purchased-total">{wishMoney(purchasedTotal)}</strong></div>}
             <div className={'wish-grid'+(columns===3?' three':'')}>
-                {pending?<div className="wish-empty">Loading wish lists…</div>:!readError&&!items.length?<div className="wish-empty"><IconWish/><strong>No wishes yet</strong><span>Add an item, then log prices over time.</span></div>:items.map(wish=><WishCard key={wish.id} wish={wish} onOpen={()=>open('detail',wish.id)} onPreview={()=>open('preview',wish.id)}/>)}
+                {pending?<div className="wish-empty">Loading wish lists…</div>:!readError&&!items.length?<div className="wish-empty"><IconWish/><strong>No wishes yet</strong><span>Add an item, then log prices over time.</span></div>:items.map(wish=><WishCard key={wish.id} wish={wish} onOpen={i=>open('detail',wish.id,i)} onPreview={i=>open('preview',wish.id,i)}/>)}
             </div>
-            {modal&&<WishDialog title={modal.mode==='new'?'ADD WISH ITEM':modal.mode==='edit'?'EDIT WISH ITEM':modal.mode==='price'?'LOG NEW PRICE':modal.mode==='preview'?(item?.name||'IMAGE PREVIEW'):'ITEM DETAILS'} previewMode={modal.mode==='preview'} busy={busy} onClose={close}>
-                {modal.mode==='new'?<WishItemForm key="new" mode="new" busy={busy} error={error} onSave={save} onCancel={close}/>:!item?<div className="wish-muted">This item was removed or is no longer available.</div>:modal.mode==='preview'?<WishPhoto item={item}/>:modal.mode==='edit'||modal.mode==='price'?<>
+            {modal&&<WishDialog title={modal.mode==='purchases'?'PURCHASE OVERVIEW':modal.mode==='new'?'ADD WISH ITEM':modal.mode==='edit'?'EDIT WISH ITEM':modal.mode==='price'?'LOG NEW PRICE':modal.mode==='preview'?(item?.name||'IMAGE PREVIEW'):'ITEM DETAILS'} previewMode={modal.mode==='preview'} busy={busy} onClose={close}>
+                {modal.mode==='purchases'?<WishPurchaseOverview items={purchasedItems} total={purchasedTotal} onOpen={id=>open('detail',id)}/>:modal.mode==='new'?<WishItemForm key="new" mode="new" busy={busy} error={error} onSave={save} onCancel={close}/>:!item?<div className="wish-muted">This item was removed or is no longer available.</div>:modal.mode==='preview'?<WishGallery item={item} index={modalImageIndex} onIndexChange={setModalImageIndex}/>:modal.mode==='edit'||modal.mode==='price'?<>
                     <WishItemForm key={modal.mode+item.id} item={item} mode={modal.mode} busy={busy} error={error} onSave={save} onCancel={backToDetails}/>
                 </>:<>
-                    <div className="wish-detail-head"><WishPhoto item={item}/><div><div className="wish-name">{item.name}</div><div className="wish-price">{stats.current===null?'—':wishMoney(stats.current)}</div>{stats.current!==null&&<><p className={'wish-delta'+(stats.current>stats.first?' up':'')}>{stats.current===stats.first?'No change':`${stats.current<stats.first?'−':'+'}${Math.abs((stats.current-stats.first)/stats.first*100).toFixed(1)}%`} from first price</p><p className="wish-muted">Latest: {wishFormatDate(stats.records[stats.records.length-1].date)}</p></>}</div></div>
+                    <div className="wish-detail-head"><WishGallery item={item} index={modalImageIndex} onIndexChange={setModalImageIndex} onOpen={i=>open('preview',item.id,i)}/><div><div className="wish-name">{item.name}</div><div className="wish-price">{stats.current===null?'—':wishMoney(stats.current)}</div>{stats.current!==null&&<><p className={'wish-delta'+(stats.current>stats.first?' up':'')}>{stats.current===stats.first?'No change':`${stats.current<stats.first?'−':'+'}${Math.abs((stats.current-stats.first)/stats.first*100).toFixed(1)}%`} from first price</p><p className="wish-muted">Latest: {wishFormatDate(stats.records[stats.records.length-1].date)}</p></>}</div></div>
                     <div className="wish-actions"><WishButton icon={IconPencil} onClick={()=>open('edit',item.id)} disabled={busy}>EDIT ITEM</WishButton><WishButton primary icon={IconPlus} onClick={()=>open('price',item.id)} disabled={busy}>ADD PRICE</WishButton></div>
                     <section className="wish-section"><h3 className="wish-section-title">DETAILS / NOTES</h3>{item.notes?<p className="wish-notes">{item.notes}</p>:<p className="wish-muted">No notes yet.</p>}</section>
                     <section className="wish-section"><h3 className="wish-section-title">PRICE RANGE</h3><WishRange stats={stats} detail/></section>
@@ -1442,6 +1623,121 @@
                 </>}
             </WishDialog>}
         </div></div>;
+    }
+
+    // Shared access history records successful Media Gallery entries across devices.
+    const MEDIA_ACCESS_LIMIT = 10;
+    const mediaAccessCollection = () => collection(db, 'artifacts', appId, 'public', 'data', 'media_access_logs');
+    const latestMediaAccessQuery = () => query(mediaAccessCollection(), orderBy('accessedAt', 'desc'), limit(MEDIA_ACCESS_LIMIT));
+    const recordMediaAccess = () => addDoc(mediaAccessCollection(), { accessedAt: serverTimestamp() });
+    const mediaAccessDateFormatter = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Bangkok' });
+    const mediaAccessTimeFormatter = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Bangkok' });
+
+    function mediaAccessTime(timestamp) {
+        const ms = typeof timestamp?.toMillis === 'function' ? timestamp.toMillis()
+            : typeof timestamp?.seconds === 'number' ? timestamp.seconds * 1000 + Math.floor((timestamp.nanoseconds || 0) / 1e6) : NaN;
+        return Number.isFinite(ms) ? { date: mediaAccessDateFormatter.format(new Date(ms)), time: mediaAccessTimeFormatter.format(new Date(ms)) } : null;
+    }
+
+    function MediaAccessHistory({ onClose, writeStatus }) {
+        const [entries, setEntries] = useState([]);
+        const [loading, setLoading] = useState(true);
+        const [error, setError] = useState('');
+        const [cached, setCached] = useState(false);
+        const [retry, setRetry] = useState(0);
+        useEffect(() => {
+            setLoading(true);setError('');
+            return onSnapshot(latestMediaAccessQuery(), { includeMetadataChanges: true }, snapshot => {
+                setEntries(snapshot.docs.slice(0, MEDIA_ACCESS_LIMIT).map(entry => ({
+                    id: entry.id,
+                    accessedAt: entry.data({ serverTimestamps: 'estimate' }).accessedAt,
+                    pending: entry.metadata.hasPendingWrites
+                })));
+                setCached(snapshot.metadata.fromCache);
+                setLoading(false);setError('');
+            }, err => {
+                console.error('Media access history could not load:', err);
+                setError('Unable to load access history. Please check the connection or database permissions.');
+                setLoading(false);
+            });
+        }, [retry]);
+
+        return <WishDialog title="MEDIA ACCESS LOG" onClose={onClose}>
+            <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold">LATEST {MEDIA_ACCESS_LIMIT} ENTRIES</span>
+                <span className="text-gray-500">ICT · UTC+7</span>
+            </div>
+            {writeStatus === 'saving' && <p role="status" className="text-xs text-gray-500">Recording this access…</p>}
+            {writeStatus === 'error' && <div className="wish-error" role="alert">This entry could not be recorded. Access history may be incomplete.</div>}
+            {error ? <div className="wish-error" role="alert">{error}<div className="mt-3"><WishButton onClick={() => setRetry(value => value + 1)}>RETRY</WishButton></div></div>
+                : loading ? <p className="wish-muted" role="status">Loading access history…</p>
+                : <>
+                    {cached && <p className="wish-muted" role="status">Showing cached history. Connect to sync latest entries.</p>}
+                    {entries.length === 0 ? <div className="wish-empty">No recorded accesses yet.</div>
+                        : <ol className="divide-y divide-gray-200 border-y border-gray-200">
+                            {entries.map((entry, index) => {
+                                const timestamp = mediaAccessTime(entry.accessedAt);
+                                return <li key={entry.id} className="flex items-center gap-3 py-3">
+                                    <span className="text-xs tabular-nums text-gray-500 w-6 text-center shrink-0">{String(index + 1).padStart(2, '0')}</span>
+                                    <div className="flex-grow min-w-0">
+                                        <div className="font-bold text-sm">{timestamp?.date || 'Syncing date…'}</div>
+                                        <div className="text-xs text-gray-500">{entry.pending ? 'Syncing…' : index === 0 ? 'Latest access' : 'Media opened'}</div>
+                                    </div>
+                                    <span className="font-bold text-base tabular-nums shrink-0">{timestamp?.time || '—'}</span>
+                                </li>;
+                            })}
+                        </ol>}
+                </>}
+        </WishDialog>;
+    }
+
+    // Media Gallery privacy timeout: only real user activity extends the deadline.
+    const MEDIA_IDLE_MS = 2 * 60 * 1000;
+    function startMediaIdleTimer(onIdle, delay = MEDIA_IDLE_MS) {
+        const activityEvents = ['pointerdown', 'pointermove', 'mousedown', 'mousemove', 'touchstart', 'touchmove', 'wheel', 'scroll', 'keydown', 'click', 'input'];
+        const options = { capture: true, passive: true };
+        let deadline = Date.now() + delay;
+        let timer = null;
+        let stopped = false;
+
+        function stop() {
+            if (stopped) return;
+            stopped = true;
+            if (timer !== null) window.clearTimeout(timer);
+            activityEvents.forEach(type => window.removeEventListener(type, onActivity, options));
+            document.removeEventListener('visibilitychange', checkDeadline);
+            window.removeEventListener('focus', checkDeadline);
+            window.removeEventListener('pageshow', checkDeadline);
+        }
+
+        function checkDeadline() {
+            if (stopped) return;
+            if (timer !== null) window.clearTimeout(timer);
+            const remaining = deadline - Date.now();
+            if (remaining <= 0) {
+                stop();
+                onIdle();
+                return;
+            }
+            timer = window.setTimeout(checkDeadline, remaining);
+        }
+
+        function onActivity(event) {
+            if (stopped || document.hidden || event.isTrusted === false) return;
+            // Do not unlock a session whose timeout elapsed while the browser was suspended.
+            if (Date.now() >= deadline) {
+                checkDeadline();
+                return;
+            }
+            deadline = Date.now() + delay;
+        }
+
+        activityEvents.forEach(type => window.addEventListener(type, onActivity, options));
+        document.addEventListener('visibilitychange', checkDeadline);
+        window.addEventListener('focus', checkDeadline);
+        window.addEventListener('pageshow', checkDeadline);
+        checkDeadline();
+        return stop;
     }
 
     function App() {
@@ -1459,6 +1755,22 @@
         const [editingClipboard, setEditingClipboard] = useState(null);
         const clipboardInputRef = useRef(null);
         const lastStageTap = useRef({ status: null, time: 0 });
+        const [mediaLogOpen, setMediaLogOpen] = useState(false);
+        const [mediaLogWriteStatus, setMediaLogWriteStatus] = useState('idle');
+        const mediaAccessAttempt = useRef(0);
+
+        const enterMedia = () => {
+            const attempt = ++mediaAccessAttempt.current;
+            setMediaLogOpen(false);
+            setMediaLogWriteStatus('saving');
+            setViewMode('media');
+            recordMediaAccess().then(() => {
+                if (mediaAccessAttempt.current === attempt) setMediaLogWriteStatus('saved');
+            }).catch(error => {
+                console.error('Unable to record Media Gallery access:', error);
+                if (mediaAccessAttempt.current === attempt) setMediaLogWriteStatus('error');
+            });
+        };
 
         const handleStageTap = (status) => {
             if (status !== 'doing' && status !== 'complete') return;
@@ -1474,7 +1786,7 @@
             } else {
                 const pwd = prompt("Enter password for Media Gallery:");
                 if (pwd === 'media') {
-                    setViewMode('media');
+                    enterMedia();
                 } else if (pwd !== null) {
                     alert("Incorrect password!");
                 }
@@ -1486,6 +1798,22 @@
         const [is5ColGrid, setIs5ColGrid] = useState(false);
         const [lightboxItem, setLightboxItem] = useState(null); 
         const [legacyCaptureDates, setLegacyCaptureDates] = useState({});
+
+        useEffect(() => {
+            if (viewMode !== 'media') {
+                setLightboxItem(null);
+                setMediaLogOpen(false);
+                return;
+            }
+            return startMediaIdleTimer(() => {
+                setLightboxItem(null);
+                setMediaLogOpen(false);
+                lastStageTap.current = { status: null, time: 0 };
+                setViewMode(current => current === 'media' ? 'board' : current);
+                window.scrollTo(0, 0);
+            });
+        }, [viewMode]);
+
         const selectedCaptureDate = lightboxItem?.capturedAt === undefined
             ? legacyCaptureDates[lightboxItem?.id]
             : lightboxItem.capturedAt;
@@ -1861,18 +2189,23 @@
                                     <h2 className="text-2xl font-black uppercase">Media Gallery</h2>
                                     <p className="font-mono text-sm">Videos load low-bandwidth posters. Select multiple images/videos to upload.</p>
                                 </div>
-                                <div className="w-full md:w-auto flex items-center gap-3">
+                                <div className="w-full md:w-auto flex items-center gap-2 md:gap-3">
+                                    <button type="button" onClick={() => setMediaLogOpen(true)}
+                                        aria-label="Media access log" title="Media access log · Latest 10 entries"
+                                        className="p-2.5 md:p-3.5 border-4 border-black font-black uppercase flex items-center justify-center transition-all brutal-btn-active shrink-0 bg-white text-black hover:bg-cyan-50 shadow-[4px_4px_0px_0px_#000]">
+                                        <IconClock />
+                                    </button>
                                     <button
                                         onClick={() => setIs5ColGrid(!is5ColGrid)}
                                         title={is5ColGrid ? "Switch to Detail Cards" : "Switch to 5-Column Square Grid"}
-                                        className={`p-3.5 border-4 border-black font-black uppercase flex items-center justify-center transition-all brutal-btn-active shrink-0 ${
+                                        className={`p-2.5 md:p-3.5 border-4 border-black font-black uppercase flex items-center justify-center transition-all brutal-btn-active shrink-0 ${
                                             is5ColGrid ? 'bg-yellow-400 text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]' : 'bg-white text-black hover:bg-cyan-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]'
                                         }`}
                                     >
                                         <IconGrid />
                                     </button>
-                                    <label className={`block flex-grow md:flex-initial cursor-pointer ${uploading ? 'opacity-50 pointer-events-none' : ''}`}>
-                                        <div className="bg-white border-4 border-black border-dashed p-4 flex flex-col items-center justify-center gap-2 hover:bg-cyan-50 transition-colors">
+                                    <label className={`block min-w-0 flex-grow md:flex-initial cursor-pointer ${uploading ? 'opacity-50 pointer-events-none' : ''}`}>
+                                        <div className="bg-white border-4 border-black border-dashed p-2 sm:p-4 flex flex-col items-center justify-center gap-2 text-center hover:bg-cyan-50 transition-colors">
                                             {uploading ? <span className="font-black animate-pulse">UPLOADING...</span> : <><div className="flex items-center gap-2 font-black uppercase"><IconUpload /> Upload Media</div><span className="text-xs text-gray-500">Select Multiple IMG/VID</span></>}
                                         </div>
                                         <input type="file" accept="image/*,video/*" multiple className="hidden" onChange={handleFileUpload} disabled={uploading}/>
@@ -1880,6 +2213,8 @@
                                 </div>
                             </div>
                         </BrutalCard>
+
+                        {mediaLogWriteStatus === 'error' && <div role="alert" className="border-2 border-red-700 bg-red-50 text-red-800 p-3 mb-4 text-xs font-bold">Media access could not be recorded. Open the access log to check history.</div>}
 
                         {uploadProgressList.length > 0 && (
                             <BrutalCard className="mb-8 bg-white border-black">
@@ -2083,7 +2418,8 @@
                 <div className="fixed bottom-4 left-4 hidden lg:block opacity-30 pointer-events-none z-0">
                     <div className="text-8xl font-black text-gray-400 transform -rotate-6">LIVE_DB</div>
                 </div>
-                {lightboxItem && <Lightbox item={lightboxItem} captureDate={selectedCaptureDate} checking={selectedCaptureDate === undefined} onClose={() => setLightboxItem(null)} />}
+                {viewMode === 'media' && mediaLogOpen && <MediaAccessHistory onClose={() => setMediaLogOpen(false)} writeStatus={mediaLogWriteStatus}/>}
+                {viewMode === 'media' && lightboxItem && <Lightbox item={lightboxItem} captureDate={selectedCaptureDate} checking={selectedCaptureDate === undefined} onClose={() => setLightboxItem(null)} />}
             </div>
         );
     }

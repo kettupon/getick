@@ -1614,6 +1614,35 @@
       box-shadow: 0 0 0 2px var(--accent-light);
     }
 
+    .add-txn-modal .quick-note-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 5px 10px;
+      margin-top: 3px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text2);
+      font: 500 11px var(--sans);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .add-txn-modal .quick-note-btn:hover,
+    .add-txn-modal .quick-note-btn[aria-pressed="true"] {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .add-txn-modal .quick-note-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .input-clear-wrapper {
       position: relative;
       display: flex;
@@ -2430,10 +2459,46 @@
         width: 112px;
       }
     }
+      .tn-icon {
+      width: 1.18em; height: 1.18em; vertical-align: -.2em;
+      fill: none; stroke: currentColor; stroke-width: 1.85;
+      stroke-linecap: round; stroke-linejoin: round;
+      flex: none; pointer-events: none;
+    }
+    .btn-close .tn-icon, .calendar-nav-btn .tn-icon { width: 17px; height: 17px; }
+    .btn-icon .tn-icon, .btn-input-clear .tn-icon, .btn-del .tn-icon { width: 14px; height: 14px; }
   </style>
 </head>
 
 <body>
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="tn-folder" viewBox="0 0 24 24"><path d="M2 7V5Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z M2 10H22"/></symbol>
+      <symbol id="tn-chart" viewBox="0 0 24 24"><path d="M3 3V21H22M8 16V11M13 16V5M18 16V8"/></symbol>
+      <symbol id="tn-settings" viewBox="0 0 24 24"><path d="M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0"/></symbol>
+      <symbol id="tn-hidden" viewBox="0 0 24 24"><path d="M3 3L21 21M9 5Q17 3 22 12L19 16M6 6L2 12Q8 22 17 18M10 10Q8 15 14 14"/></symbol>
+      <symbol id="tn-eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></symbol>
+      <symbol id="tn-print" viewBox="0 0 24 24"><path d="M6 8V3H18V8M6 17H3V8H21V17H18M6 14H18V21H6ZM17 11H18"/></symbol>
+      <symbol id="tn-close" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></symbol>
+      <symbol id="tn-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15L21 21"/></symbol>
+      <symbol id="tn-trash" viewBox="0 0 24 24"><path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17"/></symbol>
+      <symbol id="tn-save" viewBox="0 0 24 24"><path d="M4 3H16L21 8V21H3V3ZM8 3V9H15V3M7 21V14H17V21"/></symbol>
+      <symbol id="tn-plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></symbol>
+      <symbol id="tn-lock" viewBox="0 0 24 24"><path d="M5 10H19V21H5ZM8 10V7a4 4 0 0 1 8 0V10M12 14V17"/></symbol>
+      <symbol id="tn-calendar" viewBox="0 0 24 24"><path d="M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21M8 14H9M14 14H15M8 17H9"/></symbol>
+      <symbol id="tn-left" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></symbol>
+      <symbol id="tn-right" viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></symbol>
+      <symbol id="tn-balance" viewBox="0 0 24 24"><path d="M12 3V21M6 21H18M3 6H21M5 6L1 15Q5 20 9 15ZM1 15H9M19 6L15 15Q19 20 23 15ZM15 15H23"/></symbol>
+      <symbol id="tn-bulb" viewBox="0 0 24 24"><path d="M9 17C9 14 5 14 5 9a7 7 0 0 1 14 0C19 14 15 14 15 17ZM10 21H14"/></symbol>
+      <symbol id="tn-reset" viewBox="0 0 24 24"><path d="M21 4V10H15M21 10a9 9 0 1 0 0 5"/></symbol>
+      <symbol id="tn-both" viewBox="0 0 24 24"><path d="M8 20V4L3 9M8 4L13 9M16 4V20L11 15M16 20L21 15"/></symbol>
+      <symbol id="tn-down" viewBox="0 0 24 24"><path d="M12 3V21M5 14L12 21L19 14"/></symbol>
+      <symbol id="tn-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10L12 3L19 10"/></symbol>
+      <symbol id="tn-check" viewBox="0 0 24 24"><path d="M4 13L9 18L20 6"/></symbol>
+      <symbol id="tn-star" viewBox="0 0 24 24"><path d="M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z"/></symbol>
+      <symbol id="tn-file" viewBox="0 0 24 24"><path d="M5 2H14L19 7V22H5ZM14 2V8H19M9 12H15M9 16H15"/></symbol>
+    </defs>
+  </svg>
   <div class="app">
 
     <!-- Header -->
@@ -2442,7 +2507,7 @@
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <h1 style="margin: 0;">กรุงไทยธนวัฏ</h1>
           <span id="active-archive-badge" style="display: none; align-items: center; gap: 4px; font-size: 11px; padding: 2px 8px; border-radius: 9999px; background: var(--accent-light); color: var(--accent); border: 1px solid #cce5d7; font-weight: 600; line-height: 1.2;">
-            <span style="font-size: 10px;">📁</span>
+            <span style="font-size: 10px;"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-folder"/></svg></span>
             <span id="active-archive-name"></span>
           </span>
         </div>
@@ -2450,18 +2515,18 @@
             title="กำลังเชื่อมต่อฐานข้อมูล..."></span>
           <button type="button" class="filter-tag" id="filter-tag" data-filter="ALL"
             onclick="toggleSettingsModal(true)" aria-haspopup="dialog" title="ตั้งค่าการแสดงรายการ">
-            <span id="filter-symbol" aria-hidden="true">↕</span>
+            <span id="filter-symbol" aria-hidden="true"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-both"/></svg></span>
             <span id="filter-label" aria-live="polite">ทั้งหมด</span>
           </button></span>
         </span>
       </div>
       <div class="header-right">
         <div class="header-actions">
-          <button class="btn-settings btn-summary-mobile" onclick="toggleSummaryModal(true)">📊
+          <button class="btn-settings btn-summary-mobile" onclick="toggleSummaryModal(true)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-chart"/></svg>
             สรุปยอด</button>
-          <button class="btn-settings" onclick="toggleArchiveModal(true)">📁 คลังบันทึก</button>
+          <button class="btn-settings" onclick="toggleArchiveModal(true)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-folder"/></svg> คลังบันทึก</button>
           <button class="btn-settings" id="btn-privacy-toggle" onclick="togglePrivacyMode()" title="โหมดส่วนตัว"><span id="privacy-icon"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span></button>
-          <button class="btn-settings" onclick="toggleSettingsModal(true)">⚙️ ตั้งค่า</button>
+          <button class="btn-settings" onclick="toggleSettingsModal(true)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-settings"/></svg> ตั้งค่า</button>
         </div>
         <span class="badge" id="rate-badge">12.345%</span>
       </div>
@@ -2559,7 +2624,7 @@
 
           <!-- Eye Mode Bar (hide/show filter) -->
           <div class="eye-bar" id="eye-bar">
-            <span class="eye-bar-lbl">👁 โหมดซ่อน</span>
+            <span class="eye-bar-lbl"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-eye"/></svg> โหมดซ่อน</span>
             <div class="eye-bar-filters">
               <button class="eye-flt active" id="eye-flt-all" onclick="setHiddenFilter(false)">ทั้งหมด</button>
               <button class="eye-flt" id="eye-flt-hidden" onclick="setHiddenFilter(true)">แสดงที่ซ่อน <span id="eye-hidden-count">(0)</span></button>
@@ -2574,9 +2639,9 @@
                 <button onclick="deleteSelected()"
                   style="background:var(--danger); color:#fff; border:none; padding:4px 8px; border-radius:4px; font-family:var(--sans); cursor:pointer;">ลบ</button>
                 <button id="btn-ms-hide" onclick="setHiddenSelected(true)" title="ซ่อนรายการที่เลือก (ไม่นำมาคำนวณ)"
-                  style="background:var(--surface2); color:var(--text); border:1px solid var(--border2); padding:3px 8px; border-radius:4px; font-family:var(--sans); margin-left:4px; cursor:pointer;">👁‍🗨 ซ่อน</button>
+                  style="background:var(--surface2); color:var(--text); border:1px solid var(--border2); padding:3px 8px; border-radius:4px; font-family:var(--sans); margin-left:4px; cursor:pointer;"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-hidden"/></svg> ซ่อน</button>
                 <button id="btn-ms-unhide" onclick="setHiddenSelected(false)" title="เลิกซ่อนรายการที่เลือก (นำกลับมาคำนวณ)"
-                  style="background:var(--surface2); color:var(--text); border:1px solid var(--border2); padding:3px 8px; border-radius:4px; font-family:var(--sans); margin-left:4px; cursor:pointer;">👁 เลิกซ่อน</button>
+                  style="background:var(--surface2); color:var(--text); border:1px solid var(--border2); padding:3px 8px; border-radius:4px; font-family:var(--sans); margin-left:4px; cursor:pointer;"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-eye"/></svg> เลิกซ่อน</button>
                 <button id="btn-ms-show-selected" onclick="toggleShowSelectedOnly()"
                   style="background:var(--surface2); color:var(--text); border:1px solid var(--border); padding:3px 8px; border-radius:4px; font-family:var(--sans); margin-left:4px; cursor:pointer;">แสดงที่เลือก</button>
                 <button onclick="selectAllVisible()"
@@ -2638,7 +2703,7 @@
                   <line x1="21" y1="12" x2="23" y2="12"></line>
                 </svg>
               </button>
-              <button class="btn-icon" onclick="window.print()" title="พิมพ์">🖨️</button>
+              <button class="btn-icon" onclick="window.print()" title="พิมพ์"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-print"/></svg></button>
               <button class="btn-icon" id="btn-exp-bottom" onclick="toggleExpand('bottom')" title="ขยายเต็มจอ">
                 <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"
                   stroke-linecap="round" stroke-linejoin="round">
@@ -2686,7 +2751,7 @@
             <polyline points="7 23 3 19 7 15"></polyline>
             <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
           </svg> สร้างรายการซ้ำ</h3>
-        <button class="btn-close" onclick="toggleRecurringModal(false)">✕</button>
+        <button class="btn-close" aria-label="ปิดหน้าต่าง" onclick="toggleRecurringModal(false)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
       </div>
       <div style="display:flex; flex-direction:column; gap: 12px;">
         <div>
@@ -2701,7 +2766,7 @@
             <div style="font-size:11px; color:var(--text2); margin-bottom:4px;">จำนวนเงิน</div>
             <div class="input-clear-wrapper">
               <input class="rec-input" id="rec-amt" type="number" inputmode="decimal" value="5000" min="0" step="100">
-              <button type="button" class="btn-input-clear" onclick="clearRecAmount()" title="ล้างค่า" aria-label="ล้างค่า">✕</button>
+              <button type="button" class="btn-input-clear" onclick="clearRecAmount()" title="ล้างค่า" aria-label="ล้างค่า"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
             </div>
           </div>
           <div style="flex:1;">
@@ -2734,7 +2799,7 @@
             <div class="color-dot purple" onclick="selectRecColor('purple')" title="สีม่วง" style="width: 24px; height: 24px; border-radius: 50%; background: #a855f7; cursor: pointer; border: 2px solid transparent; transition: all 0.2s;"></div>
             <div class="color-dot blue" onclick="selectRecColor('blue')" title="สีน้ำเงิน" style="width: 24px; height: 24px; border-radius: 50%; background: #3b82f6; cursor: pointer; border: 2px solid transparent; transition: all 0.2s;"></div>
             <div class="color-dot magenta" onclick="selectRecColor('magenta')" title="สีบานเย็น" style="width: 24px; height: 24px; border-radius: 50%; background: #d946ef; cursor: pointer; border: 2px solid transparent; transition: all 0.2s;"></div>
-            <div class="color-dot none selected" onclick="selectRecColor('')" title="ไม่ระบุ" style="width: 24px; height: 24px; border-radius: 50%; background: var(--surface2); cursor: pointer; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text3); transition: all 0.2s;">✕</div>
+            <div class="color-dot none selected" onclick="selectRecColor('')" title="ไม่ระบุ" style="width: 24px; height: 24px; border-radius: 50%; background: var(--surface2); cursor: pointer; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text3); transition: all 0.2s;"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></div>
           </div>
         </div>
         <button class="btn-gen" onclick="generateRecurring()">สร้างรายการทั้งหมด</button>
@@ -2746,8 +2811,8 @@
   <div id="summary-modal" class="modal-overlay" onclick="toggleSummaryModal(false)">
     <div class="modal-content" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3>📊 สรุปผลการจำลองภาระหนี้</h3>
-        <button class="btn-close" onclick="toggleSummaryModal(false)">✕</button>
+        <h3><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-chart"/></svg> สรุปผลการจำลองภาระหนี้</h3>
+        <button class="btn-close" aria-label="ปิดหน้าต่าง" onclick="toggleSummaryModal(false)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
       </div>
       <div class="summ-grid" id="summ-mobile"></div>
       <button onclick="toggleSummaryModal(false)"
@@ -2759,8 +2824,8 @@
   <div id="settings-modal" class="modal-overlay" onclick="saveSettingsAndClose()">
     <div class="modal-content" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3>⚙️ การตั้งค่า</h3>
-        <button class="btn-close" onclick="saveSettingsAndClose()">✕</button>
+        <h3><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-settings"/></svg> การตั้งค่า</h3>
+        <button class="btn-close" aria-label="ปิดหน้าต่าง" onclick="saveSettingsAndClose()"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
       </div>
       <div style="display:flex; flex-direction:column; gap: 10px;">
 
@@ -2789,7 +2854,7 @@
         </div>
 
         <div style="margin-top:8px; border-top:1px solid var(--border); padding-top:12px;">
-          <div style="font-size:11px; color:var(--text2); text-align:center; margin-bottom:8px; font-weight:600;">🔍 ค้นหาและเลือกรายการแบบกลุ่ม (Detect Match)</div>
+          <div style="font-size:11px; color:var(--text2); text-align:center; margin-bottom:8px; font-weight:600;"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-search"/></svg> ค้นหาและเลือกรายการแบบกลุ่ม (Detect Match)</div>
           <div style="display:flex; flex-direction:column; gap:6px;">
             <input class="rec-input" id="match-note" type="text" placeholder="ระบุหมายเหตุที่ต้องการค้นหา" style="font-family:var(--sans); font-size:11px;">
             <input class="rec-input" id="match-amount" type="number" inputmode="decimal" placeholder="ระบุจำนวนเงินที่ต้องการค้นหา" style="font-size:11px;">
@@ -2804,7 +2869,7 @@
         <div style="margin-top:8px; border-top:1px solid var(--border); padding-top:12px;">
           <div style="font-size:11px; color:var(--text2); text-align:center; margin-bottom:8px;">จัดการข้อมูล</div>
           <button onclick="clearAllTxns()"
-            style="width:100%; padding:10px; background:var(--danger-light); color:var(--danger); border:1px solid #f5c2c7; border-radius:6px; font-family:var(--sans); font-weight:600; cursor:pointer;">🗑️
+            style="width:100%; padding:10px; background:var(--danger-light); color:var(--danger); border:1px solid #f5c2c7; border-radius:6px; font-family:var(--sans); font-weight:600; cursor:pointer;"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-trash"/></svg>
             ล้างรายการเคลื่อนไหวทั้งหมด</button>
         </div>
       </div>
@@ -2815,8 +2880,8 @@
   <div id="save-modal" class="modal-overlay" onclick="toggleSaveModal(false)">
     <div class="modal-content" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3>💾 บันทึกสถานะปัจจุบัน</h3>
-        <button class="btn-close" onclick="toggleSaveModal(false)">✕</button>
+        <h3><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-save"/></svg> บันทึกสถานะปัจจุบัน</h3>
+        <button class="btn-close" aria-label="ปิดหน้าต่าง" onclick="toggleSaveModal(false)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
       </div>
       <div style="display:flex; flex-direction:column; gap: 12px;">
         <div>
@@ -2836,14 +2901,14 @@
   <div id="archive-modal" class="modal-overlay" onclick="toggleArchiveModal(false)">
     <div class="modal-content" style="max-width:420px;" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3>📁 คลังบันทึก</h3>
-        <button class="btn-close" onclick="toggleArchiveModal(false)">✕</button>
+        <h3><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-folder"/></svg> คลังบันทึก</h3>
+        <button class="btn-close" aria-label="ปิดหน้าต่าง" onclick="toggleArchiveModal(false)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
       </div>
       <div class="archive-list" id="archive-list"></div>
 
       <!-- Create New Plan Section -->
       <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
-        <div style="font-size:11px; color:var(--text2); margin-bottom:6px; font-weight:600;">➕ สร้างแผนการจำลองใหม่ (Blank Plan)</div>
+        <div style="font-size:11px; color:var(--text2); margin-bottom:6px; font-weight:600;"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-plus"/></svg> สร้างแผนการจำลองใหม่ (Blank Plan)</div>
         <div style="display:flex; gap:6px;">
           <input class="rec-input" id="new-plan-title" type="text" placeholder="ระบุชื่อแผนใหม่ (เช่น แผน B)" style="font-family:var(--sans); font-size:12px; flex:1; width:auto; height:30px;">
           <button onclick="createNewPlan()" style="background:var(--accent); color:#fff; border:none; padding:0 12px; border-radius:4px; font-family:var(--sans); font-size:12px; font-weight:600; cursor:pointer; height:30px; white-space:nowrap;">สร้างแผน</button>
@@ -2860,24 +2925,28 @@
     <div class="modal-content add-txn-modal" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h3 id="add-txn-modal-title">เพิ่มรายการ</h3>
-        <button class="btn-close" onclick="toggleAddTxnModal(false)">✕</button>
+        <button class="btn-close" aria-label="ปิดหน้าต่าง" onclick="toggleAddTxnModal(false)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
       </div>
       <div id="add-txn-type-indicator" class="txn-modal-type-indicator type-W"></div>
       <div class="field-group">
         <label>วันที่ทำรายการ</label>
         <input type="date" id="add-txn-date" onchange="updateAddTxnPreview()">
-        <div class="date-lock-notice">🔒 วันที่จะถูกตั้งค่าเป็นวันปัจจุบันเสมอเพื่อป้องกันข้อผิดพลาด</div>
+        <div class="date-lock-notice"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-lock"/></svg> วันที่จะถูกตั้งค่าเป็นวันปัจจุบันเสมอเพื่อป้องกันข้อผิดพลาด</div>
       </div>
       <div class="field-group">
         <label>จำนวนเงิน (บาท)</label>
         <div class="input-clear-wrapper">
           <input type="number" id="add-txn-amount" inputmode="decimal" min="0" step="100" placeholder="กรอกจำนวนเงิน" oninput="updateAddTxnPreview()">
-          <button type="button" class="btn-input-clear" onclick="clearAddTxnAmount()" title="ล้างค่า" aria-label="ล้างค่า">✕</button>
+          <button type="button" class="btn-input-clear" onclick="clearAddTxnAmount()" title="ล้างค่า" aria-label="ล้างค่า"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
         </div>
       </div>
       <div class="field-group">
-        <label>หมายเหตุ (ไม่จำเป็น)</label>
+        <label for="add-txn-note">หมายเหตุ (ไม่จำเป็น)</label>
         <input type="text" id="add-txn-note" placeholder="ระบุหมายเหตุ (ถ้ามี)" style="font-family:var(--sans);">
+        <button type="button" id="quick-credit-card-note" class="quick-note-btn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+          จ่ายบัตรเครดิต
+        </button>
       </div>
       <div class="field-group">
         <label>บุ๊คมาร์กสี (Bookmark Color)</label>
@@ -2890,7 +2959,7 @@
           <div class="color-dot purple" onclick="selectAddTxnColor('purple')" title="สีม่วง" style="width: 24px; height: 24px; border-radius: 50%; background: #a855f7; cursor: pointer; border: 2px solid transparent; transition: all 0.2s;"></div>
           <div class="color-dot blue" onclick="selectAddTxnColor('blue')" title="สีน้ำเงิน" style="width: 24px; height: 24px; border-radius: 50%; background: #3b82f6; cursor: pointer; border: 2px solid transparent; transition: all 0.2s;"></div>
           <div class="color-dot magenta" onclick="selectAddTxnColor('magenta')" title="สีบานเย็น" style="width: 24px; height: 24px; border-radius: 50%; background: #d946ef; cursor: pointer; border: 2px solid transparent; transition: all 0.2s;"></div>
-          <div class="color-dot none selected" onclick="selectAddTxnColor('')" title="ไม่ระบุ" style="width: 24px; height: 24px; border-radius: 50%; background: var(--surface2); cursor: pointer; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text3); transition: all 0.2s;">✕</div>
+          <div class="color-dot none selected" onclick="selectAddTxnColor('')" title="ไม่ระบุ" style="width: 24px; height: 24px; border-radius: 50%; background: var(--surface2); cursor: pointer; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text3); transition: all 0.2s;"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></div>
         </div>
       </div>
       <div class="preview-summary" id="add-txn-preview">
@@ -2922,14 +2991,14 @@
   <div id="calendar-modal" class="modal-overlay" onclick="toggleCalendarModal(false)">
     <div class="modal-content" style="max-width: 400px;" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3>📅 ปฏิทินรายการ</h3>
-        <button class="btn-close" onclick="toggleCalendarModal(false)">✕</button>
+        <h3><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-calendar"/></svg> ปฏิทินรายการ</h3>
+        <button class="btn-close" aria-label="ปิดหน้าต่าง" onclick="toggleCalendarModal(false)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
       </div>
       <div class="calendar-container">
         <div class="calendar-header">
-          <button class="calendar-nav-btn" onclick="changeCalendarMonth(-1)">◀</button>
+          <button class="calendar-nav-btn" aria-label="เดือนก่อนหน้า" onclick="changeCalendarMonth(-1)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-left"/></svg></button>
           <span class="calendar-month-year" id="calendar-month-year">มิถุนายน 2569</span>
-          <button class="calendar-nav-btn" onclick="changeCalendarMonth(1)">▶</button>
+          <button class="calendar-nav-btn" aria-label="เดือนถัดไป" onclick="changeCalendarMonth(1)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-right"/></svg></button>
         </div>
         <div class="calendar-grid-header">
           <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
@@ -2978,8 +3047,8 @@
   <!-- What-If Scenario Comparator Modal (Native Dialog) -->
   <dialog id="whatif-modal" class="whatif-dialog" closedby="any" aria-labelledby="whatif-title">
     <div class="whatif-head">
-      <h1 id="whatif-title">⚖️ จำลองเปรียบเทียบแผน (What-If)</h1>
-      <button type="button" class="btn-close" onclick="closeWhatIfModal()" aria-label="ปิดหน้าต่าง">✕</button>
+      <h1 id="whatif-title"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-balance"/></svg> จำลองเปรียบเทียบแผน (What-If)</h1>
+      <button type="button" class="btn-close" aria-label="ปิดหน้าต่าง" onclick="closeWhatIfModal()"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
     </div>
     <div class="whatif-body">
       <div class="whatif-setup">
@@ -3002,7 +3071,7 @@
             <label id="wi-amount-label">ยอดตั้งต้นรวม (ไม่บังคับ)</label>
             <div class="input-clear-wrapper">
               <input class="rec-input" id="wi-amount" type="number" inputmode="decimal" value="" placeholder="ไม่บังคับ (เว้นว่างได้)" min="0" step="100" oninput="onWhatIfSetupChange()">
-              <button type="button" class="btn-input-clear" onclick="clearWhatIfAmount()" title="ล้างค่า" aria-label="ล้างค่า">✕</button>
+              <button type="button" class="btn-input-clear" onclick="clearWhatIfAmount()" title="ล้างค่า" aria-label="ล้างค่า"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
             </div>
           </div>
           <div class="whatif-field">
@@ -3027,8 +3096,8 @@
           </div>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span style="font-size:11px; color:var(--text3);">💡 ไม่จำเป็นต้องกรอกยอดตั้งต้นด้านบน — เลือกจำนวนเดือน แล้วกรอก "ยอดต่อเดือน → ใช้กับทุกเดือน" ของแผน A / แผน B ได้เลย</span>
-          <button type="button" onclick="resetWhatIfSchedules()" style="padding:5px 10px; border-radius:4px; border:1px solid var(--border2); background:var(--surface); color:var(--text2); font-family:var(--sans); font-size:11px; font-weight:600; cursor:pointer;">↻ รีเซ็ตยอดทุกเดือนตามสูตร</button>
+          <span style="font-size:11px; color:var(--text3);"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-bulb"/></svg> ไม่จำเป็นต้องกรอกยอดตั้งต้นด้านบน — เลือกจำนวนเดือน แล้วกรอก "ยอดต่อเดือน → ใช้กับทุกเดือน" ของแผน A / แผน B ได้เลย</span>
+          <button type="button" onclick="resetWhatIfSchedules()" style="padding:5px 10px; border-radius:4px; border:1px solid var(--border2); background:var(--surface); color:var(--text2); font-family:var(--sans); font-size:11px; font-weight:600; cursor:pointer;"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-reset"/></svg> รีเซ็ตยอดทุกเดือนตามสูตร</button>
         </div>
       </div>
 
@@ -3056,7 +3125,7 @@
           </div>
           <div class="whatif-plan-rows" id="wi-rows-a"></div>
           <div class="whatif-plan-foot">
-            <button type="button" class="whatif-apply-btn plan-a" id="wi-apply-a" onclick="applyWhatIfPlan('A')">+ เพิ่มแผน A ลงแผนจริง</button>
+            <button type="button" class="whatif-apply-btn plan-a" id="wi-apply-a" onclick="applyWhatIfPlan('A')"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-plus"/></svg> เพิ่มแผน A ลงแผนจริง</button>
           </div>
         </div>
 
@@ -3074,7 +3143,7 @@
           </div>
           <div class="whatif-plan-rows" id="wi-rows-b"></div>
           <div class="whatif-plan-foot">
-            <button type="button" class="whatif-apply-btn" id="wi-apply-b" onclick="applyWhatIfPlan('B')">+ เพิ่มแผน B ลงแผนจริง</button>
+            <button type="button" class="whatif-apply-btn" id="wi-apply-b" onclick="applyWhatIfPlan('B')"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-plus"/></svg> เพิ่มแผน B ลงแผนจริง</button>
           </div>
         </div>
       </div>
@@ -3555,10 +3624,10 @@
     }
 
     function syncFilterUI() {
-      const [symbol, label] = displayFilter === 'W' ? ['↓', 'เฉพาะถอน']
-        : displayFilter === 'D' ? ['↑', 'เฉพาะฝาก'] : ['↕', 'ทั้งหมด'];
+      const [symbol, label] = displayFilter === 'W' ? ['<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-down"/></svg>', 'เฉพาะถอน']
+        : displayFilter === 'D' ? ['<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-up"/></svg>', 'เฉพาะฝาก'] : ['<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-both"/></svg>', 'ทั้งหมด'];
       document.getElementById('filter-tag').dataset.filter = displayFilter;
-      document.getElementById('filter-symbol').textContent = symbol;
+      document.getElementById('filter-symbol').innerHTML = symbol;
       document.getElementById('filter-label').textContent = label;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       let fBtn = document.getElementById('flt-' + displayFilter);
@@ -3929,7 +3998,7 @@
         dateEl.style.opacity = '0.7';
         if (lockNoticeEl) {
           const d = fromDateStr(lockedDateStr);
-          lockNoticeEl.innerHTML = `🔒 วันที่ถูกล็อคเป็นวันที่เลือกบนปฏิทิน: ${fd(d)}`;
+          lockNoticeEl.innerHTML = `<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-lock"/></svg> วันที่ถูกล็อคเป็นวันที่เลือกบนปฏิทิน: ${fd(d)}`;
           lockNoticeEl.style.color = 'var(--accent)';
         }
       } else {
@@ -3938,13 +4007,14 @@
         dateEl.readOnly = false;
         dateEl.style.opacity = '1';
         if (lockNoticeEl) {
-          lockNoticeEl.innerHTML = '🔒 วันที่จะถูกตั้งค่าเป็นวันปัจจุบันเสมอเพื่อป้องกันข้อผิดพลาด';
+          lockNoticeEl.innerHTML = '<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-lock"/></svg> วันที่จะถูกตั้งค่าเป็นวันปัจจุบันเสมอเพื่อป้องกันข้อผิดพลาด';
           lockNoticeEl.style.color = '';
         }
       }
 
       document.getElementById('add-txn-amount').value = type === 'W' ? 20000 : 5000;
       document.getElementById('add-txn-note').value = '';
+      updateQuickTxnNoteState();
 
       // Update modal title & type indicator
       const titleEl = document.getElementById('add-txn-modal-title');
@@ -3952,17 +4022,17 @@
       const confirmBtn = document.getElementById('add-txn-confirm-btn');
 
       if (type === 'W') {
-        titleEl.innerHTML = '⬇️ เพิ่มการถอน';
+        titleEl.innerHTML = '<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-down"/></svg> เพิ่มการถอน';
         indicatorEl.className = 'txn-modal-type-indicator type-W';
         indicatorEl.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg> ถอนเงิน (Withdrawal)';
         confirmBtn.className = 'btn-confirm-W';
-        confirmBtn.textContent = '✓ ยืนยันการถอน';
+        confirmBtn.innerHTML = '<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-check"/></svg> ยืนยันการถอน';
       } else {
-        titleEl.innerHTML = '⬆️ เพิ่มการฝาก';
+        titleEl.innerHTML = '<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-up"/></svg> เพิ่มการฝาก';
         indicatorEl.className = 'txn-modal-type-indicator type-D';
         indicatorEl.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg> ฝากชำระ (Deposit)';
         confirmBtn.className = 'btn-confirm-D';
-        confirmBtn.textContent = '✓ ยืนยันการฝาก';
+        confirmBtn.innerHTML = '<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-check"/></svg> ยืนยันการฝาก';
       }
 
       updateAddTxnPreview();
@@ -3998,6 +4068,21 @@
         document.getElementById('preview-amount').textContent = '—';
         document.getElementById('preview-amount').style.color = '';
       }
+    }
+
+    function updateQuickTxnNoteState() {
+      const note = document.getElementById('add-txn-note');
+      const button = document.getElementById('quick-credit-card-note');
+      button.setAttribute('aria-pressed', String(note.value.includes('จ่ายบัตรเครดิต')));
+    }
+
+    function applyQuickTxnNote(text) {
+      const note = document.getElementById('add-txn-note');
+      const existing = note.value.trim();
+      if (!existing.includes(text)) {
+        note.value = existing ? existing + ' · ' + text : text;
+      }
+      updateQuickTxnNoteState();
     }
 
     function clearAddTxnAmount() {
@@ -4054,7 +4139,7 @@
 
         if (txnDate < today) {
           const d = fromDateStr(t.date);
-          const confirmMsg = `⚠️ คุณกำลังลบรายการในอดีต (วันที่: ${fd(d)})\n\nต้องการยืนยันการลบหรือไม่?`;
+          const confirmMsg = `คำเตือน คุณกำลังลบรายการในอดีต (วันที่: ${fd(d)})\n\nต้องการยืนยันการลบหรือไม่?`;
           if (!confirm(confirmMsg)) return;
         }
       }
@@ -4139,7 +4224,7 @@
         </div>
         <span class="txn-amt-val">${t.type === 'W' ? '-' : '+'}${fn(t.amount)}</span>
         ${hideBtnHtml}
-        <button class="btn-del" onclick="delTxn(${t.id}, event)">✕</button>
+        <button class="btn-del" aria-label="ลบรายการ" onclick="delTxn(${t.id}, event)"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
       </div>
       <div class="txn-edit ${isOpen ? 'open' : ''}">
         <div class="txn-edit-row"><span class="txn-edit-label">วันที่</span><input type="date" value="${t.date}" onchange="updateTxn(${t.id},'date',this.value)"></div>
@@ -4156,7 +4241,7 @@
             <div class="color-dot purple ${t.color === 'purple' ? 'selected' : ''}" onclick="updateTxn(${t.id},'color','purple')" title="สีม่วง" style="width:16px; height:16px; border-radius:50%; background:#a855f7; cursor:pointer; border:1px solid transparent;"></div>
             <div class="color-dot blue ${t.color === 'blue' ? 'selected' : ''}" onclick="updateTxn(${t.id},'color','blue')" title="สีน้ำเงิน" style="width:16px; height:16px; border-radius:50%; background:#3b82f6; cursor:pointer; border:1px solid transparent;"></div>
             <div class="color-dot magenta ${t.color === 'magenta' ? 'selected' : ''}" onclick="updateTxn(${t.id},'color','magenta')" title="สีบานเย็น" style="width:16px; height:16px; border-radius:50%; background:#d946ef; cursor:pointer; border:1px solid transparent;"></div>
-            <div class="color-dot none ${!t.color ? 'selected' : ''}" onclick="updateTxn(${t.id},'color','')" title="ไม่ระบุ" style="width:16px; height:16px; border-radius:50%; background:var(--surface2); cursor:pointer; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:8px; color:var(--text3);">✕</div>
+            <div class="color-dot none ${!t.color ? 'selected' : ''}" onclick="updateTxn(${t.id},'color','')" title="ไม่ระบุ" style="width:16px; height:16px; border-radius:50%; background:var(--surface2); cursor:pointer; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:8px; color:var(--text3);"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></div>
           </div>
         </div>
       </div>
@@ -4392,7 +4477,7 @@
       }
 
       const b = baseline;
-      const hiddenBanner = b ? `<div class="hidden-banner">👁‍🗨 ซ่อน ${b.hiddenCount} รายการ (ไม่นำมาคำนวณ) · เทียบกับแผนเดิม <button onclick="unhideAll()">แสดงทั้งหมด</button></div>` : '';
+      const hiddenBanner = b ? `<div class="hidden-banner"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-hidden"/></svg> ซ่อน ${b.hiddenCount} รายการ (ไม่นำมาคำนวณ) · เทียบกับแผนเดิม <button onclick="unhideAll()">แสดงทั้งหมด</button></div>` : '';
       const summaryHTML = `${hiddenBanner}
   <div class="scard"><div class="lbl">ยอดหนี้ปัจจุบัน</div><div class="val red">${fn(todayDebt)}</div>${b ? cmpLine(todayDebt, getTodayDebt(b.rows), true, true) : ''}</div>
   <div class="scard"><div class="lbl">ถอนรวม</div><div class="val red">${fn(totalWith)}</div>${b ? cmpLine(totalWith, b.totalWith, true, true) : ''}</div>
@@ -4461,7 +4546,7 @@
           let trY = document.createElement('tr'); trY.className = 'row-Y';
           trY.innerHTML = `<td colspan="9" class="sticky-col" style="left:0; z-index:10;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:11px;">🌟 ปี ${curY + 543}</span>
+          <span style="font-size:11px;"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-star"/></svg> ปี ${curY + 543}</span>
           <span style="font-size:9px; opacity:0.9;">ถอน: ${fn(yearlyTotals[curY].wit)} | ฝาก: ${fn(yearlyTotals[curY].dep)} | ดอก: ${fn(yearlyTotals[curY].int)}</span>
         </div>
       </td>`;
@@ -4480,7 +4565,7 @@
         let tr = document.createElement('tr'); tr.className = `row-${r.type}`;
         tr.dataset.date = toDateStr(r.date);
         if (r.id != null) tr.dataset.txnId = r.id;
-        let label = { W: 'ถอน', I: 'ดอกเบี้ย', D: 'ฝาก', F: 'ปิดบัญชี ✓' }[r.type];
+        let label = { W: 'ถอน', I: 'ดอกเบี้ย', D: 'ฝาก', F: 'ปิดบัญชี <svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-check"/></svg>' }[r.type];
         if (r.note || r.color) {
           const dotHtml = r.color ? `<span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:${getBookmarkHex(r.color)}; margin-right:4px; vertical-align:middle;"></span>` : '';
           label += ` <span style="font-size:9px;opacity:.7;display:inline-flex;align-items:center;">(${dotHtml}${r.note || ''})</span>`;
@@ -4704,7 +4789,7 @@
 
       const applyBtn = document.getElementById(`wi-apply-${lower}`);
       if (applyBtn) {
-        applyBtn.textContent = `+ เพิ่มแผน ${key} (${activeCount} งวด · ${fn(total)} บ.)`;
+        applyBtn.innerHTML = `<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-plus"/></svg> เพิ่มแผน ${key} (${activeCount} งวด · ${fn(total)} บ.)`;
       }
     }
 
@@ -4743,7 +4828,7 @@
       if (hiddenNoteEl) {
         if (hiddenCount > 0) {
           hiddenNoteEl.style.display = 'flex';
-          hiddenNoteEl.textContent = `👁‍🗨 กำลังคำนวณซ้อนบนแผนที่แสดงอยู่ (ไม่รวม ${hiddenCount} รายการที่ซ่อนอยู่)`;
+          hiddenNoteEl.innerHTML = `<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-hidden"/></svg> กำลังคำนวณซ้อนบนแผนที่แสดงอยู่ (ไม่รวม ${hiddenCount} รายการที่ซ่อนอยู่)`;
         } else {
           hiddenNoteEl.style.display = 'none';
         }
@@ -4808,7 +4893,7 @@
 
       area.innerHTML = `
         <div class="whatif-diff-banner" style="${vsStyle}">
-          <span>📊 ${vsText}</span>
+          <span><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-chart"/></svg> ${vsText}</span>
           ${closeVsText ? `<span style="font-size:11px; opacity:0.9;">(${closeVsText})</span>` : ''}
         </div>
         <div class="whatif-table-wrap" tabindex="0" role="region" aria-labelledby="whatif-cmp-caption" style="margin-top:8px;">
@@ -5079,6 +5164,10 @@
 
     window.toggleAddTxnModal = toggleAddTxnModal;
     window.updateAddTxnPreview = updateAddTxnPreview;
+
+    // The script is an ES module: bind DOM events directly instead of relying on global inline handlers.
+    document.getElementById('quick-credit-card-note').addEventListener('click', () => applyQuickTxnNote('จ่ายบัตรเครดิต'));
+    document.getElementById('add-txn-note').addEventListener('input', updateQuickTxnNoteState);
     window.clearAddTxnAmount = clearAddTxnAmount;
     window.clearRecAmount = clearRecAmount;
     window.openWhatIfModal = openWhatIfModal;
@@ -5305,7 +5394,7 @@
       let archives = getArchives();
       let list = document.getElementById('archive-list');
       if (archives.length === 0) {
-        list.innerHTML = '<div class="archive-empty">ยังไม่มีไฟล์บันทึก<br><span style="font-size:10px;">กดปุ่ม 💾 ในแผงเคลื่อนไหวเพื่อบันทึก</span></div>';
+        list.innerHTML = '<div class="archive-empty">ยังไม่มีไฟล์บันทึก<br><span style="font-size:10px;">กดปุ่ม <svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-save"/></svg> ในแผงเคลื่อนไหวเพื่อบันทึก</span></div>';
         return;
       }
       list.innerHTML = '';
@@ -5316,12 +5405,12 @@
         const isActive = arc.title === activeArchiveTitle;
         div.className = `archive-item${isActive ? ' active-archive-item' : ''}`;
         div.innerHTML = `
-                    <div style="font-size:16px;">${isActive ? '⭐' : '📄'}</div>
+                    <div style="font-size:16px;">${isActive ? '<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-star"/></svg>' : '<svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-file"/></svg>'}</div>
                     <div class="arc-info" onclick="loadArchive(${idx})">
                         <div class="arc-title" style="${isActive ? 'font-weight:bold;color:var(--accent);' : ''}">${arc.title} ${isActive ? '<span style="font-size:10px;font-weight:normal;padding:1px 4px;background:var(--accent-light);color:var(--accent);border-radius:3px;margin-left:4px;">ใช้งานอยู่</span>' : ''}</div>
                         <div class="arc-meta">${arc.txnCount || '?'} รายการ · ${dateStr}</div>
                     </div>
-                    <button class="arc-del" onclick="event.stopPropagation(); deleteArchive(${idx})" title="ลบ">✕</button>
+                    <button class="arc-del" onclick="event.stopPropagation(); deleteArchive(${idx})" title="ลบ"><svg class="tn-icon" aria-hidden="true" focusable="false"><use href="#tn-close"/></svg></button>
                 `;
         list.appendChild(div);
       });
