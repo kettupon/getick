@@ -1966,17 +1966,25 @@
       background: var(--surface);
       color: var(--text);
       padding: 0;
-      margin: auto;
-      width: min(920px, calc(100vw - 20px));
+      /* Give the scroll area a definite height, including in iPad/iPhone Safari. */
+      position: fixed;
+      inset: 0 0 auto;
+      margin: 0 auto;
+      width: min(920px, calc(100% - 20px));
       max-width: 920px;
-      max-height: min(90dvh, 860px);
+      height: min(860px, calc(var(--wi-viewport-height, 100vh) - 24px));
+      height: min(860px, calc(var(--wi-viewport-height, 100dvh) - 24px));
+      top: calc(var(--wi-viewport-top, 0px) + max(12px, (var(--wi-viewport-height, 100vh) - 860px) / 2));
+      top: calc(var(--wi-viewport-top, 0px) + max(12px, (var(--wi-viewport-height, 100dvh) - 860px) / 2));
+      max-height: 860px;
+      min-height: 0;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
       overflow: hidden;
     }
 
     dialog.whatif-dialog[open] {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
       animation: fadeIn 0.15s ease-out;
     }
 
@@ -2012,12 +2020,21 @@
     }
 
     .whatif-body {
-      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      overflow-x: hidden;
       overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
       padding: 14px 16px 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .whatif-body > * {
+      flex: 0 0 auto;
+      min-width: 0;
     }
 
     .whatif-setup {
@@ -4974,6 +4991,26 @@
       `;
     }
 
+    // Track the visible viewport so Safari browser bars, rotation and the
+    // on-screen keyboard do not squeeze or obscure the What-If dialog.
+    function syncWhatIfViewport() {
+      const dialog = document.getElementById('whatif-modal');
+      if (!dialog) return;
+      const viewport = window.visualViewport;
+      dialog.style.setProperty('--wi-viewport-height', `${viewport ? viewport.height : window.innerHeight}px`);
+      dialog.style.setProperty('--wi-viewport-top', `${viewport ? viewport.offsetTop : 0}px`);
+    }
+
+    function updateOpenWhatIfViewport() {
+      if (document.getElementById('whatif-modal')?.open) syncWhatIfViewport();
+    }
+
+    window.addEventListener('resize', updateOpenWhatIfViewport);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', updateOpenWhatIfViewport);
+      window.visualViewport.addEventListener('scroll', updateOpenWhatIfViewport);
+    }
+
     function openWhatIfModal() {
       const dialog = document.getElementById('whatif-modal');
       if (!dialog) return;
@@ -4990,7 +5027,9 @@
       renderWhatIfPlanRows('B');
       renderWhatIfComparison();
 
+      syncWhatIfViewport();
       if (!dialog.open) dialog.showModal();
+      requestAnimationFrame(updateOpenWhatIfViewport);
     }
 
     function closeWhatIfModal() {
